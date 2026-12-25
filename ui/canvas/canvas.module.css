@@ -211,6 +211,16 @@
   .side.side {
     grid-column: 1 / -1;
   }
+
+  /* 這張卡片排到最下面，按鈕改成浮在視窗右下角 */
+  .run.run {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    z-index: 2;
+    border: var(--border-card);
+    box-shadow: none;
+  }
 }
 
 .muted {

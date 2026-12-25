@@ -63,8 +63,11 @@ def back_home(page):
 def test_every_question_unknown_still_gives_a_result(page, scenario):
     answer_unknown(page, scenario)
     run = page.get_by_role("button", name=re.compile("開始計算"))
-    # 新手不一定會往下捲
+    # 新手不一定會往下捲。視窗縮到最小時，按鈕旁的卡片會排到最下面
     expect(run).to_be_in_viewport()
+    if not os.environ.get("HYDRO_CDP"):
+        page.set_viewport_size({"width": 944, "height": 601})
+        expect(run).to_be_in_viewport()
     run.click()
     print(result_of(page))
     assumed = page.locator("section", has=page.get_by_text("這些數字是假設的")).last
