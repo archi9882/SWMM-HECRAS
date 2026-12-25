@@ -26,5 +26,9 @@
   "cwa-rain": {
     "title": "中央氣象署雨量分級",
     "url": "https://www.cwa.gov.tw/V8/C/P/Warning/W26.html"
+  },
+  "tw-outflow": {
+    "title": "出流管制計畫書與規劃書檢核基準及洪峰流量計算方法（經濟部）",
+    "url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040100131054300-1140905-1000-001.pdf"
   }
 }
