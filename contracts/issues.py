@@ -32,7 +32,7 @@ class Issue(Base, kw_only=True):
     severity: Literal["error", "warning"]
     """error 代表不能計算或結果不可用。"""
     code: str
-    """給程式判斷用的固定代碼，格式為「來源.名稱」，例如 river.supercritical。"""
+    """給程式判斷用的固定代碼，格式為「來源.名稱」，例如 model.no_outfall。"""
     message: str
     """白話說明哪裡不對。"""
     fix: str | None = None
