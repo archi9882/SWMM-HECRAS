@@ -150,7 +150,16 @@ def page(browser, request):
         page.add_init_script(BRIDGE)
     errors: list[str] = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    # 載入失敗另外記下網址，主控台的訊息不會說是哪個檔案
+    page.on(
+        "console",
+        lambda m: (
+            m.type == "error"
+            and not m.text.startswith("Failed to load resource")
+            and errors.append(m.text)
+        ),
+    )
+    page.on("requestfailed", lambda r: errors.append(f"{r.url} {r.failure}"))
     page.set_default_timeout(20_000)
     if not CDP:
         page.goto(request.getfixturevalue("server"))
