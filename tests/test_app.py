@@ -1,4 +1,5 @@
 import re
+import tempfile
 import threading
 from pathlib import Path
 
@@ -148,6 +149,57 @@ def test_cancel_and_single_run(use_engine):
     api.cancel_run()
     worker.join(5)
     assert results == [None]
+
+
+class ExportWindow:
+    """依序回答選資料夾視窗，並記下提醒。"""
+
+    def __init__(self, folders, confirm):
+        self.folders = [str(f) if f else None for f in folders]
+        self.confirm = confirm
+        self.warnings = []
+
+    def create_file_dialog(self, *args, **kwargs):
+        return self.folders.pop(0)
+
+    def create_confirmation_dialog(self, title, message):
+        self.warnings.append(message)
+        return self.confirm
+
+
+def export_urban(folders, confirm):
+    api = Api()
+    api._window = ExportWindow(folders, confirm)
+    return api.export_project(raw_project("urban"), "swmm"), api._window.warnings
+
+
+@pytest.fixture
+def folders():
+    # tmp_path 會帶測試名稱，這裡要確定只有其中一個含中文
+    with tempfile.TemporaryDirectory() as root:
+        english, chinese = Path(root, "Hydro"), Path(root, "我的 資料夾")
+        english.mkdir()
+        chinese.mkdir()
+        yield english, chinese
+
+
+def test_export_warns_about_chinese_folder_and_lets_user_choose_again(folders):
+    english, chinese = folders
+    files, warnings = export_urban([chinese, english], confirm=False)
+    assert [Path(f).parent for f in files] == [english]
+    assert len(warnings) == 1 and str(chinese) in warnings[0]
+    assert not list(chinese.iterdir())
+
+    assert export_urban([chinese, None], confirm=False)[0] is None
+
+
+def test_export_to_chinese_folder_after_confirming(folders):
+    english, chinese = folders
+    [file] = export_urban([chinese], confirm=True)[0]
+    assert Path(file).parent == chinese
+    # 範例的名稱是中文，檔名仍要讓 SWMM 打得開
+    assert Path(file).name == "model.inp"
+    assert export_urban([english], confirm=False)[1] == []
 
 
 @pytest.fixture
