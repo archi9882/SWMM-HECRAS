@@ -136,31 +136,40 @@ def test_import_csv_with_chinese_name(page, dialogs, encoding):
 
 @pytest.mark.installed
 @pytest.mark.skipif(not os.environ.get("HYDRO_CDP"), reason="只有正式程式會跳出 Windows 視窗")
-def test_native_save_dialog_accepts_chinese_path(page, tmp_path):
+def test_native_save_dialog_accepts_chinese_names(page):
+    """在 Windows 的存檔視窗直接按「存檔」，用程式建議的中文檔名。"""
     from tests.e2e.windows_dialog import answer_save_dialog
 
-    folder = tmp_path / "我的 水文專案"
-    folder.mkdir()
+    name = "許功蓋 測試"
     open_example(page, "drainage")
-    for button, filename in (
-        (page.get_by_role("button", name="把「").first, "許功蓋 剖面.png"),
-        (page.get_by_role("button", name="存成 CSV"), "許功蓋 數字.csv"),
-        (page.get_by_role("button", name="存檔", exact=True), "許功蓋.hydro"),
+    page.get_by_label("專案名稱").fill(name)
+    saved = []
+    for button in (
+        page.get_by_role("button", name="把「").first,
+        page.get_by_role("button", name="存成 CSV"),
     ):
-        # 改名後才會有東西要存
-        if filename.endswith(".hydro"):
-            page.get_by_label("專案名稱").fill("許功蓋")
         button.click()
-        answer_save_dialog(folder / filename)
-        toast = page.get_by_text(re.compile("已經存到|已經存檔"))
+        answer_save_dialog()
+        toast = page.get_by_text("已經存到")
         toast.wait_for()
-        print(toast.inner_text())
-        assert (folder / filename).stat().st_size > 0
-        page.get_by_role("button", name=re.compile("^關閉")).first.click()
+        path = Path(toast.inner_text().removeprefix("已經存到").strip())
+        saved.append(path)
+        assert path.name.startswith(name) and path.stat().st_size > 0
+        page.get_by_role("button", name="關閉", exact=True).click()
+
+    page.get_by_role("button", name="存檔", exact=True).click()
+    answer_save_dialog()
+    page.get_by_text("已經存檔").wait_for()
     back_home(page)
-    page.get_by_role("button", name=re.compile("許功蓋.*下雨和排水")).click()
-    assert page.get_by_label("專案名稱").input_value() == "許功蓋"
+    recent = page.get_by_role("button", name=re.compile(re.escape(name) + ".*下雨和排水"))
+    project = Path(recent.get_attribute("title"))
+    saved.append(project)
+    assert project.name == f"{name}.hydro"
+    recent.click()
+    assert page.get_by_label("專案名稱").input_value() == name
     back_home(page)
+    for path in saved:
+        path.unlink()
 
 
 def export(page, label):

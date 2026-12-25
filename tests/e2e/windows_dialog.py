@@ -8,7 +8,8 @@ from pathlib import Path
 WM_SETTEXT, WM_COMMAND, IDOK = 0x000C, 0x0111, 1
 
 
-def answer_save_dialog(path: Path, timeout_s: float = 20) -> None:
+def answer_save_dialog(path: Path | None = None, timeout_s: float = 20) -> None:
+    """沒給 path 就用程式建議的檔名和位置。"""
     user32 = ctypes.WinDLL("user32")
     callback = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     user32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPCWSTR]
@@ -61,7 +62,8 @@ def answer_save_dialog(path: Path, timeout_s: float = 20) -> None:
     # 視窗剛出現時還在填預設檔名
     time.sleep(1)
     dialog, edit = found
-    user32.SendMessageW(edit, WM_SETTEXT, 0, str(path))
+    if path is not None:
+        user32.SendMessageW(edit, WM_SETTEXT, 0, str(path))
     user32.PostMessageW(dialog, WM_COMMAND, IDOK, 0)
     while user32.IsWindow(dialog):
         assert time.monotonic() < deadline, "存檔視窗沒有關閉"
