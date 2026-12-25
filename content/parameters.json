@@ -90,7 +90,7 @@
       "basis": "judgement",
       "note": "三個等級是本軟體訂的。流動寬度不另外問，直接用面積的平方根估算，等於假設這塊地是正方形；手冊的算法是面積除以水流過的距離。",
       "sources": [
-        "geoswmm-properties"
+        "swmm-manual"
       ]
     },
     {
@@ -150,7 +150,6 @@
       "basis": "reference",
       "note": "三種土分別取手冊表 A.2 的 Sand、Loam、Clay。雨剛開始時，土壤還能裝多少水，用孔隙率減田間含水量計算。",
       "sources": [
-        "geoswmm-tables",
         "swmm-manual"
       ]
     },
@@ -202,7 +201,6 @@
       "note": "60 公分適合練習用的小社區。台灣的設計解說建議雨水幹支線至少 80 公分，並限制人孔間距，100 公尺在範圍內。阻力用 0.015：這本解說對 60 公分以下的混凝土管採 0.015，更粗的採 0.013；SWMM 手冊的混凝土管範圍是 0.011 到 0.015。",
       "sources": [
         "tw-sewer",
-        "geoswmm-tables",
         "swmm-manual"
       ]
     },
@@ -659,9 +657,8 @@
         "storage_pervious_mm": 4,
         "zero_storage_impervious_pct": 25
       },
-      "note": "阻力取表 A.6 的普通混凝土和短草。積水深度取表 A.5 不透水地面 1.3 到 2.5 毫米、草地 2.5 到 5.1 毫米的中段。最後一項是都市排水計算採用的設定，沒有從手冊查到出處。",
+      "note": "阻力取表 A.6 的普通混凝土和短草。積水深度取表 A.5 不透水地面 1.3 到 2.5 毫米、草地 2.5 到 5.1 毫米的中段。最後一項是手冊教學範例使用的 25%。",
       "sources": [
-        "geoswmm-tables",
         "swmm-manual"
       ]
     }

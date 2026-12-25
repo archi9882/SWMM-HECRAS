@@ -1,56 +1,30 @@
 {
   "swmm-manual": {
-    "title": "SWMM 5.2 使用手冊（美國環保署）",
-    "url": "https://www.epa.gov/system/files/documents/2022-04/swmm-users-manual-version-5.2.pdf",
-    "checked": "reproduction",
-    "note": "附錄 A 的數值是從 GeoSWMM 手冊轉載的同一組表格讀到的，還沒有和環保署原始檔逐項核對。"
-  },
-  "geoswmm-tables": {
-    "title": "GeoSWMM 手冊附錄 A（轉載 SWMM 的參考表）",
-    "url": "https://utilian.com/geoswmm/user-manual/5.3/appendices/appendix-a-useful-tables",
-    "checked": "direct",
-    "note": null
-  },
-  "geoswmm-properties": {
-    "title": "GeoSWMM 手冊附錄 B（集水區寬度的估算方式）",
-    "url": "https://utilian.com/geoswmm/user-manual/5.3/appendices/appendix-b-visual-object-properties",
-    "checked": "direct",
-    "note": null
+    "title": "SWMM 5.2 使用手冊（美國環保署）：附錄 A、B",
+    "url": "https://www.epa.gov/system/files/documents/2022-04/swmm-users-manual-version-5.2.pdf"
   },
   "hecras-n": {
     "title": "HEC-RAS 7.0 技術手冊：表 3-1 曼寧係數、表 3-3 束縮與擴張係數",
-    "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/7.0/basic-data-requirements/geometric-data/energy-loss-coefficients",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/7.0/basic-data-requirements/geometric-data/energy-loss-coefficients"
   },
   "hecras-flow": {
     "title": "HEC-RAS 7.0 技術手冊：固定流量的邊界條件",
-    "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/7.0/basic-data-requirements/steady-flow-data",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/7.0/basic-data-requirements/steady-flow-data"
   },
   "tw-sewer": {
     "title": "下水道系統設計及解說（第三版）上冊（內政部國土管理署）",
-    "url": "https://www.nlma.gov.tw/filesys/file/EMMA/a1130311-1.pdf",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.nlma.gov.tw/filesys/file/EMMA/a1130311-1.pdf"
   },
   "tw-rational": {
     "title": "水土保持技術規範第十七條：合理化公式",
-    "url": "https://www.rootlaw.com.tw/LawArticle.aspx?LawID=A040270050004700-1140507&LawNO=2000&LawNO1=16000&LawNoOrder=2&ShowType=SectionArticle",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.rootlaw.com.tw/LawArticle.aspx?LawID=A040270050004700-1140507&LawNO=2000&LawNO1=16000&LawNoOrder=2&ShowType=SectionArticle"
   },
   "tw-runoff": {
     "title": "水土保持技術規範第十八條附表：逕流係數",
-    "url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040270050004700-1140507-18000-001.pdf",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040270050004700-1140507-18000-001.pdf"
   },
   "cwa-rain": {
     "title": "中央氣象署雨量分級",
-    "url": "https://www.cwa.gov.tw/V8/C/P/Warning/W26.html",
-    "checked": "direct",
-    "note": null
+    "url": "https://www.cwa.gov.tw/V8/C/P/Warning/W26.html"
   }
 }
