@@ -200,7 +200,7 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
         <SimulationField project={project} onEdit={onEdit} open={rainTarget} />
         <div className={styles.spacer} />
         <p className={styles.muted}>{step ? `還缺一步：${step.text}` : "都接好了，可以計算。"}</p>
-        <Button variant="filled" icon="play" onClick={props.onRun}>
+        <Button variant="filled" icon="play" className={styles.run} onClick={props.onRun}>
           開始計算
         </Button>
       </Card>

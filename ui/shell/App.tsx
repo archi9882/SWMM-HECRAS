@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { getApi } from "../api";
 import { Canvas, emptyRiver, emptyUrban } from "../canvas";
 import { change } from "../canvas/project";
@@ -106,6 +106,14 @@ export function App() {
     session.start(project, { saved: project, view: "canvas" });
   };
 
+  // 算完才改名時，匯出的檔名和下一次計算都要用新的名稱
+  const calculated = state.runs?.current.project;
+  const name = present?.name;
+  const shownProject = useMemo(
+    () => calculated && { ...calculated, name: name ?? calculated.name },
+    [calculated, name],
+  );
+
   const stale = state.runs?.current.project !== present;
   const show = (next: "wizard" | "canvas" | "results") => {
     // 模型改過後，舊的結果不能再代表它，所以重新計算
@@ -184,11 +192,11 @@ export function App() {
         </main>
       )}
 
-      {view === "results" && state.runs && (
+      {view === "results" && state.runs && shownProject && (
         <main className={styles.main}>
           {ResultsPage ? (
             <ResultsPage
-              project={state.runs.current.project}
+              project={shownProject}
               result={state.runs.current.result}
               baseline={state.runs.current.baseline}
               previous={state.runs.previous}

@@ -230,6 +230,13 @@ def test_export_warns_about_chinese_folder_and_lets_user_choose_again(folders):
     assert export_urban([chinese, None], confirm=False)[0] is None
 
 
+def test_export_works_without_hecras_installed(folders):
+    api = Api()
+    api._window = ExportWindow([folders[0]], confirm=False)
+    assert registry.engine_info("hec-ras").available is False
+    assert api.export_project(raw_project("river"), "hec-ras")
+
+
 def test_export_to_chinese_folder_after_confirming(folders):
     english, chinese = folders
     [file] = export_urban([chinese], confirm=True)[0]

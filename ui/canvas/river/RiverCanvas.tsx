@@ -130,7 +130,7 @@ export function RiverCanvas(props: CanvasProps<RiverProject>) {
           errorOf={errorFor("flow_profile", project.model.flow.profiles[0].id)}
         />
         <div className={styles.spacer} />
-        <Button variant="filled" icon="play" onClick={props.onRun}>
+        <Button variant="filled" icon="play" className={styles.run} onClick={props.onRun}>
           開始計算
         </Button>
       </Card>

@@ -198,10 +198,28 @@
   flex: 1;
 }
 
+/* 卡片的下半部常在視窗外，按鈕要一直看得到，新手才知道下一步在哪 */
+.run {
+  position: sticky;
+  bottom: var(--space-4);
+  /* 用卡片的底色把後面捲過去的內容蓋住，不是陰影 */
+  box-shadow: 0 0 0 var(--space-4) var(--color-surface);
+}
+
 /* 視窗變窄時旁邊沒有別的卡片，所以占滿整列 */
 @media (max-width: 1100px) {
   .side.side {
     grid-column: 1 / -1;
+  }
+
+  /* 這張卡片排到最下面，按鈕改成浮在視窗右下角 */
+  .run.run {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    z-index: 2;
+    border: var(--border-card);
+    box-shadow: none;
   }
 }
 

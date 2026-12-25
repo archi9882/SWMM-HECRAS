@@ -10,7 +10,6 @@ from collections.abc import Callable
 from pathlib import Path
 
 from bridge.hecras.install import Installation, find_installations, pick_installation
-from bridge.hecras.results import read_results
 from bridge.hecras.runner import HecRasError, HecRasTimeout, run_project
 from bridge.hecras.writer import ExportError, render, write_project
 from contracts import EngineInfo, Issue, Progress, Project, RiverModel, RunResult
@@ -93,6 +92,9 @@ class HecRasEngine:
                 _error("not_installed", self.info().unavailable_reason, "請先安裝 HEC-RAS。")
             )
         progress(0.0)
+        # 讀結果的套件很大，載入會拖慢開啟程式，所以用到才載入
+        from bridge.hecras.results import read_results
+
         folder = Path(tempfile.mkdtemp(prefix="hecras-", dir=_work_parent()))
         try:
             prj = write_project(project.model, folder)[0]

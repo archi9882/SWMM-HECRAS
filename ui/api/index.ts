@@ -25,7 +25,8 @@ export function messageOf(error: unknown): string {
 
 function connect(): Promise<AppApi> {
   const desktop = new Promise<AppApi>((resolve) => {
-    if (window.pywebview?.api) resolve(window.pywebview.api);
+    // pywebview 先放一個空的 api，載入完才補上功能並發出事件，程式剛開時可能拿到空的
+    if ("app_info" in (window.pywebview?.api ?? {})) resolve(window.pywebview.api);
     else
       window.addEventListener("pywebviewready", () => resolve(window.pywebview.api), {
         once: true,

@@ -160,7 +160,10 @@ class Api:
     def export_project(self, project: dict[str, Any], engine_id: str) -> list[str] | None:
         """匯出成該引擎的檔案格式，回傳寫出的檔案。使用者取消選資料夾時回傳 None。"""
         parsed = _parse(project)
-        engine = _engine(engine_id)
+        # 匯出只是寫檔案，沒有安裝 HEC-RAS 也可以帶到別台電腦用
+        engine = registry.load_engine(engine_id)
+        if engine is None:
+            raise UserError("這個計算功能目前無法使用。")
         if not hasattr(engine, "export"):
             raise UserError("這個計算功能不支援匯出。")
         if has_errors(check_project(parsed)):
