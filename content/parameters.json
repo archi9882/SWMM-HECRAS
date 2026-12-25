@@ -2,30 +2,54 @@
   "questions": [
     {
       "id": "area",
-      "model": "urban",
       "question": "這塊地多大？",
       "terms": [
         "catchment"
       ],
       "help": "1 公頃是 100 公尺見方，大約 1.4 座標準足球場。",
       "kind": "number",
-      "unit": "公頃",
-      "default": {
-        "area_ha": 1.0
-      },
-      "options": [],
-      "limits": {
-        "min": 0.1,
-        "max": 100
-      },
-      "assumption": "這塊地假設為 1 公頃",
+      "fields": [
+        {
+          "key": "area_ha",
+          "label": "面積",
+          "unit": "公頃",
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1,
+          "default": 1.0
+        }
+      ],
+      "assumption": "這塊地假設為 {area_ha} 公頃",
       "basis": "judgement",
       "note": "練習用的小社區大小，手冊沒有這種建議值。",
       "sources": []
     },
     {
+      "id": "site_area",
+      "question": "要開發的地多大？",
+      "terms": [
+        "catchment"
+      ],
+      "help": "1 公頃是 100 公尺見方，大約 1.4 座標準足球場。面積越大，池子要越大。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "area_ha",
+          "label": "面積",
+          "unit": "公頃",
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1,
+          "default": 1.0
+        }
+      ],
+      "assumption": "要開發的地假設為 {area_ha} 公頃",
+      "basis": "judgement",
+      "note": "練習用的大小。",
+      "sources": []
+    },
+    {
       "id": "impervious",
-      "model": "urban",
       "question": "水泥、柏油和屋頂大約占幾成？",
       "terms": [
         "impervious",
@@ -33,23 +57,89 @@
       ],
       "help": "從空中往下看，灰色的部分占多少。公園大約一成，密集的市區可能到九成。",
       "kind": "number",
-      "unit": "%",
-      "default": {
-        "impervious_pct": 70
-      },
-      "options": [],
-      "limits": {
-        "min": 0,
-        "max": 100
-      },
-      "assumption": "水滲不下去的地面假設占 70%",
+      "fields": [
+        {
+          "key": "impervious_pct",
+          "label": "比例",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 70
+        }
+      ],
+      "assumption": "水滲不下去的地面假設占 {impervious_pct}%",
       "basis": "judgement",
       "note": "練習用的一般住宅區假設，沒有對應的手冊數值。",
       "sources": []
     },
     {
+      "id": "post_impervious",
+      "question": "開發後，水泥和屋頂會占幾成？",
+      "terms": [
+        "impervious"
+      ],
+      "help": "蓋得越滿，雨水越快流出去，池子要越大。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "impervious_pct",
+          "label": "比例",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 70
+        }
+      ],
+      "assumption": "開發後，水滲不下去的地面假設占 {impervious_pct}%",
+      "basis": "judgement",
+      "note": "練習用的一般住宅區假設，沒有對應的手冊數值。",
+      "sources": []
+    },
+    {
+      "id": "pre_land",
+      "question": "開發前是什麼樣的地？",
+      "terms": [
+        "impervious",
+        "peak"
+      ],
+      "help": "原本越像農地或草地，開發後的差別越大，池子也要越大。",
+      "kind": "choice",
+      "default": "farmland",
+      "options": [
+        {
+          "id": "farmland",
+          "label": "農地或草地",
+          "values": {
+            "impervious_pct": 5
+          },
+          "description": "只有農路和農舍不吸水"
+        },
+        {
+          "id": "some_houses",
+          "label": "有一些房子",
+          "values": {
+            "impervious_pct": 30
+          },
+          "description": "房子之間還有不少空地"
+        },
+        {
+          "id": "mostly_paved",
+          "label": "大多是水泥地",
+          "values": {
+            "impervious_pct": 60
+          },
+          "description": "例如舊廠房或停車場"
+        }
+      ],
+      "assumption": "開發前假設為{label}",
+      "basis": "judgement",
+      "note": "三個比例是本軟體訂的。農地沒有用 0%，因為沙地在沒有任何水泥時，雨水會全部滲下去，開發前的流量變成 0，就算不出池子要多大。土的種類和地面斜度，開發前後都用同一個答案。",
+      "sources": []
+    },
+    {
       "id": "surface_slope",
-      "model": "urban",
       "question": "地面平不平？",
       "terms": [
         "surface_slope",
@@ -57,7 +147,6 @@
       ],
       "help": "騎腳踏車時幾乎不用出力是很平，會覺得吃力就是明顯斜。",
       "kind": "choice",
-      "unit": null,
       "default": "gentle",
       "options": [
         {
@@ -85,24 +174,63 @@
           "description": "每 100 公尺降 5 公尺"
         }
       ],
-      "limits": null,
-      "assumption": "地面假設為微斜，每 100 公尺降 1 公尺",
+      "assumption": "地面假設為{label}（{description}）",
       "basis": "judgement",
-      "note": "三個等級是本軟體訂的。流動寬度不另外問，直接用面積的平方根估算，等於假設這塊地是正方形；手冊的算法是面積除以水流過的距離。",
+      "note": "三個等級是本軟體訂的。",
+      "sources": [
+        "swmm-manual"
+      ]
+    },
+    {
+      "id": "site_shape",
+      "question": "這塊地是長條形還是方形？",
+      "terms": [
+        "overland_width"
+      ],
+      "help": "想像水從最遠的角落流到出口要走多遠。走得越遠，水來得越慢。",
+      "kind": "choice",
+      "default": "square",
+      "options": [
+        {
+          "id": "long",
+          "label": "長條形",
+          "values": {
+            "width_factor": 0.5
+          },
+          "description": "水要流比較遠才到出口"
+        },
+        {
+          "id": "square",
+          "label": "方形",
+          "values": {
+            "width_factor": 1
+          },
+          "description": "介於中間"
+        },
+        {
+          "id": "wide",
+          "label": "寬扁形",
+          "values": {
+            "width_factor": 2
+          },
+          "description": "水很快就流到出口"
+        }
+      ],
+      "assumption": "這塊地假設為{label}",
+      "basis": "reference",
+      "note": "漫地流寬度 = 面積（平方公尺）的平方根 × width_factor。手冊的算法是面積除以水流過的平均距離，方形剛好等於平方根；另外兩種的倍數是本軟體訂的。",
       "sources": [
         "swmm-manual"
       ]
     },
     {
       "id": "soil",
-      "model": "urban",
       "question": "沒鋪水泥的地方是什麼土？",
       "terms": [
         "infiltration"
       ],
       "help": "抓一把濕土捏捏看：捏不成團是沙，捏得成又很黏是黏土，介於中間是一般。",
       "kind": "choice",
-      "unit": null,
       "default": "loam",
       "options": [
         {
@@ -145,8 +273,7 @@
           }
         }
       ],
-      "limits": null,
-      "assumption": "沒鋪水泥的地方假設為一般土壤",
+      "assumption": "沒鋪水泥的地方假設為{label}的土",
       "basis": "reference",
       "note": "三種土分別取手冊表 A.2 的 Sand、Loam、Clay。雨剛開始時，土壤還能裝多少水，用孔隙率減田間含水量計算。",
       "sources": [
@@ -154,59 +281,70 @@
       ]
     },
     {
-      "id": "pipe_count",
-      "model": "urban",
-      "question": "有幾段水管？",
+      "id": "pipes",
+      "question": "有幾段水管？每段多長？",
       "terms": [
         "conduit",
         "junction",
         "outfall"
       ],
-      "help": "每段水管的上游端有一個人孔，最後一段接到出口。",
+      "help": "兩個人孔蓋之間算一段，最後一段接到出口。",
       "kind": "number",
-      "unit": "段",
-      "default": {
-        "count": 2
-      },
-      "options": [],
-      "limits": {
-        "min": 1,
-        "max": 20
-      },
-      "assumption": "假設有 2 段水管",
-      "basis": "judgement",
-      "note": "兩段剛好看得出上下游的關係，又不會太複雜。",
-      "sources": []
+      "fields": [
+        {
+          "key": "count",
+          "label": "段數",
+          "unit": "段",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "key": "length_m",
+          "label": "每段長度",
+          "unit": "公尺",
+          "min": 5,
+          "max": 200,
+          "step": 5,
+          "default": 100
+        }
+      ],
+      "assumption": "假設有 {count} 段水管，每段長 {length_m} 公尺",
+      "basis": "reference",
+      "note": "兩段剛好看得出上下游的關係。設計解說依尺寸限制直線段的人孔間距，60 公分以下最長 100 公尺。",
+      "sources": [
+        "tw-sewer"
+      ]
     },
     {
       "id": "pipe_size",
-      "model": "urban",
-      "question": "水管多粗、多長？",
+      "question": "水管多粗？",
       "terms": [
-        "diameter",
-        "roughness"
+        "diameter"
       ],
-      "help": "60 公分大約是成人膝蓋到地面再高一點。",
+      "help": "60 公分大約是成人膝蓋再高一點。這通常是影響最大的一題。",
       "kind": "number",
-      "unit": "公尺",
-      "default": {
-        "diameter_m": 0.6,
-        "length_m": 100,
-        "roughness_n": 0.015
-      },
-      "options": [],
-      "limits": null,
-      "assumption": "水管假設粗 60 公分、每段長 100 公尺",
+      "fields": [
+        {
+          "key": "diameter_m",
+          "label": "內徑",
+          "unit": "公尺",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "default": 0.6
+        }
+      ],
+      "assumption": "水管假設粗 {diameter_m} 公尺",
       "basis": "reference",
-      "note": "60 公分適合練習用的小社區。台灣的設計解說建議雨水幹支線至少 80 公分，並限制人孔間距，100 公尺在範圍內。阻力用 0.015：這本解說對 60 公分以下的混凝土管採 0.015，更粗的採 0.013；SWMM 手冊的混凝土管範圍是 0.011 到 0.015。",
+      "note": "60 公分適合練習用的小社區。設計解說建議雨水幹支線至少 80 公分，接 U 型側溝的連接管約 50 公分。",
       "sources": [
-        "tw-sewer",
-        "swmm-manual"
+        "tw-sewer"
       ]
     },
     {
       "id": "pipe_slope",
-      "model": "urban",
       "question": "水管往下斜多少？",
       "terms": [
         "invert",
@@ -214,7 +352,6 @@
       ],
       "help": "水管要往出口的方向慢慢降低，水才會自己流走。",
       "kind": "choice",
-      "unit": null,
       "default": "normal",
       "options": [
         {
@@ -242,17 +379,120 @@
           "description": "每 100 公尺降 1 公尺"
         }
       ],
-      "limits": null,
-      "assumption": "水管假設每 100 公尺降 0.5 公尺，人孔深 1.5 公尺",
+      "assumption": "水管假設{description}",
       "basis": "reference",
-      "note": "粗 60 公分、n 為 0.015 的水管，滿管流速在每 100 公尺降 0.5 公尺時約每秒 1.3 公尺，落在設計解說的每秒 0.8 到 3.0 公尺內。三個選項都符合。人孔深 1.5 公尺，管頂上方有 0.9 公尺的土，也達到圓形管 0.75 公尺的要求。",
+      "note": "設計解說要求流速在每秒 0.8 到 3.0 公尺。粗 60 公分、n 為 0.015 的水管滿管時，三個選項都在範圍內，一般約每秒 1.3 公尺。",
       "sources": [
         "tw-sewer"
       ]
     },
     {
+      "id": "manhole_depth",
+      "question": "人孔有多深？",
+      "terms": [
+        "junction"
+      ],
+      "help": "從路面量到人孔底部。越深，水要漲得越高才會冒出來。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "depth_m",
+          "label": "深度",
+          "unit": "公尺",
+          "min": 0.8,
+          "max": 8,
+          "step": 0.1,
+          "default": 1.5
+        }
+      ],
+      "assumption": "人孔假設深 {depth_m} 公尺",
+      "basis": "reference",
+      "note": "設計解說要求圓形管上方至少有 0.75 公尺的土。60 公分的水管加上這層土要 1.35 公尺，所以取 1.5 公尺。人孔要比水管深，否則無法計算。",
+      "sources": [
+        "tw-sewer"
+      ]
+    },
+    {
+      "id": "pipe_roughness",
+      "question": "水管裡面光不光滑？",
+      "terms": [
+        "roughness"
+      ],
+      "help": "內壁越粗糙，水流得越慢，能送走的水越少。",
+      "kind": "choice",
+      "default": "rough",
+      "options": [
+        {
+          "id": "smooth",
+          "label": "很光滑",
+          "values": {
+            "roughness_n": 0.011
+          },
+          "description": "例如新的塑膠管",
+          "range": {
+            "min": 0.011,
+            "max": 0.015
+          }
+        },
+        {
+          "id": "normal",
+          "label": "普通",
+          "values": {
+            "roughness_n": 0.013
+          },
+          "description": "粗過 60 公分的水泥管",
+          "range": {
+            "min": 0.011,
+            "max": 0.015
+          }
+        },
+        {
+          "id": "rough",
+          "label": "有點粗糙",
+          "values": {
+            "roughness_n": 0.015
+          },
+          "description": "60 公分以下的水泥管",
+          "range": {
+            "min": 0.011,
+            "max": 0.015
+          }
+        }
+      ],
+      "assumption": "水管內壁假設{label}（{description}）",
+      "basis": "reference",
+      "note": "三個數值都在手冊表 A.7 塑膠管與混凝土管的範圍內。設計解說對 60 公分以下的混凝土管採 0.015，更粗的採 0.013。",
+      "sources": [
+        "swmm-manual",
+        "tw-sewer"
+      ]
+    },
+    {
+      "id": "pond_depth",
+      "question": "池子最深能挖多深？",
+      "terms": [
+        "detention_pond"
+      ],
+      "help": "挖得越深，占用的地越少，但池子要裝的水量差不多。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "depth_m",
+          "label": "深度",
+          "unit": "公尺",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        }
+      ],
+      "assumption": "池子假設深 {depth_m} 公尺",
+      "basis": "judgement",
+      "note": "練習用的深度，沒有查到統一的建議值。計算時假設池壁是垂直的，而且水可以一直裝到池頂，沒有留安全高度。",
+      "sources": []
+    },
+    {
       "id": "rain",
-      "model": "urban",
       "question": "想模擬多大的雨？",
       "terms": [
         "rain_intensity",
@@ -260,11 +500,8 @@
       ],
       "help": "名稱和新聞裡的雨量分級相同。",
       "kind": "rain",
-      "unit": null,
       "default": "heavy",
-      "options": [],
-      "limits": null,
-      "assumption": "雨量假設為大雨，1 小時下 40 毫米",
+      "assumption": "雨量假設為{label}（{description}）",
       "basis": "reference",
       "note": "選項內容在 rain.json。",
       "sources": [
@@ -272,254 +509,41 @@
       ]
     },
     {
-      "id": "reach_length",
-      "model": "river",
-      "question": "這段河多長？",
+      "id": "upstream_area",
+      "question": "上游有多大一片地的水會流到這裡？",
       "terms": [
-        "cross_section"
+        "catchment",
+        "rational_method"
       ],
-      "help": "500 公尺大約走路 6 到 7 分鐘。",
+      "help": "雨落在上游，最後都會流到這段河。1 公頃是 100 公尺見方，大約 1.4 座標準足球場。",
       "kind": "number",
-      "unit": "公尺",
-      "default": {
-        "length_m": 500
-      },
-      "options": [],
-      "limits": {
-        "min": 50,
-        "max": 20000
-      },
-      "assumption": "河段長度假設為 500 公尺",
-      "basis": "judgement",
-      "note": "練習用的長度。",
-      "sources": []
-    },
-    {
-      "id": "width",
-      "model": "river",
-      "question": "河底和兩岸之間大約多寬？",
-      "terms": [
-        "cross_section"
-      ],
-      "help": "先想河底有多寬，再想兩邊岸頂之間有多寬。岸頂要比河底寬。",
-      "kind": "number",
-      "unit": "公尺",
-      "default": {
-        "bottom_width_m": 10,
-        "top_width_m": 20
-      },
-      "options": [],
-      "limits": null,
-      "assumption": "河底假設寬 10 公尺，兩岸岸頂之間寬 20 公尺",
-      "basis": "judgement",
-      "note": "練習用的小型河川大小。",
-      "sources": []
-    },
-    {
-      "id": "bank_height",
-      "model": "river",
-      "question": "河岸比河底高多少？左右一樣嗎？",
-      "terms": [
-        "bank",
-        "elevation"
-      ],
-      "help": "面向下游站著，左手邊是左岸。3 公尺大約是一層樓高。",
-      "kind": "number",
-      "unit": "公尺",
-      "default": {
-        "left_m": 3.0,
-        "right_m": 3.0
-      },
-      "options": [],
-      "limits": {
-        "min": 0.2,
-        "max": 30
-      },
-      "assumption": "兩岸都假設比河底高 3 公尺",
-      "basis": "judgement",
-      "note": "練習用的高度。",
-      "sources": []
-    },
-    {
-      "id": "bed_slope",
-      "model": "river",
-      "question": "河床往下斜多少？",
-      "terms": [
-        "bed_slope",
-        "subcritical",
-        "supercritical"
-      ],
-      "help": "平地的河通常很平，山邊的河比較斜。",
-      "kind": "choice",
-      "unit": null,
-      "default": "gentle",
-      "options": [
+      "fields": [
         {
-          "id": "flat",
-          "label": "很平",
-          "values": {
-            "slope": 0.0005
-          },
-          "description": "每 100 公尺降 5 公分"
-        },
-        {
-          "id": "gentle",
-          "label": "微斜",
-          "values": {
-            "slope": 0.002
-          },
-          "description": "每 100 公尺降 20 公分"
-        },
-        {
-          "id": "steep",
-          "label": "明顯斜",
-          "values": {
-            "slope": 0.005
-          },
-          "description": "每 100 公尺降 50 公分"
+          "key": "area_ha",
+          "label": "面積",
+          "unit": "公頃",
+          "min": 1,
+          "max": 1000,
+          "step": 1,
+          "default": 100
         }
       ],
-      "limits": null,
-      "assumption": "河床假設每 100 公尺降 20 公分",
+      "assumption": "上游假設有 {area_ha} 公頃",
       "basis": "judgement",
-      "note": "三個等級是本軟體訂的。明顯斜訂在 0.5%，是因為再陡就容易變成內建計算算不準的急流。水泥河道更容易變成急流：坡度 0.5% 時就會，水量很大時 0.2% 也很接近，這時要改用 HEC-RAS。",
-      "sources": []
-    },
-    {
-      "id": "bed_material",
-      "model": "river",
-      "question": "河裡是什麼樣子？",
-      "terms": [
-        "roughness"
-      ],
-      "help": "選最像的一張圖就好。雜草和石頭會擋住水，讓水位變高。",
-      "kind": "choice",
-      "unit": null,
-      "default": "sand",
-      "options": [
-        {
-          "id": "concrete",
-          "label": "水泥",
-          "values": {
-            "channel": 0.015
-          },
-          "description": "平滑，水流很順",
-          "range": {
-            "min": 0.013,
-            "max": 0.016
-          }
-        },
-        {
-          "id": "sand",
-          "label": "泥沙",
-          "values": {
-            "channel": 0.03
-          },
-          "description": "乾淨的天然河道",
-          "range": {
-            "min": 0.025,
-            "max": 0.033
-          }
-        },
-        {
-          "id": "stones",
-          "label": "石頭",
-          "values": {
-            "channel": 0.04
-          },
-          "description": "河底有很多卵石",
-          "range": {
-            "min": 0.03,
-            "max": 0.05
-          }
-        },
-        {
-          "id": "weeds",
-          "label": "雜草",
-          "values": {
-            "channel": 0.07
-          },
-          "description": "長滿草，水流很慢",
-          "range": {
-            "min": 0.05,
-            "max": 0.08
-          }
-        }
-      ],
-      "limits": null,
-      "assumption": "河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03",
-      "basis": "reference",
-      "note": "取手冊表 3-1 的一般值。水泥是用木鏝抹平的混凝土；泥沙是乾淨、筆直的天然河道；石頭是河底有礫石和卵石的山區溪流；雜草是流得慢、長草又有深潭的河段。手冊提醒，有實測水位時應該用它來校正。",
+      "note": "面積是練習用的大小。流量 = 逕流係數 × 每小時雨量（毫米）× 面積（公頃）÷ 360，雨量用 rain.json 的 peak_mm_per_h。規範只允許用在 1000 公頃以內。這個算法假設最大的雨下得夠久，整個上游的水都來得及流到，所以面積越大越可能高估。",
       "sources": [
-        "hecras-n"
+        "tw-rational"
       ]
     },
     {
-      "id": "floodplain",
-      "model": "river",
-      "question": "岸外的地形多平？",
+      "id": "upstream_land",
+      "question": "上游是什麼樣的地？",
       "terms": [
-        "floodplain"
+        "runoff_coefficient"
       ],
-      "help": "想像水滿出河岸後，會往旁邊流多遠。",
+      "help": "樹木和土壤會留住一部分的雨，房子和陡坡留不住。",
       "kind": "choice",
-      "unit": null,
-      "default": "flat",
-      "options": [
-        {
-          "id": "flat",
-          "label": "平坦",
-          "values": {
-            "side_slope": 0.005,
-            "overbank_n": 0.05
-          },
-          "description": "每往外 100 公尺升高 0.5 公尺"
-        },
-        {
-          "id": "gentle",
-          "label": "微斜",
-          "values": {
-            "side_slope": 0.02,
-            "overbank_n": 0.05
-          },
-          "description": "每往外 100 公尺升高 2 公尺"
-        },
-        {
-          "id": "steep",
-          "label": "明顯斜",
-          "values": {
-            "side_slope": 0.1,
-            "overbank_n": 0.05
-          },
-          "description": "每往外 100 公尺升高 10 公尺"
-        }
-      ],
-      "limits": null,
-      "assumption": "岸外假設為平坦、有些雜草的地",
-      "basis": "reference",
-      "note": "坡度等級是本軟體訂的。岸外的阻力固定用 0.05，取手冊表 3-1 雜草多、灌木稀疏的洪水平原，範圍 0.035 到 0.070。",
-      "sources": [
-        "hecras-n"
-      ]
-    },
-    {
-      "id": "discharge",
-      "model": "river",
-      "question": "水量多大？",
-      "terms": [
-        "discharge",
-        "rational_method",
-        "runoff_coefficient",
-        "rain_intensity"
-      ],
-      "help": "知道每秒多少立方公尺就直接填。不知道的話，用「下多大的雨」和「上游多大」估算。",
-      "kind": "rational",
-      "unit": "每秒立方公尺",
-      "default": {
-        "rain": "heavy",
-        "area_ha": 100,
-        "land": "hills"
-      },
+      "default": "hills",
       "options": [
         {
           "id": "steep_mountain",
@@ -582,22 +606,205 @@
           }
         }
       ],
-      "limits": {
-        "min": 1,
-        "max": 1000
-      },
-      "assumption": "水量用估算的：上游 100 公頃的丘陵或森林，下大雨，約每秒 7.2 立方公尺",
+      "assumption": "上游的地假設為{label}",
       "basis": "reference",
-      "note": "流量 = 逕流係數 × 每小時雨量（毫米）× 面積（公頃）÷ 360。雨量用 rain.json 的 peak_mm_per_h。逕流係數取規範附表各範圍的中段；前四項是沒有開發的地，「已蓋滿房子」取整地後非農業使用的 0.95 到 1.00。規範只允許用在 1000 公頃以內。這個算法假設最大的雨下得夠久，整個上游的水都來得及流到，所以面積越大越可能高估。",
+      "note": "取規範附表各範圍的中段。前四項是沒有開發的地，「已蓋滿房子」取整地後非農業使用的 0.95 到 1.00。",
       "sources": [
-        "tw-rational",
-        "tw-runoff",
-        "cwa-rain"
+        "tw-runoff"
+      ]
+    },
+    {
+      "id": "bottom_width",
+      "question": "河底大約多寬？",
+      "terms": [
+        "cross_section"
+      ],
+      "help": "河越寬，同樣的水量水位越低。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "bottom_width_m",
+          "label": "河底寬度",
+          "unit": "公尺",
+          "min": 0.5,
+          "max": 200,
+          "step": 0.5,
+          "default": 10
+        }
+      ],
+      "assumption": "河底假設寬 {bottom_width_m} 公尺",
+      "basis": "judgement",
+      "note": "練習用的小型河川大小。",
+      "sources": []
+    },
+    {
+      "id": "bank_slope",
+      "question": "河岸有多斜？",
+      "terms": [
+        "cross_section"
+      ],
+      "help": "河岸每升高 1 公尺，往外退多少公尺。0 是垂直的牆。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "run_m",
+          "label": "往外退",
+          "unit": "公尺",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        }
+      ],
+      "assumption": "河岸假設每升高 1 公尺往外退 {run_m} 公尺",
+      "basis": "judgement",
+      "note": "練習用的斜度。岸頂寬度由河底寬度、河岸高度和這個斜度算出，所以岸頂不會比河底窄。",
+      "sources": []
+    },
+    {
+      "id": "bank_height",
+      "question": "河岸比河底高多少？左右一樣嗎？",
+      "terms": [
+        "bank",
+        "elevation"
+      ],
+      "help": "面向下游站著，左手邊是左岸。3 公尺大約是一層樓高。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "left_m",
+          "label": "左岸",
+          "unit": "公尺",
+          "min": 0.2,
+          "max": 30,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "key": "right_m",
+          "label": "右岸",
+          "unit": "公尺",
+          "min": 0.2,
+          "max": 30,
+          "step": 0.1,
+          "default": 3
+        }
+      ],
+      "assumption": "左岸假設比河底高 {left_m} 公尺，右岸高 {right_m} 公尺",
+      "basis": "judgement",
+      "note": "練習用的高度。",
+      "sources": []
+    },
+    {
+      "id": "bed_slope",
+      "question": "河床往下斜多少？",
+      "terms": [
+        "bed_slope",
+        "subcritical",
+        "supercritical"
+      ],
+      "help": "平地的河通常很平，山邊的河比較斜。",
+      "kind": "choice",
+      "default": "gentle",
+      "options": [
+        {
+          "id": "flat",
+          "label": "很平",
+          "values": {
+            "slope": 0.0005
+          },
+          "description": "每 100 公尺降 5 公分"
+        },
+        {
+          "id": "gentle",
+          "label": "微斜",
+          "values": {
+            "slope": 0.002
+          },
+          "description": "每 100 公尺降 20 公分"
+        },
+        {
+          "id": "steep",
+          "label": "明顯斜",
+          "values": {
+            "slope": 0.005
+          },
+          "description": "每 100 公尺降 50 公分"
+        }
+      ],
+      "assumption": "河床假設{description}",
+      "basis": "judgement",
+      "note": "三個等級是本軟體訂的。河床越斜、河裡越光滑，水流越容易變成急流。",
+      "sources": []
+    },
+    {
+      "id": "bed_material",
+      "question": "河裡是什麼樣子？",
+      "terms": [
+        "roughness"
+      ],
+      "help": "選最像的一張圖就好。雜草和石頭會擋住水，讓水位變高。",
+      "kind": "choice",
+      "default": "sand",
+      "options": [
+        {
+          "id": "concrete",
+          "label": "水泥",
+          "values": {
+            "channel": 0.015
+          },
+          "description": "平滑，水流很順",
+          "range": {
+            "min": 0.013,
+            "max": 0.016
+          }
+        },
+        {
+          "id": "sand",
+          "label": "泥沙",
+          "values": {
+            "channel": 0.03
+          },
+          "description": "乾淨的天然河道",
+          "range": {
+            "min": 0.025,
+            "max": 0.033
+          }
+        },
+        {
+          "id": "stones",
+          "label": "石頭",
+          "values": {
+            "channel": 0.04
+          },
+          "description": "河底有很多卵石",
+          "range": {
+            "min": 0.03,
+            "max": 0.05
+          }
+        },
+        {
+          "id": "weeds",
+          "label": "雜草",
+          "values": {
+            "channel": 0.07
+          },
+          "description": "長滿草，水流很慢",
+          "range": {
+            "min": 0.05,
+            "max": 0.08
+          }
+        }
+      ],
+      "assumption": "河裡假設為{label}",
+      "basis": "reference",
+      "note": "取手冊表 3-1 的一般值。水泥是用木鏝抹平的混凝土；泥沙是乾淨、筆直的天然河道；石頭是河底有礫石和卵石的山區溪流；雜草是流得慢、長草又有深潭的河段。手冊提醒，有實測水位時應該用它來校正。",
+      "sources": [
+        "hecras-n"
       ]
     },
     {
       "id": "downstream",
-      "model": "river",
       "question": "下游有沒有東西擋水？",
       "terms": [
         "downstream_boundary",
@@ -605,7 +812,6 @@
       ],
       "help": "例如水庫、閘門，或漲潮時的海水。",
       "kind": "choice",
-      "unit": null,
       "default": "none",
       "options": [
         {
@@ -618,19 +824,168 @@
         },
         {
           "id": "level",
-          "label": "有，我知道水位",
+          "label": "有",
           "values": {
             "type": "known_stage"
           },
-          "description": "填下游的水面高度"
+          "description": "例如水庫、閘門或漲潮",
+          "fields": [
+            {
+              "key": "depth_m",
+              "label": "下游的水有多深",
+              "unit": "公尺",
+              "min": 0.1,
+              "max": 30,
+              "step": 0.1,
+              "default": 2
+            }
+          ]
         }
       ],
-      "limits": null,
-      "assumption": "下游假設沒有東西擋水",
+      "assumption": "下游假設{label}東西擋水",
       "basis": "reference",
-      "note": "沒有東西擋時，手冊的做法是用能量坡度算正常水深，並可用河道平均坡度近似，所以直接套用河床坡度。",
+      "note": "沒有東西擋時，手冊的做法是用能量坡度算正常水深，並可用河道平均坡度近似，所以直接套用河床坡度。有東西擋時，下游水位 = 最下游的河底高程 + depth_m。預設的 2 公尺是練習用的。",
       "sources": [
         "hecras-flow"
+      ]
+    },
+    {
+      "id": "reach_length",
+      "question": "這段河多長？",
+      "terms": [
+        "cross_section"
+      ],
+      "help": "500 公尺大約走路 6 到 7 分鐘。",
+      "kind": "number",
+      "fields": [
+        {
+          "key": "length_m",
+          "label": "長度",
+          "unit": "公尺",
+          "min": 50,
+          "max": 20000,
+          "step": 50,
+          "default": 500
+        }
+      ],
+      "assumption": "河段長度假設為 {length_m} 公尺",
+      "basis": "judgement",
+      "note": "練習用的長度。",
+      "sources": []
+    },
+    {
+      "id": "floodplain",
+      "question": "岸外的地形多平？",
+      "terms": [
+        "floodplain"
+      ],
+      "help": "想像水滿出河岸後，會往旁邊流多遠。",
+      "kind": "choice",
+      "default": "flat",
+      "options": [
+        {
+          "id": "flat",
+          "label": "平坦",
+          "values": {
+            "side_slope": 0.005,
+            "overbank_n": 0.05
+          },
+          "description": "每往外 100 公尺升高 0.5 公尺"
+        },
+        {
+          "id": "gentle",
+          "label": "微斜",
+          "values": {
+            "side_slope": 0.02,
+            "overbank_n": 0.05
+          },
+          "description": "每往外 100 公尺升高 2 公尺"
+        },
+        {
+          "id": "steep",
+          "label": "明顯斜",
+          "values": {
+            "side_slope": 0.1,
+            "overbank_n": 0.05
+          },
+          "description": "每往外 100 公尺升高 10 公尺"
+        }
+      ],
+      "assumption": "岸外的地形假設{label}",
+      "basis": "reference",
+      "note": "坡度等級是本軟體訂的。岸外的阻力固定用 0.05，取手冊表 3-1 雜草多、灌木稀疏的洪水平原，範圍 0.035 到 0.070。",
+      "sources": [
+        "hecras-n"
+      ]
+    },
+    {
+      "id": "improvement",
+      "question": "想怎麼改？改多少？",
+      "terms": [
+        "cross_section",
+        "roughness"
+      ],
+      "help": "先選一種，結果頁可以再換另一種比較。",
+      "kind": "choice",
+      "default": "widen",
+      "options": [
+        {
+          "id": "widen",
+          "label": "加寬河底",
+          "values": {
+            "type": "widen"
+          },
+          "description": "兩岸往外移，河岸斜度不變",
+          "fields": [
+            {
+              "key": "widen_m",
+              "label": "總共加寬",
+              "unit": "公尺",
+              "min": 0.5,
+              "max": 50,
+              "step": 0.5,
+              "default": 4
+            }
+          ]
+        },
+        {
+          "id": "deepen",
+          "label": "往下挖深",
+          "values": {
+            "type": "deepen"
+          },
+          "description": "整段河底一起降低，岸頂不變",
+          "fields": [
+            {
+              "key": "deepen_m",
+              "label": "挖深",
+              "unit": "公尺",
+              "min": 0.1,
+              "max": 5,
+              "step": 0.1,
+              "default": 0.5
+            }
+          ]
+        },
+        {
+          "id": "clear",
+          "label": "清掉雜草和石頭",
+          "values": {
+            "type": "clear",
+            "channel": 0.03
+          },
+          "description": "讓水流得比較順",
+          "range": {
+            "min": 0.025,
+            "max": 0.033
+          }
+        }
+      ],
+      "assumption": "改善方法假設為{label}",
+      "basis": "reference",
+      "note": "清理後的 n 取手冊表 3-1 乾淨、筆直的天然河道；河裡原本就是水泥或泥沙時，清理沒有效果，n 維持原值。加寬和挖深的大小是練習用的。挖深時岸頂不動，下游也一起挖；下游水位若被潮水或閘門固定，三種方法都幾乎沒有效果。",
+      "sources": [
+        "hecras-n"
       ]
     }
   ],
