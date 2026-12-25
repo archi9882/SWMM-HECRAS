@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "繁體中文水文模擬軟體：都市排水與河道淹水"
 requires-python = ">=3.12"
 dependencies = [
+    "h5py>=3.12",
     "msgspec>=0.20",
     "pywebview>=6.0",
 ]
