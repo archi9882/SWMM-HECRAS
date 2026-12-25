@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 export const PICTURES: Record<string, ReactNode> = {
-  drain: (
+  drainage: (
     <>
       <path d="M217 7l-5 16M354 68l-5 16M491 39l-5 16M28 10l-5 16M165 71l-5 16M302 42l-5 16M439 13l-5 16M576 74l-5 16M113 45l-5 16M250 16l-5 16M387 77l-5 16M524 48l-5 16M61 19l-5 16M198 80l-5 16M335 51l-5 16M472 22l-5 16M9 83l-5 16M146 54l-5 16M283 25l-5 16M420 86l-5 16M557 57l-5 16M94 28l-5 16M231 89l-5 16M368 60l-5 16M505 31l-5 16M42 2l-5 16" stroke="var(--draw-rain)" strokeWidth="1.5" strokeLinecap="round" fill="none" />
       <path d="M20 108V34H82V108Z" fill="var(--color-surface)" stroke="var(--draw-ink)" strokeWidth="2" />
@@ -33,7 +33,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <path d="M33 56h7v9h-7zM48 56h7v9h-7zM48 73h7v9h-7zM63 73h7v9h-7zM63 90h7v9h-7zM78 90h7v9h-7zM117 47h7v9h-7zM117 64h7v9h-7zM132 64h7v9h-7zM132 81h7v9h-7zM147 30h7v9h-7zM147 81h7v9h-7zM187 85h7v9h-7zM217 68h7v9h-7zM232 68h7v9h-7zM232 85h7v9h-7zM247 85h7v9h-7z" fill="var(--draw-ink)" />
     </>
   ),
-  river: (
+  "river-level": (
     <>
       <path d="M217 7l-5 16M354 68l-5 16M491 39l-5 16M28 10l-5 16M165 71l-5 16M302 42l-5 16M439 13l-5 16M576 74l-5 16M113 45l-5 16M250 16l-5 16M387 77l-5 16M524 48l-5 16M61 19l-5 16M198 80l-5 16M335 51l-5 16M472 22l-5 16M9 83l-5 16M146 54l-5 16M283 25l-5 16M420 86l-5 16M557 57l-5 16M94 28l-5 16M231 89l-5 16M368 60l-5 16M505 31l-5 16M42 2l-5 16" stroke="var(--draw-rain)" strokeWidth="1.5" strokeLinecap="round" fill="none" />
       <path d="M20 108V54H80V108Z" fill="var(--color-surface)" stroke="var(--draw-ink)" strokeWidth="2" />
@@ -47,7 +47,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <path d="M29 64h7v9h-7zM44 64h7v9h-7zM44 81h7v9h-7zM59 81h7v9h-7zM101 95h7v9h-7zM131 78h7v9h-7zM479 65h7v9h-7zM479 82h7v9h-7zM494 82h7v9h-7zM509 48h7v9h-7zM545 91h7v9h-7zM575 74h7v9h-7z" fill="var(--draw-ink)" />
     </>
   ),
-  improve: (
+  channel: (
     <>
       <path d="M217 7l-5 16M354 68l-5 16M491 39l-5 16M28 10l-5 16M165 71l-5 16M302 42l-5 16M439 13l-5 16M576 74l-5 16M113 45l-5 16M250 16l-5 16M387 77l-5 16M524 48l-5 16M61 19l-5 16M198 80l-5 16M335 51l-5 16M472 22l-5 16M9 83l-5 16M146 54l-5 16M283 25l-5 16M420 86l-5 16M557 57l-5 16M94 28l-5 16M231 89l-5 16M368 60l-5 16M505 31l-5 16M42 2l-5 16" stroke="var(--draw-rain)" strokeWidth="1.5" strokeLinecap="round" fill="none" />
       <path d="M20 108V54H80V108Z" fill="var(--color-surface)" stroke="var(--draw-ink)" strokeWidth="2" />
