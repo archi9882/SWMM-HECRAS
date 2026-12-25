@@ -1,0 +1,181 @@
+{
+  "main": {
+    "schema_version": 1,
+    "name": "滯洪池要多大",
+    "model": {
+      "type": "urban",
+      "catchments": [
+        {
+          "id": "C1",
+          "name": "開發後的地",
+          "x": 60,
+          "y": 60,
+          "outlet_id": "S1",
+          "area_ha": 1,
+          "impervious_pct": 70,
+          "slope_pct": 1,
+          "width_m": 100,
+          "infiltration": {
+            "type": "preset",
+            "soil": "loam"
+          }
+        }
+      ],
+      "junctions": [],
+      "outfalls": [
+        {
+          "id": "O1",
+          "name": "出口",
+          "x": 420,
+          "y": 200,
+          "invert_m": 10,
+          "boundary": {
+            "type": "free"
+          }
+        }
+      ],
+      "conduits": [],
+      "ponds": [
+        {
+          "id": "S1",
+          "name": "滯洪池",
+          "x": 240,
+          "y": 200,
+          "invert_m": 10,
+          "depth_m": 2,
+          "area_m2": 100
+        }
+      ],
+      "orifices": [
+        {
+          "id": "R1",
+          "name": "放流孔",
+          "from_id": "S1",
+          "to_id": "O1",
+          "shape": {
+            "type": "circle",
+            "diameter_m": 0.1
+          },
+          "offset_m": 0,
+          "discharge_coefficient": 0.65
+        }
+      ],
+      "rain": {
+        "type": "uniform",
+        "label": "大雨",
+        "duration_min": 60,
+        "total_mm": 40
+      },
+      "simulation": {
+        "duration_min": 240,
+        "report_step_s": 60
+      }
+    },
+    "assumptions": [
+      {
+        "path": "/model/catchments/0/area_ha",
+        "label": "要開發的地假設為 1 公頃"
+      },
+      {
+        "path": "/model/catchments/0/impervious_pct",
+        "label": "開發後，水滲不下去的地面假設占 70%"
+      },
+      {
+        "path": "/model/catchments/0/slope_pct",
+        "label": "地面假設為微斜（每 100 公尺降 1 公尺）"
+      },
+      {
+        "path": "/model/catchments/0/width_m",
+        "label": "這塊地假設為方形"
+      },
+      {
+        "path": "/model/catchments/0/infiltration/soil",
+        "label": "沒鋪水泥的地方假設為一般的土"
+      },
+      {
+        "path": "/model/rain",
+        "label": "雨量假設為大雨（1 小時下 40 毫米，像夏天午後的雷陣雨）"
+      },
+      {
+        "path": "/model/ponds/0/depth_m",
+        "label": "池子假設深 2 公尺"
+      }
+    ]
+  },
+  "baseline": {
+    "schema_version": 1,
+    "name": "開發前",
+    "model": {
+      "type": "urban",
+      "catchments": [
+        {
+          "id": "C1",
+          "name": "開發前的地",
+          "x": 60,
+          "y": 60,
+          "outlet_id": "O1",
+          "area_ha": 1,
+          "impervious_pct": 5,
+          "slope_pct": 1,
+          "width_m": 100,
+          "infiltration": {
+            "type": "preset",
+            "soil": "loam"
+          }
+        }
+      ],
+      "junctions": [],
+      "outfalls": [
+        {
+          "id": "O1",
+          "name": "出口",
+          "x": 420,
+          "y": 200,
+          "invert_m": 10,
+          "boundary": {
+            "type": "free"
+          }
+        }
+      ],
+      "conduits": [],
+      "ponds": [],
+      "orifices": [],
+      "rain": {
+        "type": "uniform",
+        "label": "大雨",
+        "duration_min": 60,
+        "total_mm": 40
+      },
+      "simulation": {
+        "duration_min": 240,
+        "report_step_s": 60
+      }
+    },
+    "assumptions": [
+      {
+        "path": "/model/catchments/0/area_ha",
+        "label": "要開發的地假設為 1 公頃"
+      },
+      {
+        "path": "/model/catchments/0/impervious_pct",
+        "label": "開發前假設為農地或草地"
+      },
+      {
+        "path": "/model/catchments/0/slope_pct",
+        "label": "地面假設為微斜（每 100 公尺降 1 公尺）"
+      },
+      {
+        "path": "/model/catchments/0/width_m",
+        "label": "這塊地假設為方形"
+      },
+      {
+        "path": "/model/catchments/0/infiltration/soil",
+        "label": "沒鋪水泥的地方假設為一般的土"
+      },
+      {
+        "path": "/model/rain",
+        "label": "雨量假設為大雨（1 小時下 40 毫米，像夏天午後的雷陣雨）"
+      }
+    ]
+  }
+}

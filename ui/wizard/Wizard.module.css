@@ -1,0 +1,181 @@
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-1) var(--space-page) 28px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  white-space: nowrap;
+}
+
+/* 文字按鈕的左緣對齊卡片裡的字 */
+.leave {
+  padding-left: 0;
+  white-space: normal;
+  text-align: left;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-4);
+}
+
+/* 共用卡片預設占滿卡片牆的六欄，這裡一張一欄 */
+.main > section {
+  grid-column: auto;
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title h1:focus {
+  outline: none;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  font-size: var(--text-s);
+  color: var(--color-text-muted);
+}
+
+.hint {
+  font-size: var(--text-s);
+  color: var(--color-text-muted);
+}
+
+.unknown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.unknown .hint {
+  flex: 1 1 200px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+/* 格線是底色從縫隙露出來 */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5px;
+  margin: 0;
+  padding: 0;
+  border: var(--border-card);
+  background: var(--draw-ink);
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex: 1 1 124px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 92px;
+  padding: 14px;
+  border: 0;
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.step:hover {
+  background: var(--color-surface-dim);
+}
+
+.step[aria-current] {
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+}
+
+.stepName {
+  font-size: var(--text-s);
+  color: var(--color-text-muted);
+}
+
+.stepValue {
+  font-weight: var(--weight-bold);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--size-control-small);
+  padding: var(--space-1) 0;
+  border: 0;
+  border-bottom: var(--border-soft);
+  background: transparent;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--color-surface-dim);
+}
+
+.rowName {
+  color: var(--color-text-muted);
+}
+
+.rowValue {
+  font-weight: var(--weight-bold);
+  text-align: right;
+}
+
+.advanced summary {
+  min-height: var(--size-control-small);
+  align-content: center;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
