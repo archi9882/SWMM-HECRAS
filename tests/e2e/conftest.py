@@ -116,7 +116,11 @@ def server(dialogs, tmp_path, monkeypatch):
         def log_message(self, *_):
             pass
 
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    class Server(ThreadingHTTPServer):
+        # 畫面會同時要很多字型檔。預設只排 5 個，Windows 排滿就直接拒絕連線
+        request_queue_size = 128
+
+    httpd = Server(("127.0.0.1", 0), Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{httpd.server_port}/"
     httpd.shutdown()
