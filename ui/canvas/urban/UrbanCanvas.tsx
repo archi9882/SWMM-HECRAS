@@ -63,12 +63,13 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
     onEdit(result.project);
     onSelect(result.selection);
     // 接著往下游接，不用重新點起點
-    setSource(from.kind === "catchment" || to.kind === "outfall" ? null : to);
+    setSource(to.kind === "outfall" ? null : to);
   };
 
   const pick = (item: Selection) => {
     setRefusal(null);
-    if (source) join(source, item);
+    // 水不會流進土地，所以點土地就是要重新從那裡開始接
+    if (source && item.kind !== "catchment") join(source, item);
     else if (item.kind === "outfall") setRefusal("出口是水的終點。請從上游的土地或人孔開始點。");
     else if (item.kind === "conduit" || item.kind === "orifice")
       setRefusal("請點土地、人孔或滯洪池，不是點水管。");
