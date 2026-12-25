@@ -18,6 +18,8 @@ def read(name):
 
 EXAMPLES = read("examples/examples.json")
 QUESTIONS = read("parameters.json")["questions"]
+BY_ID = {q["id"]: q for q in QUESTIONS}
+SCENARIOS = read("scenarios.json")
 TERMS = read("terms.json")
 RAIN = read("rain.json")
 
@@ -89,34 +91,58 @@ def test_rain_scenarios_fit_the_contract_and_state_their_peak():
     assert peaks == sorted(set(peaks))
 
 
-def test_references_exist():
-    terms = {t["id"] for t in TERMS}
-    sources = read("sources.json")
-    rains = {s["id"] for s in RAIN["scenarios"]}
-    assert len(terms) == len(TERMS)
-    assert RAIN["default"] in rains
-    for question in QUESTIONS:
-        assert set(question["terms"]) <= terms
-        options = {o["id"]: o for o in question["options"]}
-        if question["kind"] == "choice":
-            assert question["default"] in options
-        if question["kind"] == "rational":
-            assert question["default"]["land"] in options
-            assert question["default"]["rain"] in rains
-        if question["kind"] == "rain":
-            assert question["default"] in rains
-        for option in options.values():
-            if limits := option.get("range"):
-                (value,) = option["values"].values()
-                assert limits["min"] <= value <= limits["max"]
-        assert question["basis"] in {"reference", "judgement"}
-        assert question["basis"] == "judgement" or question["sources"]
-    cited = [*QUESTIONS, *read("parameters.json")["fixed"], RAIN]
-    assert {s for item in cited for s in item["sources"]} == set(sources)
+def check_answer(question, answer):
+    """建議值要落在題目允許的範圍或選項裡。"""
+    if question["kind"] == "number":
+        fields = {f["key"]: f for f in question["fields"]}
+        assert set(answer) <= set(fields)
+        for key, value in answer.items():
+            assert fields[key]["min"] <= value <= fields[key]["max"]
+    elif question["kind"] == "rain":
+        assert answer in {s["id"] for s in RAIN["scenarios"]}
+    else:
+        assert question["kind"] == "choice"
+        assert answer in {o["id"] for o in question["options"]}
 
 
-def test_eight_questions_per_model():
-    assert [q["model"] for q in QUESTIONS] == ["urban"] * 8 + ["river"] * 8
+@pytest.mark.parametrize("question", QUESTIONS, ids=lambda q: q["id"])
+def test_question(question):
+    assert set(question["terms"]) <= {t["id"] for t in TERMS}
+    assert question["basis"] in {"reference", "judgement"}
+    assert question["basis"] == "judgement" or question["sources"]
+    if question["kind"] == "number":
+        default = {f["key"]: f["default"] for f in question["fields"]}
+        filled = question["assumption"].format(**default)
+    else:
+        default = question["default"]
+        filled = question["assumption"].format(label="", description="")
+    assert "{" not in filled
+    check_answer(question, default)
+    for option in question.get("options", []):
+        if limits := option.get("range"):
+            [value] = [v for v in option["values"].values() if isinstance(v, int | float)]
+            assert limits["min"] <= value <= limits["max"]
+        for field in option.get("fields", []):
+            assert field["min"] <= field["default"] <= field["max"]
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])
+def test_scenario(scenario):
+    used = [*scenario["questions"], *scenario["advanced"]]
+    assert len(used) == len(set(used))
+    assert scenario["model"] in {"urban", "river"}
+    for id, default in scenario["defaults"].items():
+        assert id in used
+        check_answer(BY_ID[id], default)
+
+
+def test_nothing_is_unused():
+    assert len(BY_ID) == len(QUESTIONS)
+    assert {q for s in SCENARIOS for q in [*s["questions"], *s["advanced"]]} == set(BY_ID)
+    assert len({t["id"] for t in TERMS}) == len(TERMS)
+    assert RAIN["default"] in {s["id"] for s in RAIN["scenarios"]}
+    cited = [*QUESTIONS, *SCENARIOS, *read("parameters.json")["fixed"], RAIN]
+    assert {s for item in cited for s in item["sources"]} == set(read("sources.json"))
 
 
 def test_text_is_traditional_chinese():
