@@ -1,0 +1,273 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stage {
+  position: relative;
+  padding: 0;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 50vh, 620px);
+  background: var(--draw-paper) var(--bg-image) center / cover;
+  touch-action: none;
+  user-select: none;
+}
+
+.tools {
+  position: absolute;
+  inset: auto 0 var(--space-3);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: calc(100% - 24px);
+  padding: var(--space-1);
+  border: var(--border-card);
+  background: var(--color-surface);
+  pointer-events: auto;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 var(--space-1);
+  background: var(--color-outline-soft);
+}
+
+.hint {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  max-width: calc(100% - 140px);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-soft);
+  background: var(--color-surface);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hint.refused {
+  border-color: var(--color-danger);
+  color: var(--color-danger-text);
+}
+
+.zoom {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  border: var(--border-soft);
+  background: var(--color-surface);
+}
+
+.item {
+  cursor: pointer;
+  outline: none;
+}
+
+.item text,
+.label {
+  fill: var(--draw-ink);
+  font-size: 14px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--draw-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.item .inside {
+  stroke: none;
+  font-weight: var(--weight-bold);
+}
+
+.item:focus-visible .outline {
+  stroke: var(--draw-selected);
+  stroke-width: 4px;
+}
+
+.outline {
+  stroke: var(--draw-ink);
+  stroke-width: 2px;
+}
+
+.selected .outline {
+  stroke: var(--draw-selected);
+  stroke-width: 4px;
+}
+
+.selected text {
+  font-weight: var(--weight-bold);
+}
+
+.problem .outline {
+  stroke: var(--draw-danger);
+  stroke-width: 4px;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+}
+
+.about {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.about > p {
+  text-wrap: pretty;
+}
+
+.values {
+  flex: 1.6 1 380px;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.advanced {
+  margin-top: var(--space-4);
+}
+
+.advanced summary {
+  min-height: 32px;
+  margin-bottom: var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.kind {
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+}
+
+.objectName {
+  font-family: var(--font-heading);
+  font-size: var(--text-object);
+  font-weight: 400;
+}
+
+.nameInput {
+  width: 100%;
+  margin-left: -6px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--color-outline-soft);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: var(--text-object);
+  line-height: var(--leading-tight);
+}
+
+.nameInput:hover {
+  border-color: var(--color-outline-soft);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bars {
+  width: 100%;
+  height: 56px;
+}
+
+.issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rainRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow: auto;
+  padding: 3px;
+}
+
+.riverStage {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+
+.profile {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 19vh, 220px);
+  border-bottom: var(--border-card);
+  background: var(--draw-paper) var(--bg-image) center / cover;
+  touch-action: none;
+  user-select: none;
+}
+
+.section {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 34vh, 440px);
+  background: var(--draw-paper);
+  touch-action: none;
+  user-select: none;
+}
+
+.axis {
+  fill: var(--draw-ink-muted);
+  font-size: 12px;
+}
+
+.file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

@@ -11,8 +11,7 @@ import type {
   UniformRain,
   UrbanModel,
 } from "../../../contracts/generated/contracts";
-import parameters from "../../../content/parameters.json";
-import rain from "../../../content/rain.json";
+import { DEFAULT_RAIN, suggested, suggestedValue } from "../content";
 import {
   assume,
   change,
@@ -54,25 +53,17 @@ export const KIND_NAMES: Record<ItemKind, string> = {
 /** 集水區還沒接到任何地方時的 outlet_id。格式不允許空字串，檢查時會提醒使用者。 */
 export const UNCONNECTED = "-";
 
-const PIPE_SLOPE = 0.005;
 const ORIFICE_DROP = 0.1;
-
-const defaults = (id: string): Record<string, number> =>
-  Object.fromEntries(
-    parameters.questions
-      .find((question) => question.id === id)!
-      .fields!.map((field) => [field.key, field.default]),
-  );
-const ROUGHNESS = parameters.questions.find((question) => question.id === "pipe_roughness")!;
+const PIPE_SLOPE = suggestedValue("pipe_slope", "slope");
 const PIPE = {
-  diameter_m: defaults("pipe_size").diameter_m,
-  length_m: defaults("pipes").length_m,
-  roughness_n: (
-    ROUGHNESS.options!.find((option) => option.id === ROUGHNESS.default)!.values as { roughness_n: number }
-  ).roughness_n,
+  length_m: suggested("pipes", "length_m"),
+  diameter_m: suggested("pipe_size", "diameter_m"),
+  roughness_n: suggestedValue("pipe_roughness", "roughness_n"),
 };
-const AREA_HA = defaults("area").area_ha;
-const IMPERVIOUS_PCT = defaults("impervious").impervious_pct;
+const AREA_HA = suggested("area", "area_ha");
+const IMPERVIOUS_PCT = suggested("impervious", "impervious_pct");
+const MANHOLE_DEPTH_M = suggested("manhole_depth", "depth_m");
+const POND_DEPTH_M = suggested("pond_depth", "depth_m");
 
 /** 漫地流寬度，見 content/README.md。 */
 export const defaultWidth = (areaHa: number) => round(Math.sqrt(areaHa * 10_000));
@@ -100,7 +91,6 @@ export const linksOf = (model: UrbanModel): Array<{ kind: LinkKind; link: Condui
 ];
 
 export function emptyUrban(): UrbanProject {
-  const heavy = rain.scenarios.find((scenario) => scenario.id === rain.default)!;
   return {
     schema_version: 1,
     name: "我的排水模型",
@@ -112,11 +102,14 @@ export function emptyUrban(): UrbanProject {
       conduits: [],
       ponds: [],
       orifices: [],
-      rain: heavy.rain as UniformRain,
+      rain: DEFAULT_RAIN.rain,
       simulation: { duration_min: 300, report_step_s: 60 },
     },
     assumptions: [
-      { path: "/model/rain", label: `雨量假設為${heavy.label}，1 小時下 40 毫米` },
+      {
+        path: "/model/rain",
+        label: `雨量假設為${DEFAULT_RAIN.label}（${DEFAULT_RAIN.description.replace(/。$/, "")}）`,
+      },
     ],
   };
 }
@@ -170,21 +163,21 @@ export function addItem(
         name: freshName("# 號人孔", names(kind)),
         ...place,
         invert_m: 8.5,
-        depth_m: 1.5,
+        depth_m: MANHOLE_DEPTH_M,
       });
       note("invert_m", "的底部高度由軟體假設");
-      note("depth_m", "假設深 1.5 公尺");
+      note("depth_m", `假設深 ${MANHOLE_DEPTH_M} 公尺`);
     } else if (kind === "pond") {
       model.ponds.push({
         id: nodeId("T"),
         name: freshName("# 號滯洪池", names(kind)),
         ...place,
         invert_m: 8,
-        depth_m: 2,
+        depth_m: POND_DEPTH_M,
         area_m2: 200,
       });
       note("invert_m", "的池底高度由軟體假設");
-      note("depth_m", "假設深 2 公尺");
+      note("depth_m", `假設深 ${POND_DEPTH_M} 公尺`);
       note("area_m2", "池底假設為 200 平方公尺");
     } else {
       model.outfalls.push({
@@ -313,6 +306,16 @@ export function convertLink(
       levelLink(draft, link.from_id, link.to_id);
     }),
   };
+}
+
+export function reverseLink(project: UrbanProject, selection: Selection): UrbanProject {
+  return change(project, (draft) => {
+    const link = findItem(draft.model, selection)?.item as Conduit | undefined;
+    if (!link) return;
+    [link.from_id, link.to_id] = [link.to_id, link.from_id];
+    [link.from_offset_m, link.to_offset_m] = [link.to_offset_m, link.from_offset_m];
+    levelLink(draft, link.from_id, link.to_id);
+  });
 }
 
 // ---- 高程 ----

@@ -22,8 +22,9 @@ export function change<P extends Project>(project: P, mutate: (draft: P) => void
 
 const covers = (outer: string, inner: string) => inner === outer || inner.startsWith(`${outer}/`);
 
+/** 假設可能記在上層，例如 shape 是假設時，shape/diameter_m 也是。 */
 export const isAssumed = (project: Project, path: string) =>
-  project.assumptions.some((item) => covers(path, item.path));
+  project.assumptions.some((item) => covers(path, item.path) || covers(item.path, path));
 
 export function assume(draft: Project, path: string, label: string): void {
   settle(draft, path);
