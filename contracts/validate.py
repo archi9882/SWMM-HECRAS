@@ -3,11 +3,59 @@
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter
 from collections.abc import Iterable, Iterator
+from typing import Any
+
+import msgspec
 
 from contracts.issues import Issue, Target
 from contracts.project import CrossSection, Project, RiverModel, UrbanModel
+
+_KINDS = {
+    "catchments": "catchment",
+    "junctions": "junction",
+    "outfalls": "outfall",
+    "conduits": "conduit",
+    "reaches": "reach",
+    "sections": "section",
+    "profiles": "flow_profile",
+}
+
+
+def parse_project(raw: Any) -> Project | Issue:
+    """把畫面傳來的資料轉成 Project。數值不合格式時，回傳指向該物件的問題。"""
+    try:
+        return msgspec.convert(raw, Project)
+    except msgspec.ValidationError as error:
+        return _invalid_value(raw, str(error))
+
+
+def _invalid_value(raw: Any, detail: str) -> Issue:
+    # msgspec 的訊息結尾是位置，例如：- at `$.model.conduits[0].length_m`
+    match = re.search(r"at `\$\.?(.*)`$", detail)
+    path = re.findall(r"\w+", match[1]) if match else []
+    kind = field = name = id = None
+    value = raw
+    for position, key in enumerate(path):
+        try:
+            value = value[int(key)] if isinstance(value, list) else value[key]
+        except (KeyError, IndexError, TypeError, ValueError):
+            break
+        if key.isdigit() and path[position - 1] in _KINDS and isinstance(value, dict):
+            kind, id, name = _KINDS[path[position - 1]], value.get("id"), value.get("name")
+            field = path[position + 1] if position + 1 < len(path) else None
+    where = f"「{name}」" if name else "模型"
+    return Issue(
+        severity="error",
+        code="model.invalid_value",
+        message=f"{where}有一個數值空白或不合理。",
+        fix="請檢查這個物件的數值，長度、面積等必須大於 0。",
+        target=Target(kind=kind, id=id if isinstance(id, str) else None, field=field)
+        if kind
+        else None,
+    )
 
 
 def check_project(project: Project) -> list[Issue]:
