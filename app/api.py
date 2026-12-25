@@ -6,6 +6,7 @@ UserError 與 ProjectFileError 的訊息可以直接顯示給使用者。
 
 from __future__ import annotations
 
+import base64
 import logging
 import math
 import threading
@@ -38,6 +39,7 @@ log = logging.getLogger(__name__)
 Compute = Callable[[Project, Engine], RunResult]
 
 FILE_TYPES = (f"專案檔 (*{FILE_EXTENSION})",)
+EXPORT_TYPES = {".png": "PNG 圖片 (*.png)", ".csv": "CSV 表格 (*.csv)"}
 
 
 class UserError(Exception):
@@ -170,6 +172,26 @@ class Api:
             return [str(path) for path in engine.export(parsed, Path(folder))]
         except OSError as error:
             raise UserError("無法匯出，請確認資料夾可以寫入，或換個位置。") from error
+
+    def save_export(self, filename: str, data_base64: str) -> str | None:
+        """把結果頁的圖片或 CSV 存成檔案，回傳存檔位置。使用者取消時回傳 None。"""
+        suffix = Path(filename).suffix.lower()
+        if suffix not in EXPORT_TYPES:
+            raise UserError("只能存成 PNG 圖片或 CSV 表格。")
+        path = self._ask(
+            webview.FileDialog.SAVE,
+            save_filename=_safe_filename(Path(filename).stem) + suffix,
+            file_types=(EXPORT_TYPES[suffix],),
+        )
+        if path is None:
+            return None
+        if not path.lower().endswith(suffix):
+            path += suffix
+        try:
+            Path(path).write_bytes(base64.b64decode(data_base64))
+        except OSError as error:
+            raise UserError("無法存檔，請關閉正在使用這個檔案的程式，或換個位置。") from error
+        return path
 
     def _ask_export_folder(self) -> str | None:
         """SWMM 和 HEC-RAS 在含中文的路徑裡可能打不開或算不了，先提醒，讓使用者能重選。"""

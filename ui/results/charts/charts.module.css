@@ -1,0 +1,235 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+}
+
+.svg text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  fill: var(--color-text);
+}
+
+.svg text.minor {
+  font-size: 14px;
+  fill: var(--color-text-muted);
+}
+
+.svg text.small {
+  font-size: 14px;
+}
+
+.svg text.strong {
+  font-weight: var(--weight-bold);
+}
+
+/* 字壓在線上時仍看得清楚 */
+.svg text.halo {
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.sky {
+  fill: var(--draw-sky);
+}
+
+.ground {
+  fill: url(#hatch-loam);
+}
+
+.groundLine {
+  fill: none;
+  stroke: var(--draw-ground-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.water {
+  fill: url(#hatch-water);
+}
+
+.surfaceLine {
+  fill: none;
+  stroke: var(--draw-current);
+  stroke-width: 2.5;
+}
+
+.pipe {
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.flood {
+  fill: url(#hatch-water);
+  stroke: var(--draw-danger);
+  stroke-width: 3;
+}
+
+.previous {
+  fill: none;
+  stroke: var(--draw-previous);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.grid {
+  stroke: var(--draw-grid);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--color-outline-soft);
+  stroke-width: 1;
+}
+
+.cursor {
+  stroke: var(--color-outline);
+  stroke-width: 1;
+}
+
+.limit {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--draw-ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.main {
+  fill: none;
+  stroke: var(--draw-current);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.inflow {
+  fill: none;
+  stroke: var(--draw-previous);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.rain {
+  fill: var(--draw-rain);
+}
+
+.dot {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.dot.main {
+  fill: var(--draw-current);
+}
+
+.dot.inflow {
+  fill: var(--draw-previous);
+}
+
+.dot.previous {
+  fill: var(--draw-previous);
+  stroke-dasharray: none;
+}
+
+.dot.limit {
+  fill: var(--color-text-muted);
+  stroke-dasharray: none;
+}
+
+.leftBank {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 2;
+}
+
+.rightBank {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+}
+
+.alert {
+  fill: var(--draw-danger);
+}
+
+.selected {
+  fill: var(--draw-selected);
+  opacity: 0.14;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend svg {
+  flex: none;
+}
+
+.bar {
+  fill: var(--draw-current);
+}
+
+.barBefore {
+  fill: var(--draw-ink-muted);
+}
+
+.barWithout {
+  fill: var(--draw-previous);
+}
+
+/* 高程刻度與標籤 */
+.rule {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 1.5;
+}
+
+.flag {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 1.2;
+}
+
+.tag {
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
+  stroke-width: 1;
+}
+
+.svg text.alertText {
+  font-weight: var(--weight-bold);
+  fill: var(--color-danger-text);
+}

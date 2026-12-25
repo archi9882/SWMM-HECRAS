@@ -34,7 +34,7 @@ export const exampleFor = (scenarioId: string): Example | null =>
   (examples as Example[]).find((example) => example.id === EXAMPLE_OF[scenarioId]) ?? null;
 
 /** 範例直接從檔案匯入，沒有經過 Python 補上預設欄位，所以在這裡補。 */
-export function exampleProject(example: Example): Project {
+export function exampleProject(example: Pick<Example, "id">): Project {
   const project = structuredClone(example.id === "urban" ? urbanExample : riverExample) as Project;
   if (project.model.type === "urban") {
     project.model.ponds ??= [];

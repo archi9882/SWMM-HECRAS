@@ -1,3 +1,4 @@
+import base64
 import re
 import tempfile
 import threading
@@ -111,6 +112,16 @@ def test_recent_projects(tmp_path, data_dir):
     assert Path(river).exists()
     (data_dir / "recent.json").write_text("壞掉", encoding="utf-8")
     assert api.recent_projects() == []
+
+
+def test_save_export(tmp_path):
+    data = base64.b64encode("\ufeff水深\r\n".encode()).decode()
+    saved = api_with_dialog((str(tmp_path / "結果"),)).save_export("結果.csv", data)
+    assert saved == str(tmp_path / "結果.csv")
+    assert Path(saved).read_bytes().decode("utf-8-sig") == "水深\r\n"
+    assert api_with_dialog(None).save_export("結果.png", data) is None
+    with pytest.raises(UserError, match="PNG"):
+        api_with_dialog((str(tmp_path / "x"),)).save_export("x.exe", data)
 
 
 def test_dialog_cancelled_and_unreadable_file(tmp_path):
