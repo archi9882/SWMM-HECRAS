@@ -26,7 +26,7 @@ export const SECTIONS = `${REACH}/sections`;
 
 export const BED_MATERIALS = parameters.questions
   .find((question) => question.id === "bed_material")!
-  .options.map((option) => ({
+  .options!.map((option) => ({
     id: option.id,
     label: option.label,
     n: (option.values as { channel: number }).channel,

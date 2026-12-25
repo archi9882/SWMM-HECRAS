@@ -57,9 +57,20 @@ export const UNCONNECTED = "-";
 const PIPE_SLOPE = 0.005;
 const ORIFICE_DROP = 0.1;
 
-const defaults = (id: string) =>
-  parameters.questions.find((question) => question.id === id)!.default as unknown as Record<string, number>;
-const PIPE = defaults("pipe_size");
+const defaults = (id: string): Record<string, number> =>
+  Object.fromEntries(
+    parameters.questions
+      .find((question) => question.id === id)!
+      .fields!.map((field) => [field.key, field.default]),
+  );
+const ROUGHNESS = parameters.questions.find((question) => question.id === "pipe_roughness")!;
+const PIPE = {
+  diameter_m: defaults("pipe_size").diameter_m,
+  length_m: defaults("pipes").length_m,
+  roughness_n: (
+    ROUGHNESS.options!.find((option) => option.id === ROUGHNESS.default)!.values as { roughness_n: number }
+  ).roughness_n,
+};
 const AREA_HA = defaults("area").area_ha;
 const IMPERVIOUS_PCT = defaults("impervious").impervious_pct;
 
