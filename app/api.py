@@ -7,15 +7,17 @@ UserError 與 ProjectFileError 的訊息可以直接顯示給使用者。
 from __future__ import annotations
 
 import logging
+import math
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import msgspec
 import webview
 
-from app import registry
+from app import recent, registry
 from app.branding import APP_NAME, APP_VERSION, FILE_EXTENSION
 from contracts import (
     Cancelled,
@@ -32,6 +34,8 @@ from contracts import (
 )
 
 log = logging.getLogger(__name__)
+
+Compute = Callable[[Project, Engine], RunResult]
 
 FILE_TYPES = (f"專案檔 (*{FILE_EXTENSION})",)
 
@@ -66,6 +70,7 @@ class Api:
             project = load_project(path)
         except OSError as error:
             raise UserError("無法讀取這個檔案，它可能已被移動或刪除。") from error
+        recent.remember(path, project)
         return {"path": path, "project": msgspec.to_builtins(project)}
 
     def save_project(self, project: dict[str, Any], path: str | None = None) -> str | None:
@@ -85,7 +90,21 @@ class Api:
             save_project(parsed, path)
         except OSError as error:
             raise UserError("無法存檔，請確認資料夾可以寫入，或換個位置。") from error
+        recent.remember(path, parsed)
         return path
+
+    def recent_projects(self) -> list[dict[str, Any]]:
+        """最近開過或存過的專案，新的在前。"""
+        return msgspec.to_builtins(recent.listed())
+
+    def forget_recent(self, path: str) -> None:
+        """從清單移除，不會刪除檔案。"""
+        recent.forget(path)
+
+    def set_unsaved(self, unsaved: bool) -> None:
+        """有還沒存的修改時，關閉視窗前會先詢問。"""
+        assert self._window is not None
+        self._window.confirm_close = unsaved
 
     def check(self, project: dict[str, Any], engine_id: str) -> list[dict[str, Any]]:
         parsed = parse_project(project)
@@ -94,17 +113,40 @@ class Api:
 
     def run(self, project: dict[str, Any], engine_id: str) -> dict[str, Any] | None:
         """檢查並計算，算完才回傳。使用者取消時回傳 None。"""
-        if not self._running.acquire(blocking=False):
-            raise UserError("上一次計算還沒結束，請等它完成或先取消。")
-        try:
-            self._cancel.clear()
-            self._progress = 0.0
-            result = self._run(project, engine_id)
-        except Cancelled:
-            return None
-        finally:
-            self._running.release()
+        result = self._compute(
+            project, engine_id, lambda parsed, engine: engine.run(parsed, self._report)
+        )
         return msgspec.to_builtins(result)
+
+    def size_pond(
+        self, project: dict[str, Any], pond_id: str, target_cms: float | None
+    ) -> dict[str, Any] | None:
+        """找出放流不超過 target_cms、又不溢出的最小滯洪池。進度與取消和 run 共用。
+
+        回傳換上新池面積和放流孔的 project，以及它的計算結果 result。
+        找不到合適的大小時 project 是 None，原因在 result。使用者取消時整個回傳 None。
+        """
+        # 畫面的欄位留白時會傳來 null
+        if target_cms is None or not 0 < target_cms < math.inf:
+            raise UserError("最大放流量必須大於 0。")
+        resized: Project | None = None
+
+        def compute(parsed: Project, engine: Engine) -> RunResult:
+            nonlocal resized
+            from engine.urban.sizing import size_pond
+
+            if not any(p.id == pond_id for p in parsed.model.ponds):
+                raise UserError("找不到這個滯洪池，它可能已被刪除。")
+            if sum(o.from_id == pond_id for o in parsed.model.orifices) != 1:
+                raise UserError("滯洪池要剛好有一個放流孔，才能計算大小。")
+            size = size_pond(parsed, pond_id, target_cms, self._report)
+            resized = size.project
+            return size.result
+
+        result = self._compute(project, "swmm", compute)
+        if result is None:
+            return None
+        return msgspec.to_builtins({"project": resized, "result": result})
 
     def run_progress(self) -> float:
         """計算進度，0 到 1。"""
@@ -129,7 +171,22 @@ class Api:
         except OSError as error:
             raise UserError("無法匯出，請確認資料夾可以寫入，或換個位置。") from error
 
-    def _run(self, raw: dict[str, Any], engine_id: str) -> RunResult:
+    def _compute(self, raw: dict[str, Any], engine_id: str, compute: Compute) -> RunResult | None:
+        """一次只允許一個計算。使用者取消時回傳 None。"""
+        if not self._running.acquire(blocking=False):
+            raise UserError("上一次計算還沒結束，請等它完成或先取消。")
+        try:
+            self._cancel.clear()
+            self._progress = 0.0
+            return self._check_and_compute(raw, engine_id, compute)
+        except Cancelled:
+            return None
+        finally:
+            self._running.release()
+
+    def _check_and_compute(
+        self, raw: dict[str, Any], engine_id: str, compute: Compute
+    ) -> RunResult:
         started = time.perf_counter()
         info = registry.engine_info(engine_id)
 
@@ -151,7 +208,7 @@ class Api:
             issues = _check(project, engine)
             if has_errors(issues):
                 return failed(issues)
-            result = engine.run(project, self._report)
+            result = compute(project, engine)
         except (Cancelled, UserError):
             raise
         except Exception:

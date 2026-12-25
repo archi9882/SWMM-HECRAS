@@ -1,0 +1,96 @@
+/* 全部的顏色、字型、圓角與間距只寫在這裡。換風格時只改這個檔案。
+   元件與各頁面一律用 var(--…)，不要另外寫死數值。目前是暫用的樣式，正式美術還沒選定。 */
+:root {
+  color-scheme: light;
+
+  /* 介面顏色 */
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-surface-dim: #ebeef3;
+  --color-text: #181c20;
+  --color-text-muted: #42474e;
+  --color-outline: #72777f;
+  --color-outline-soft: #c2c7cf;
+  --color-primary: #0069b0;
+  --color-primary-strong: #00548e;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #cfe5ff;
+  --color-on-primary-soft: #001d34;
+  --color-danger: #b3261e;
+  --color-on-danger: #ffffff;
+  --color-danger-soft: #ffdad6;
+  --color-on-danger-soft: #410002;
+  --color-warning: #8a5300;
+  --color-warning-soft: #ffe9c9;
+  --color-on-warning-soft: #2c1700;
+  --color-success: #2b6a30;
+  --color-success-soft: #d5f0d3;
+  --color-on-success-soft: #002106;
+  --color-scrim: rgb(0 0 0 / 0.4);
+
+  /* 圖面顏色 */
+  --draw-sky: #e6f1fb;
+  --draw-paper: #f4f7f1;
+  --draw-grid: #dfe5da;
+  --draw-land: #dce8d3;
+  --draw-land-line: #5e7a4c;
+  --draw-land-selected: #a9d0f5;
+  --draw-ground: #c9a77c;
+  --draw-ground-line: #7a5a33;
+  --draw-pavement: #5d646c;
+  --draw-grass: #6fa04f;
+  --draw-pipe: #42474e;
+  --draw-node: #ffffff;
+  --draw-water: #5ca8de;
+  --draw-water-deep: #1d6fa8;
+  --draw-rain: #0069b0;
+  --draw-danger: #b3261e;
+  --draw-previous: #8d6bb0;
+  --draw-selected: #0069b0;
+
+  /* 字 */
+  --font-body: "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC",
+    sans-serif;
+  --font-heading: var(--font-body);
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.35;
+  --leading-body: 1.6;
+
+  /* 形狀 */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--color-outline);
+  --border-soft: 1px solid var(--color-outline-soft);
+  --shadow-low: 0 1px 3px rgb(0 0 0 / 0.24);
+  --shadow-high: 0 6px 24px rgb(0 0 0 / 0.22);
+  --focus-ring: 3px solid var(--color-primary);
+
+  /* 間距與大小 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --size-control: 48px;
+  --size-control-small: 44px;
+  --size-icon: 20px;
+
+  --motion-fast: 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
+}

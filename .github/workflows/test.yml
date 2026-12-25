@@ -24,9 +24,17 @@ jobs:
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run pytest
-      - name: TypeScript 型別
-        if: runner.os == 'Linux'
-        run: npx --yes --package typescript@5 tsc --noEmit --strict app/api.ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: 畫面的測試與建置
+        working-directory: ui
+        run: |
+          npm ci
+          npm test
+          npm run build
       - name: 開啟視窗
         if: runner.os == 'Windows'
         run: uv run python -m app --smoke-test

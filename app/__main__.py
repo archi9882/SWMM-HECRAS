@@ -37,6 +37,7 @@ def main() -> int:
         height=800,
         min_size=(960, 640),
         text_select=True,
+        localization={"global.quitConfirmation": "還有修改沒有存檔，確定要關閉嗎？"},
     )
     api._window = window
 
