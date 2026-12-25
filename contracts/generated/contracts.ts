@@ -10,7 +10,7 @@ export interface Assumption {
   label: string;
 }
 
-/** 集水區：雨落在上面，流到 `outlet_id` 指定的節點。 */
+/** 集水區：雨落在上面，流到 `outlet_id` 指定的人孔、滯洪池或出口。 */
 export interface Catchment {
   id: string;
   name: string;
@@ -156,12 +156,12 @@ export interface KnownStage {
   level_m: number;
 }
 
-/** 人孔或出口。 */
+/** 人孔、滯洪池或出口。 */
 export interface NodeResult {
   id: string;
   /** 水深，從節點底部量起。 */
   depth_m: Array<number>;
-  /** 冒出地面的流量。 */
+  /** 冒出地面（滯洪池則是溢出池頂）的流量。 */
   flooding_cms: Array<number>;
   max_depth_m: number;
   max_depth_time_s: number;
@@ -176,6 +176,30 @@ export interface NormalDepth {
   slope: number;
 }
 
+/** 滯洪池的放流孔，開在池壁上，從 `from_id` 流向 `to_id`。 */
+export interface Orifice {
+  id: string;
+  name: string;
+  /** 必須是滯洪池。 */
+  from_id: string;
+  /** 人孔、出口或另一座滯洪池。 */
+  to_id: string;
+  shape: Circle | Rectangle;
+  /** 孔的底部比池底高多少。 */
+  offset_m: number;
+  discharge_coefficient: number;
+}
+
+/** 滯洪池的放流孔。 */
+export interface OrificeResult {
+  id: string;
+  /** 正值代表從 from_id 流向 to_id。 */
+  flow_cms: Array<number>;
+  /** 流量絕對值的最大值。 */
+  max_flow_cms: number;
+  max_flow_time_s: number;
+}
+
 export interface Outfall {
   id: string;
   name: string;
@@ -183,6 +207,20 @@ export interface Outfall {
   y: number;
   invert_m: number;
   boundary: FreeOutfall | FixedStage;
+}
+
+/** 滯洪池：垂直池壁，先把水存起來再慢慢放掉。水深超過 depth_m 就會溢出。 */
+export interface Pond {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  /** 池底高程。 */
+  invert_m: number;
+  /** 從池底到池頂的深度。 */
+  depth_m: number;
+  /** 池底面積，乘上 depth_m 就是容量。 */
+  area_m2: number;
 }
 
 export interface ProfileResult {
@@ -297,7 +335,7 @@ export interface SteadyFlow {
 
 /** 問題所在的物件。 */
 export interface Target {
-  kind: "catchment" | "conduit" | "flow_profile" | "junction" | "outfall" | "rain" | "reach" | "section" | "simulation";
+  kind: "catchment" | "conduit" | "flow_profile" | "junction" | "orifice" | "outfall" | "pond" | "rain" | "reach" | "section" | "simulation";
   /** rain 與 simulation 沒有 id。 */
   id: string | null;
   /** 欄位名稱，例如 length_m。 */
@@ -319,6 +357,8 @@ export interface UrbanModel {
   junctions: Array<Junction>;
   outfalls: Array<Outfall>;
   conduits: Array<Conduit>;
+  ponds: Array<Pond>;
+  orifices: Array<Orifice>;
   rain: UniformRain | RainSeries;
   simulation: UrbanSimulation;
 }
@@ -331,6 +371,7 @@ export interface UrbanResult {
   catchments: Array<CatchmentResult>;
   nodes: Array<NodeResult>;
   conduits: Array<ConduitResult>;
+  orifices: Array<OrificeResult>;
   /** 地表逕流的水量平衡誤差。 */
   runoff_error_pct: number;
   /** 管網水流的水量平衡誤差。 */

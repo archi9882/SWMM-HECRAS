@@ -16,6 +16,8 @@ class Target(Base, kw_only=True):
         "junction",
         "outfall",
         "conduit",
+        "pond",
+        "orifice",
         "rain",
         "simulation",
         "reach",
