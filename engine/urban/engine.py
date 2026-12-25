@@ -108,7 +108,10 @@ class SwmmEngine:
 
     def export(self, project: Project, destination: Path) -> list[Path]:
         """寫出可以用官方 SWMM 開啟的 .inp 檔，不覆蓋已有的檔案。"""
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", project.name).strip(" .") or "model"
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", project.name).strip(" .")
+        # Windows 版 SWMM 打不開含中文的檔名
+        if not name or not name.isascii():
+            name = "model"
         content = build_inp(project.model)
         number = 1
         while True:
