@@ -130,7 +130,7 @@ export function PondViews({ run, before }: { run: UrbanRun; before: UrbanRun | n
           </>
         )}
       </ChartCard>
-      <ChartCard size="medium" title="池子讓水慢慢流走" note="單位：每秒立方公尺">
+      <ChartCard size="medium" title="流進和流出池子的水" note="單位：每秒立方公尺">
         {(ref) => (
           <>
             <TimeChart
