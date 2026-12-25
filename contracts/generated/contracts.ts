@@ -129,7 +129,7 @@ export interface FreeOutfall {
 export interface Issue {
   /** error 代表不能計算或結果不可用。 */
   severity: "error" | "warning";
-  /** 給程式判斷用的固定代碼，格式為「來源.名稱」，例如 river.supercritical。 */
+  /** 給程式判斷用的固定代碼，格式為「來源.名稱」，例如 model.no_outfall。 */
   code: string;
   /** 白話說明哪裡不對。 */
   message: string;

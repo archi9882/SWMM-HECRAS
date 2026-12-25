@@ -46,7 +46,7 @@ from contracts.results import (
     SectionResult,
     UrbanResult,
 )
-from contracts.validate import check_project
+from contracts.validate import check_project, parse_project
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -97,5 +97,6 @@ __all__ = [
     "encode_project",
     "has_errors",
     "load_project",
+    "parse_project",
     "save_project",
 ]
