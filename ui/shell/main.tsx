@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "../theme/index.css";
+import "../theme";
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(

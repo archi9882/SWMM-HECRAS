@@ -1,78 +1,97 @@
-/* 全部的顏色、字型、圓角與間距只寫在這裡。換風格時只改這個檔案。
-   元件與各頁面一律用 var(--…)，不要另外寫死數值。目前是暫用的樣式，正式美術還沒選定。 */
+/* 全部的顏色、字型、圓角與間距只寫在這裡，風格是「測繪圖」。
+   元件與各頁面一律用 var(--…)，不要另外寫死數值。 */
 :root {
   color-scheme: light;
 
   /* 介面顏色 */
-  --color-bg: #f7f9fc;
-  --color-surface: #ffffff;
-  --color-surface-dim: #ebeef3;
-  --color-text: #181c20;
-  --color-text-muted: #42474e;
-  --color-outline: #72777f;
-  --color-outline-soft: #c2c7cf;
-  --color-primary: #0069b0;
-  --color-primary-strong: #00548e;
+  --color-bg: #edf2ef;
+  --color-surface: #fbfdfc;
+  --color-surface-dim: #dce6e4;
+  --color-field: #ffffff;
+  --color-text: #0e3038;
+  --color-text-muted: #46626a;
+  --color-outline: #5f7b82;
+  --color-outline-soft: #b8cac8;
+  --color-primary: #14669a;
+  --color-primary-strong: #0f4f78;
   --color-on-primary: #ffffff;
-  --color-primary-soft: #cfe5ff;
-  --color-on-primary-soft: #001d34;
-  --color-danger: #b3261e;
+  /* 選到的東西 */
+  --color-primary-soft: #d5e4e2;
+  --color-on-primary-soft: #0e3038;
+  /* 紅色只用在淹水、警告和目前分頁的底線，不用在一般按鈕 */
+  --color-danger: #c8371b;
+  --color-danger-text: #a62b12;
   --color-on-danger: #ffffff;
-  --color-danger-soft: #ffdad6;
-  --color-on-danger-soft: #410002;
-  --color-warning: #8a5300;
-  --color-warning-soft: #ffe9c9;
-  --color-on-warning-soft: #2c1700;
-  --color-success: #2b6a30;
-  --color-success-soft: #d5f0d3;
-  --color-on-success-soft: #002106;
-  --color-scrim: rgb(0 0 0 / 0.4);
+  --color-danger-soft: #f9e6e0;
+  --color-on-danger-soft: #7d1f0c;
+  --color-warning: #8c6b45;
+  --color-warning-soft: #f6f1df;
+  --color-on-warning-soft: #4f3a1f;
+  --color-success: #3e6632;
+  --color-success-soft: #e2eedb;
+  --color-on-success-soft: #22401a;
+  --color-scrim: rgb(14 48 56 / 0.45);
+  --bg-image: url("./contour.svg");
 
   /* 圖面顏色 */
-  --draw-sky: #e6f1fb;
-  --draw-paper: #f4f7f1;
-  --draw-grid: #dfe5da;
-  --draw-land: #dce8d3;
-  --draw-land-line: #5e7a4c;
-  --draw-land-selected: #a9d0f5;
-  --draw-ground: #c9a77c;
-  --draw-ground-line: #7a5a33;
-  --draw-pavement: #5d646c;
-  --draw-grass: #6fa04f;
-  --draw-pipe: #42474e;
+  --draw-ink: #0e3038;
+  --draw-ink-muted: #46626a;
+  --draw-sky: #fbfdfc;
+  --draw-paper: #fbfdfc;
+  --draw-grid: #dce6e4;
+  --draw-contour: #cedbd7;
+  --draw-land: #dce6de;
+  --draw-land-line: #0e3038;
+  --draw-land-selected: #cbe2ec;
+  --draw-ground: #f3f0e6;
+  --draw-ground-line: #0e3038;
+  --draw-pavement: #0e3038;
+  --draw-grass: #7e9f6b;
+  --draw-pipe: #46626a;
   --draw-node: #ffffff;
-  --draw-water: #5ca8de;
-  --draw-water-deep: #1d6fa8;
-  --draw-rain: #0069b0;
-  --draw-danger: #b3261e;
-  --draw-previous: #8d6bb0;
-  --draw-selected: #0069b0;
+  --draw-water: #cbe2ec;
+  --draw-water-deep: #14669a;
+  --draw-rain: #7fa7b8;
+  --draw-danger: #c8371b;
+  --draw-previous: #c8371b;
+  --draw-current: #14669a;
+  --draw-selected: #14669a;
+  --draw-loam: #f3f0e6;
+  --draw-loam-line: #a99f7e;
+  --draw-sand: #f6f1df;
+  --draw-sand-dot: #a08f5c;
+  --draw-clay: #e9ddcb;
+  --draw-clay-line: #8c6b45;
 
-  /* 字 */
-  --font-body: "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC",
-    sans-serif;
-  --font-heading: var(--font-body);
+  /* 字。兩種字型都隨程式打包，見 index.ts */
+  --font-body: "Noto Sans TC Variable", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Cactus Classical Serif", "Noto Serif TC", serif;
   --text-s: 0.875rem;
   --text-m: 1rem;
-  --text-l: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.125rem;
+  --text-l: 1.0625rem;
+  --text-xl: 1.25rem;
+  /* 標題用 --font-heading：卡片、選到的物件、問答題目、結論、首頁 */
+  --text-card: 1.875rem;
+  --text-object: 2.125rem;
+  --text-question: 2.5rem;
+  --text-result: 2.875rem;
+  --text-home: 3.75rem;
   --weight-medium: 500;
   --weight-bold: 700;
   --leading-tight: 1.35;
   --leading-body: 1.6;
 
-  /* 形狀 */
-  --radius-s: 8px;
-  --radius-m: 12px;
-  --radius-l: 20px;
-  --radius-pill: 999px;
+  /* 形狀。只有人孔是圓的 */
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-pill: 0;
+  --radius-round: 50%;
+  --border-card: 1.5px solid var(--draw-ink);
   --border: 1px solid var(--color-outline);
   --border-soft: 1px solid var(--color-outline-soft);
-  --shadow-low: 0 1px 3px rgb(0 0 0 / 0.24);
-  --shadow-high: 0 6px 24px rgb(0 0 0 / 0.22);
   --focus-ring: 3px solid var(--color-primary);
+  --tab-line: 3px solid var(--color-danger);
 
   /* 間距與大小 */
   --space-1: 4px;
@@ -82,6 +101,8 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-page: var(--space-6);
+  --space-card: 26px;
   --size-control: 48px;
   --size-control-small: 44px;
   --size-icon: 20px;

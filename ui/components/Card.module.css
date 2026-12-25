@@ -7,8 +7,8 @@
 
 .card {
   min-width: 0;
-  padding: var(--space-5);
-  border: 0;
+  padding: var(--space-card);
+  border: var(--border-card);
   border-radius: var(--radius-l);
   background: var(--color-surface);
   color: var(--color-text);
@@ -69,9 +69,9 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: box-shadow var(--motion-fast);
+  transition: background var(--motion-fast);
 }
 
 .action:hover {
-  box-shadow: var(--shadow-high);
+  background: var(--color-primary-soft);
 }
