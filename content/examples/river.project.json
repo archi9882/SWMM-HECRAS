@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "name": "範例：河道淹水",
+  "model": {
+    "type": "river",
+    "reaches": [
+      {
+        "id": "R1",
+        "name": "主河道",
+        "sections": [
+          {
+            "id": "S1",
+            "name": "斷面 1",
+            "station_m": 500.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 17.0
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 14.2
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 14.0
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 11.0
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 11.0
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 14.0
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 14.2
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 17.0
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          },
+          {
+            "id": "S2",
+            "name": "斷面 2",
+            "station_m": 400.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 16.8
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 14.0
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 13.8
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 10.8
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 10.8
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 13.8
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 14.0
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 16.8
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          },
+          {
+            "id": "S3",
+            "name": "斷面 3",
+            "station_m": 300.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 16.6
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 12.8
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 12.6
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 10.6
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 10.6
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 13.6
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 13.8
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 16.6
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          },
+          {
+            "id": "S4",
+            "name": "斷面 4",
+            "station_m": 200.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 16.4
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 12.6
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 12.4
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 10.4
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 10.4
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 13.4
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 13.6
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 16.4
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          },
+          {
+            "id": "S5",
+            "name": "斷面 5",
+            "station_m": 100.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 16.2
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 13.4
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 13.2
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 10.2
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 10.2
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 13.2
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 13.4
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 16.2
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          },
+          {
+            "id": "S6",
+            "name": "斷面 6",
+            "station_m": 0.0,
+            "points": [
+              {
+                "x_m": 0.0,
+                "z_m": 16.0
+              },
+              {
+                "x_m": 1.0,
+                "z_m": 13.2
+              },
+              {
+                "x_m": 30.0,
+                "z_m": 13.0
+              },
+              {
+                "x_m": 35.0,
+                "z_m": 10.0
+              },
+              {
+                "x_m": 45.0,
+                "z_m": 10.0
+              },
+              {
+                "x_m": 50.0,
+                "z_m": 13.0
+              },
+              {
+                "x_m": 79.0,
+                "z_m": 13.2
+              },
+              {
+                "x_m": 80.0,
+                "z_m": 16.0
+              }
+            ],
+            "left_bank_x_m": 30.0,
+            "right_bank_x_m": 50.0,
+            "roughness": {
+              "left": 0.05,
+              "channel": 0.03,
+              "right": 0.05
+            },
+            "left_length_m": null,
+            "right_length_m": null,
+            "contraction": 0.1,
+            "expansion": 0.3
+          }
+        ]
+      }
+    ],
+    "flow": {
+      "type": "steady",
+      "profiles": [
+        {
+          "id": "F1",
+          "name": "大豪雨",
+          "discharge_cms": 90.3,
+          "downstream": {
+            "type": "normal_depth",
+            "slope": 0.002
+          },
+          "estimate": {
+            "runoff_coefficient": 0.65,
+            "intensity_mm_per_h": 100.0,
+            "area_ha": 500.0
+          }
+        }
+      ]
+    }
+  },
+  "assumptions": [
+    {
+      "path": "/model/reaches/0/sections/0/roughness/channel",
+      "label": "「斷面 1」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    },
+    {
+      "path": "/model/reaches/0/sections/1/roughness/channel",
+      "label": "「斷面 2」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    },
+    {
+      "path": "/model/reaches/0/sections/2/roughness/channel",
+      "label": "「斷面 3」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    },
+    {
+      "path": "/model/reaches/0/sections/3/roughness/channel",
+      "label": "「斷面 4」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    },
+    {
+      "path": "/model/reaches/0/sections/4/roughness/channel",
+      "label": "「斷面 5」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    },
+    {
+      "path": "/model/reaches/0/sections/5/roughness/channel",
+      "label": "「斷面 6」的河裡假設為泥沙，水流受阻程度（曼寧係數 n）為 0.03"
+    }
+  ]
+}
