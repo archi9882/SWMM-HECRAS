@@ -89,9 +89,7 @@ def pond():
     after.model.orifices = [
         Orifice(id="R1", name="放流孔", from_id="S1", to_id="O1", shape=Circle(diameter_m=0.2))
     ]
-    after.assumptions = [
-        Assumption(path="/model/ponds/0/depth_m", label="池子深度假設為 1.5 公尺")
-    ]
+    after.assumptions = [Assumption(path="/model/ponds/0/depth_m", label="池子深度假設為 1.5 公尺")]
     save("pond-too-small", after)
     sized = size_pond(after, "S1", allowed, lambda fraction: None)
     save("pond-sized", sized.project, sized.result)
