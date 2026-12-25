@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "msgspec>=0.20",
     "pywebview>=6.0",
+    "swmm-toolkit>=0.17,<0.18",
 ]
 
 [dependency-groups]
