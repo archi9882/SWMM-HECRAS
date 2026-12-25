@@ -1,0 +1,200 @@
+{
+  "main": {
+    "schema_version": 1,
+    "name": "排水溝夠不夠用",
+    "model": {
+      "type": "urban",
+      "catchments": [
+        {
+          "id": "C1",
+          "name": "第 1 塊地",
+          "x": 60,
+          "y": 60,
+          "outlet_id": "J1",
+          "area_ha": 0.5,
+          "impervious_pct": 70,
+          "slope_pct": 1,
+          "width_m": 70.71067811865476,
+          "infiltration": {
+            "type": "preset",
+            "soil": "loam"
+          }
+        },
+        {
+          "id": "C2",
+          "name": "第 2 塊地",
+          "x": 240,
+          "y": 60,
+          "outlet_id": "J2",
+          "area_ha": 0.5,
+          "impervious_pct": 70,
+          "slope_pct": 1,
+          "width_m": 70.71067811865476,
+          "infiltration": {
+            "type": "preset",
+            "soil": "loam"
+          }
+        }
+      ],
+      "junctions": [
+        {
+          "id": "J1",
+          "name": "1 號人孔",
+          "x": 60,
+          "y": 200,
+          "invert_m": 11,
+          "depth_m": 1.5
+        },
+        {
+          "id": "J2",
+          "name": "2 號人孔",
+          "x": 240,
+          "y": 200,
+          "invert_m": 10.5,
+          "depth_m": 1.5
+        }
+      ],
+      "outfalls": [
+        {
+          "id": "O1",
+          "name": "出口",
+          "x": 420,
+          "y": 200,
+          "invert_m": 10,
+          "boundary": {
+            "type": "free"
+          }
+        }
+      ],
+      "conduits": [
+        {
+          "id": "P1",
+          "name": "1 號水管",
+          "from_id": "J1",
+          "to_id": "J2",
+          "length_m": 100,
+          "roughness_n": 0.015,
+          "shape": {
+            "type": "circle",
+            "diameter_m": 0.6
+          },
+          "from_offset_m": 0,
+          "to_offset_m": 0
+        },
+        {
+          "id": "P2",
+          "name": "2 號水管",
+          "from_id": "J2",
+          "to_id": "O1",
+          "length_m": 100,
+          "roughness_n": 0.015,
+          "shape": {
+            "type": "circle",
+            "diameter_m": 0.6
+          },
+          "from_offset_m": 0,
+          "to_offset_m": 0
+        }
+      ],
+      "ponds": [],
+      "orifices": [],
+      "rain": {
+        "type": "uniform",
+        "label": "大雨",
+        "duration_min": 60,
+        "total_mm": 40
+      },
+      "simulation": {
+        "duration_min": 180,
+        "report_step_s": 60
+      }
+    },
+    "assumptions": [
+      {
+        "path": "/model/catchments/0/area_ha",
+        "label": "這塊地假設為 1 公頃"
+      },
+      {
+        "path": "/model/catchments/0/impervious_pct",
+        "label": "水滲不下去的地面假設占 70%"
+      },
+      {
+        "path": "/model/catchments/0/slope_pct",
+        "label": "地面假設為微斜（每 100 公尺降 1 公尺）"
+      },
+      {
+        "path": "/model/catchments/0/width_m",
+        "label": "這塊地假設為方形"
+      },
+      {
+        "path": "/model/catchments/0/infiltration/soil",
+        "label": "沒鋪水泥的地方假設為一般的土"
+      },
+      {
+        "path": "/model/junctions/0/invert_m",
+        "label": "水管假設每 100 公尺降 0.5 公尺"
+      },
+      {
+        "path": "/model/junctions/0/depth_m",
+        "label": "人孔假設深 1.5 公尺"
+      },
+      {
+        "path": "/model/conduits/0/length_m",
+        "label": "假設有 2 段水管，每段長 100 公尺"
+      },
+      {
+        "path": "/model/conduits/0/shape/diameter_m",
+        "label": "水管假設粗 0.6 公尺"
+      },
+      {
+        "path": "/model/conduits/0/roughness_n",
+        "label": "水管內壁假設有點粗糙（60 公分以下的水泥管）"
+      },
+      {
+        "path": "/model/catchments/1/area_ha",
+        "label": "這塊地假設為 1 公頃"
+      },
+      {
+        "path": "/model/catchments/1/impervious_pct",
+        "label": "水滲不下去的地面假設占 70%"
+      },
+      {
+        "path": "/model/catchments/1/slope_pct",
+        "label": "地面假設為微斜（每 100 公尺降 1 公尺）"
+      },
+      {
+        "path": "/model/catchments/1/width_m",
+        "label": "這塊地假設為方形"
+      },
+      {
+        "path": "/model/catchments/1/infiltration/soil",
+        "label": "沒鋪水泥的地方假設為一般的土"
+      },
+      {
+        "path": "/model/junctions/1/invert_m",
+        "label": "水管假設每 100 公尺降 0.5 公尺"
+      },
+      {
+        "path": "/model/junctions/1/depth_m",
+        "label": "人孔假設深 1.5 公尺"
+      },
+      {
+        "path": "/model/conduits/1/length_m",
+        "label": "假設有 2 段水管，每段長 100 公尺"
+      },
+      {
+        "path": "/model/conduits/1/shape/diameter_m",
+        "label": "水管假設粗 0.6 公尺"
+      },
+      {
+        "path": "/model/conduits/1/roughness_n",
+        "label": "水管內壁假設有點粗糙（60 公分以下的水泥管）"
+      },
+      {
+        "path": "/model/rain",
+        "label": "雨量假設為大雨（1 小時下 40 毫米，像夏天午後的雷陣雨）"
+      }
+    ]
+  },
+  "baseline": null
+}

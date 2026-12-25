@@ -2,54 +2,46 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: var(--space-2) var(--space-6) var(--space-6);
+  padding: var(--space-1) var(--space-page) 28px;
 }
 
 .top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-6);
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  white-space: nowrap;
 }
 
-.scenario {
-  flex: 1;
-  font-weight: var(--weight-bold);
-}
-
-.progress {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  width: 240px;
-  font-size: var(--text-s);
-  color: var(--color-text-muted);
+/* 文字按鈕的左緣對齊卡片裡的字 */
+.leave {
+  padding-left: 0;
+  white-space: normal;
+  text-align: left;
 }
 
 .main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: var(--space-4);
-  align-items: stretch;
+}
+
+/* 共用卡片預設占滿卡片牆的六欄，這裡一張一欄 */
+.main > section {
+  grid-column: auto;
 }
 
 .ask {
-  padding: var(--space-8);
-}
-
-.view {
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .form {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-5);
-  height: 100%;
 }
 
 .title {
@@ -94,52 +86,43 @@
   margin-top: auto;
 }
 
+/* 格線是底色從縫隙露出來 */
 .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
-  gap: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5px;
   margin: 0;
   padding: 0;
+  border: var(--border-card);
+  background: var(--draw-ink);
   list-style: none;
 }
 
 .steps li {
   display: flex;
+  flex: 1 1 124px;
 }
 
 .step {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-1);
   width: 100%;
-  padding: var(--space-3) var(--space-4);
+  min-height: 92px;
+  padding: 14px;
   border: 0;
-  border-radius: var(--radius-l);
   background: var(--color-surface);
   text-align: left;
+}
+
+.step:hover {
+  background: var(--color-surface-dim);
 }
 
 .step[aria-current] {
   background: var(--color-primary-soft);
   color: var(--color-on-primary-soft);
-}
-
-.number,
-.numberDone {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--color-surface-dim);
-  color: var(--color-text-muted);
-  font-size: var(--text-s);
-  font-weight: var(--weight-bold);
-}
-
-.numberDone {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
 }
 
 .stepName {
@@ -148,20 +131,7 @@
 }
 
 .stepValue {
-  margin-top: auto;
-  font-size: var(--text-s);
   font-weight: var(--weight-bold);
-}
-
-.assumed {
-  display: inline-block;
-  margin-left: var(--space-2);
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-warning-soft);
-  color: var(--color-on-warning-soft);
-  font-size: 0.75rem;
-  font-weight: var(--weight-medium);
 }
 
 .list {
@@ -207,9 +177,5 @@
 @media (max-width: 900px) {
   .main {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .view {
-    order: -1;
   }
 }

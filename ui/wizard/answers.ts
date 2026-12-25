@@ -1,6 +1,6 @@
 // 使用者的回答，以及把回答換成建模要用的數值。
 
-import type { Answer, Answers } from "./build/draft";
+import type { Answer, Answers } from "./model/draft";
 import { getQuestion, type NumberSpec, type Option, type Question, type Scenario } from "./content";
 
 export interface Reply {
@@ -49,7 +49,7 @@ export function isComplete(question: Question, reply: Reply | undefined): reply 
 /** 給摘要看的一行字，例如「2 段，每段長度 100 公尺」。 */
 export function describe(question: Question, reply: Reply): string {
   const numbers = fieldsOf(question, reply).map((field, _, all) => {
-    const value = `${reply.numbers[field.key]} ${field.unit}`;
+    const value = `${reply.numbers[field.key]}${field.unit === "%" ? "" : " "}${field.unit}`;
     return all.length > 1 || question.kind === "choice" ? `${field.label} ${value}` : value;
   });
   return [optionOf(question, reply)?.label, ...numbers].filter(Boolean).join("，");
@@ -76,6 +76,7 @@ export function resolve(scenario: Scenario, replies: Replies): Answers {
       const reply = isComplete(question, given) ? given : suggested(question);
       answer = {
         values: { ...optionOf(question, reply)?.values, ...reply.numbers },
+        option: optionOf(question, reply)?.id ?? null,
         assumption: reply.assumed ? assumptionText(question, reply) : null,
       };
       cache.set(id, answer);

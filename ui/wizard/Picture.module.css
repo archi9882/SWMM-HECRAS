@@ -1,7 +1,8 @@
 .figure {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  height: 100%;
   margin: 0;
 }
 
@@ -9,31 +10,29 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-m);
-  background: var(--draw-sky);
+  max-height: 600px;
+  margin-block: auto;
 }
 
 .caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2) var(--space-4);
   font-size: var(--text-s);
   color: var(--color-text-muted);
 }
 
 .tag {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  color: var(--color-on-primary-soft);
+  font-size: var(--text-l);
+  color: var(--color-text);
 }
 
 .rain {
   fill: none;
   stroke: var(--draw-rain);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .sky {
@@ -41,19 +40,25 @@
 }
 
 .water {
-  fill: var(--draw-water);
+  fill: url(#hatch-water);
 }
 
 .loam {
-  fill: var(--draw-ground);
+  fill: url(#hatch-loam);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .sand {
-  fill: color-mix(in srgb, var(--draw-ground) 60%, #fff3c4);
+  fill: url(#hatch-sand);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .clay {
-  fill: color-mix(in srgb, var(--draw-ground) 60%, var(--draw-ground-line));
+  fill: url(#hatch-clay);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .pavement {
@@ -65,30 +70,32 @@
 }
 
 .forest {
-  fill: color-mix(in srgb, var(--draw-grass) 75%, var(--draw-land-line));
+  fill: var(--draw-grass);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .house {
-  fill: var(--draw-node);
-  stroke: var(--draw-pavement);
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
   stroke-width: 2;
 }
 
 .part {
-  fill: var(--draw-node);
-  stroke: var(--draw-pipe);
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
   stroke-width: 2.5;
 }
 
 .partActive {
-  fill: var(--draw-node);
+  fill: var(--color-surface);
   stroke: var(--draw-selected);
   stroke-width: 4;
 }
 
 .wall {
   fill: none;
-  stroke: var(--draw-pipe);
+  stroke: var(--draw-ink);
   stroke-width: 3;
 }
 
@@ -119,13 +126,15 @@
 }
 
 .stone {
-  fill: var(--draw-pavement);
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .weed {
   fill: none;
-  stroke: var(--draw-land-line);
-  stroke-width: 3;
+  stroke: var(--color-success);
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
@@ -147,4 +156,6 @@
 
 .inset {
   fill: var(--color-surface);
+  stroke: var(--draw-ink);
+  stroke-width: 1.5;
 }

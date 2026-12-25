@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import styles from "./Picture.module.css";
-import type { Answers } from "./build";
+import type { Answers } from "./model";
 import type { Values } from "./content";
 
 export interface PictureProps {
@@ -16,6 +16,8 @@ export interface PictureProps {
 
 const W = 800;
 const H = 400;
+/** 地面上方留給天空和雨的高度。 */
+const SKY = 150;
 const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), high);
 const num = (values: Values, key: string) => Number(values[key]);
 
@@ -25,23 +27,30 @@ export function Picture({ scenarioId, answers, questionId, caption }: PicturePro
   const river = scenarioId === "river-level" || scenarioId === "channel";
   return (
     <figure className={styles.figure}>
+      <figcaption className={styles.caption}>
+        <strong className={styles.tag}>{caption}</strong>
+        <span>示意圖，沒有按比例畫</span>
+      </figcaption>
       <svg
         role="img"
         aria-label={`示意圖。${caption}`}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`0 ${-SKY} ${W} ${H + SKY}`}
         className={styles.picture}
       >
         <Rain values={answers("rain").values} />
         {river ? (
-          <River answers={answers} improve={scenarioId === "channel"} active={questionId} />
+          <River
+            answers={answers}
+            // 還沒問到怎麼改之前，只畫現在的河道
+            improve={
+              scenarioId === "channel" && (questionId === null || questionId === "improvement")
+            }
+            active={questionId}
+          />
         ) : (
           <Land answers={answers} pond={scenarioId === "pond"} active={questionId} />
         )}
       </svg>
-      <figcaption className={styles.caption}>
-        {caption && <strong className={styles.tag}>{caption}</strong>}
-        <span>示意圖，沒有按比例畫</span>
-      </figcaption>
     </figure>
   );
 }
@@ -49,9 +58,9 @@ export function Picture({ scenarioId, answers, questionId, caption }: PicturePro
 function Rain({ values }: { values: Values }) {
   const perHour =
     RAIN_PER_HOUR[String(values.rain)] ?? num(values, "total_mm") / num(values, "hours");
-  const count = Math.round(clamp(perHour * 0.6, 4, 90));
+  const count = Math.round(clamp(perHour * 1.6, 8, 240));
   const d = Array.from({ length: count }, (_, k) => {
-    return `M${(k * 137 + 30) % 780} ${((k * 53) % 70) + 6}l-5 16`;
+    return `M${(k * 137 + 30) % 780} ${((k * 89) % (SKY + 60)) - SKY + 4}l-5 16`;
   });
   return <path d={d.join("")} className={styles.rain} />;
 }
@@ -141,7 +150,11 @@ function Land({
   return (
     <>
       <path
-        d={`M0 ${ground(0)}L${W} ${ground(W)}V${H}H0Z`}
+        d={
+          pond
+            ? `M0 ${ground(0)}L${W} ${ground(W)}V${H}H0Z`
+            : `M0 ${ground(0)}L${right} ${ground(right)}V${ground(right) + 150}L${right + 24} ${H}H0Z`
+        }
         className={SOIL[String(answers("soil").values.soil)]}
       />
       {Array.from({ length: shown }, (_, k) => {
@@ -208,8 +221,7 @@ function Pipes({ answers, ground, active }: PartProps) {
   const inner = thick * 0.4;
   return (
     <>
-      <path d={`M${end} ${ground(end) - 2}H${W}V${H}H${end + 24}L${end} ${invert(end) + 8}Z`} className={styles.sky} />
-      <path d={`M${end} ${invert(end) + 10}H${W}V${H}H${end + 24}Z`} className={styles.water} />
+      <path d={`M${end} ${ground(end) + 150}H${W}V${H}H${end + 24}Z`} className={styles.water} />
       <path
         d={xs.map((x) => `M${x - half} ${ground(x)}H${x + half}V${invert(x)}H${x - half}Z`).join("")}
         className={active === "manhole_depth" || active === "pipes" ? styles.partActive : styles.part}
@@ -292,19 +304,13 @@ function PondBasin({ answers, ground, active }: PartProps) {
   );
 }
 
-const UPSTREAM: Record<string, { rise: number; look: string | undefined }> = {
-  steep_mountain: { rise: 1.5, look: styles.forest },
-  mountain: { rise: 1.15, look: styles.forest },
-  hills: { rise: 0.7, look: styles.forest },
-  farmland: { rise: 0.25, look: styles.grass },
-  built_up: { rise: 0.3, look: styles.grass },
-};
-const UPSTREAM_BY_RUNOFF: Record<string, string> = {
-  "0.85": "steep_mountain",
-  "0.75": "mountain",
-  "0.65": "hills",
-  "0.55": "farmland",
-  "0.95": "built_up",
+/** 上游的山有多高，依「上游是什麼樣的地」的選項代碼。 */
+const RISE: Record<string, number> = {
+  steep_mountain: 1.5,
+  mountain: 1.1,
+  hills: 0.7,
+  farmland: 0.2,
+  built_up: 0.2,
 };
 
 function River({
@@ -357,19 +363,30 @@ function River({
   const edge = (toe: number, bank: number, bankY: number) =>
     toe + ((bank - toe) * (now.floor - surface)) / (now.floor - bankY || 1);
 
-  const upstream =
-    UPSTREAM[UPSTREAM_BY_RUNOFF[String(answers("upstream_land").values.runoff_coefficient)] ?? "hills"]!;
+  const land = answers("upstream_land").option ?? "hills";
   const areaHa = num(answers("upstream_area").values, "area_ha");
   const spread = clamp(150 + Math.log10(areaHa) * 190, 150, 720);
-  const peak = 70 * upstream.rise;
-  const horizon = 176;
+  const peak = 70 * (RISE[land] ?? RISE.hills!);
+  const horizon = 185;
 
   return (
     <>
       <path
-        d={`M${W / 2 - spread / 2} ${horizon}q${spread / 6} ${-peak * 1.6} ${spread / 3} ${-peak * 0.4}t${spread / 3} 0t${spread / 3} ${peak * 0.4}Z`}
-        className={upstream.look}
+        d={
+          `M${W / 2 - spread / 2} ${horizon}` +
+          [0.7, 1, 0.8].map((h) => `q${spread / 6} ${-2 * peak * h} ${spread / 3} 0`).join("") +
+          "Z"
+        }
+        className={styles.forest}
       />
+      {land === "built_up" &&
+        Array.from({ length: Math.round(spread / 48) }, (_, k) => (
+          <path
+            key={k}
+            d={`M${W / 2 - spread / 2 + 8 + k * 48} ${horizon}v${-24 - ((k * 17) % 26)}h32V${horizon}Z`}
+            className={styles.house}
+          />
+        ))}
       <path
         d={`M0 ${yL}H${now.bankL}L${now.toeL} ${now.floor}H${now.toeR}L${now.bankR} ${yR}H${W}V${H}H0Z`}
         className={styles.loam}
@@ -392,12 +409,12 @@ function River({
         右岸
       </text>
       {active === "upstream_area" && (
-        <Label x={W / 2} y={horizon - 8} middle>
+        <Label x={W / 2} y={horizon - Math.max(peak, land === "built_up" ? 50 : 0) * 1.1 - 12} middle>
           上游 {areaHa} 公頃
         </Label>
       )}
       {active === "upstream_land" && (
-        <Label x={W / 2} y={horizon - 8} middle>
+        <Label x={W / 2} y={horizon - Math.max(peak, land === "built_up" ? 50 : 0) * 1.1 - 12} middle>
           上游的地
         </Label>
       )}
@@ -418,7 +435,7 @@ function River({
       )}
       {active === "bed_slope" && (
         <g>
-          <rect x={W - 262} y={14} width={248} height={104} rx={12} className={styles.inset} />
+          <rect x={W - 262} y={14} width={248} height={104} className={styles.inset} />
           <path
             d={`M${W - 246} ${88 - clamp(slope * 9000, 5, 50)}L${W - 32} 88H${W - 246}Z`}
             className={styles.loam}

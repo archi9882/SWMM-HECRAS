@@ -83,26 +83,20 @@ export function Wizard({ scenarioId, onExit, onDone }: WizardProps) {
 
   return (
     <div className={styles.wizard}>
-      <div className={styles.top}>
-        <Button variant="text" icon="close" onClick={leave}>
-          離開問答
-        </Button>
-        <p className={styles.scenario}>{scenario.title}</p>
-        <div className={styles.progress}>
-          <span>
-            {question ? (at < 0 ? "進階設定" : `第 ${at + 1} 題，共 ${scenario.questions.length} 題`) : "最後確認"}
-          </span>
-          <ProgressBar
-            label="問答進度"
-            value={
-              scenario.questions.filter((id) => answered(id, replies)).length / scenario.questions.length
-            }
-          />
-        </div>
-      </div>
-
       <div className={styles.main}>
         <Card className={styles.ask}>
+          <div className={styles.top}>
+            <Button variant="text" icon="back" className={styles.leave} onClick={leave}>
+              {scenario.title}
+            </Button>
+            <span>
+              {!question
+                ? "最後確認"
+                : at < 0
+                  ? "進階設定"
+                  : `第 ${at + 1} 題，共 ${scenario.questions.length} 題`}
+            </span>
+          </div>
           {question ? (
             <Ask
               // 換題時重新建立輸入框，不沿用上一題打到一半的字
@@ -129,7 +123,7 @@ export function Wizard({ scenarioId, onExit, onDone }: WizardProps) {
             />
           )}
         </Card>
-        <Card className={styles.view}>
+        <Card>
           <Picture
             scenarioId={scenario.id}
             answers={answers}
@@ -139,33 +133,32 @@ export function Wizard({ scenarioId, onExit, onDone }: WizardProps) {
         </Card>
       </div>
 
-      {question && (
-        <nav aria-label="所有題目">
-          <ol className={styles.steps}>
-            {scenario.questions.map((id, k) => {
-              const each = getQuestion(scenario, id);
-              const reply = replies[id];
-              return (
-                <li key={id}>
-                  <button
-                    type="button"
-                    className={styles.step}
-                    aria-current={id === step ? "step" : undefined}
-                    onClick={() => go(id)}
-                  >
-                    <span className={answered(id, replies) ? styles.numberDone : styles.number}>{k + 1}</span>
-                    <span className={styles.stepName}>{each.question}</span>
-                    <span className={styles.stepValue}>
-                      {isComplete(each, reply) ? describe(each, reply) : "還沒回答"}
-                      {reply?.assumed && <Assumed />}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
+      <nav aria-label="所有題目">
+        <ol className={styles.steps}>
+          {scenario.questions.map((id, k) => {
+            const each = getQuestion(scenario, id);
+            const reply = replies[id];
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  className={styles.step}
+                  aria-current={id === step ? "step" : undefined}
+                  onClick={() => go(id)}
+                >
+                  <span className={styles.stepName}>
+                    {k + 1}　{each.question.replace(/？.*$/, "")}
+                  </span>
+                  <span className={styles.stepValue}>
+                    {isComplete(each, reply) ? describe(each, reply) : "還沒回答"}
+                    {reply?.assumed && "（假設）"}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
 
       {leaving && (
         <Dialog
@@ -186,8 +179,6 @@ export function Wizard({ scenarioId, onExit, onDone }: WizardProps) {
     </div>
   );
 }
-
-const Assumed = () => <span className={styles.assumed}>假設</span>;
 
 interface AskProps {
   question: Question;
@@ -336,7 +327,7 @@ function Review(props: ReviewProps) {
           <span className={styles.rowName}>{question.question}</span>
           <span className={styles.rowValue}>
             {describe(question, reply)}
-            {reply.assumed && <Assumed />}
+            {reply.assumed && "（假設）"}
           </span>
         </button>
       </li>
@@ -347,10 +338,10 @@ function Review(props: ReviewProps) {
     <div className={styles.form}>
       <div className={styles.title}>
         <h1 ref={heading} tabIndex={-1}>
-          答完了，確認一下
+          答完了，可以畫模型了
         </h1>
-        <p className={styles.hint}>點任何一項就能回去改。</p>
       </div>
+      <p>下面是你的答案，點任何一格都能回去改。標「假設」的是用建議值代替的。</p>
       {problems.map((problem) => (
         <Notice
           key={problem.message}
@@ -367,7 +358,6 @@ function Review(props: ReviewProps) {
           {problem.fix && <p>{problem.fix}</p>}
         </Notice>
       ))}
-      <ul className={styles.list}>{scenario.questions.map(row)}</ul>
       {scenario.advanced.length > 0 && (
         <details className={styles.advanced}>
           <summary>進階設定</summary>

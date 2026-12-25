@@ -3,7 +3,7 @@
 import type { Issue, Project, RunResult } from "../../contracts/generated/contracts";
 import { type AppApi, type EngineId } from "../api";
 import { type Replies, resolve } from "./answers";
-import { AnswerConflict, type Built, buildModels, POND_ID, questionForIssue } from "./build";
+import { AnswerConflict, type Built, buildModels, POND_ID, questionForIssue } from "./model";
 import type { Scenario } from "./content";
 
 export interface Outcome {

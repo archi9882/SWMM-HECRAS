@@ -1,0 +1,503 @@
+{
+  "main": {
+    "schema_version": 1,
+    "name": "河水漲多高會淹",
+    "model": {
+      "type": "river",
+      "reaches": [
+        {
+          "id": "R1",
+          "name": "主河道",
+          "sections": [
+            {
+              "id": "X1",
+              "name": "斷面 1",
+              "station_m": 500,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 17.15
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 14.15
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 14
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 11
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 11
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 14
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 14.15
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 17.15
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            },
+            {
+              "id": "X2",
+              "name": "斷面 2",
+              "station_m": 400,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 16.95
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 13.95
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 13.8
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 10.8
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 10.8
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 13.8
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 13.95
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 16.95
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            },
+            {
+              "id": "X3",
+              "name": "斷面 3",
+              "station_m": 300,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 16.75
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 13.75
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 13.6
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 10.6
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 10.6
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 13.6
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 13.75
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 16.75
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            },
+            {
+              "id": "X4",
+              "name": "斷面 4",
+              "station_m": 200,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 16.55
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 13.55
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 13.4
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 10.4
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 10.4
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 13.4
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 13.55
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 16.55
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            },
+            {
+              "id": "X5",
+              "name": "斷面 5",
+              "station_m": 100,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 16.35
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 13.35
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 13.2
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 10.2
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 10.2
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 13.2
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 13.35
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 16.35
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            },
+            {
+              "id": "X6",
+              "name": "斷面 6",
+              "station_m": 0,
+              "points": [
+                {
+                  "x_m": 0,
+                  "z_m": 16.15
+                },
+                {
+                  "x_m": 1,
+                  "z_m": 13.15
+                },
+                {
+                  "x_m": 31,
+                  "z_m": 13
+                },
+                {
+                  "x_m": 35.5,
+                  "z_m": 10
+                },
+                {
+                  "x_m": 45.5,
+                  "z_m": 10
+                },
+                {
+                  "x_m": 50,
+                  "z_m": 13
+                },
+                {
+                  "x_m": 80,
+                  "z_m": 13.15
+                },
+                {
+                  "x_m": 81,
+                  "z_m": 16.15
+                }
+              ],
+              "left_bank_x_m": 31,
+              "right_bank_x_m": 50,
+              "roughness": {
+                "left": 0.05,
+                "channel": 0.03,
+                "right": 0.05
+              },
+              "left_length_m": null,
+              "right_length_m": null,
+              "contraction": 0.1,
+              "expansion": 0.3
+            }
+          ]
+        }
+      ],
+      "flow": {
+        "type": "steady",
+        "profiles": [
+          {
+            "id": "F1",
+            "name": "大雨",
+            "discharge_cms": 7.22,
+            "downstream": {
+              "type": "normal_depth",
+              "slope": 0.002
+            },
+            "estimate": {
+              "runoff_coefficient": 0.65,
+              "intensity_mm_per_h": 40,
+              "area_ha": 100
+            }
+          }
+        ]
+      }
+    },
+    "assumptions": [
+      {
+        "path": "/model/reaches/0/sections/0/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/1/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/2/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/3/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/4/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/station_m",
+        "label": "河段長度假設為 500 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/points",
+        "label": "河底假設寬 10 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/points",
+        "label": "河岸假設每升高 1 公尺往外退 1.5 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/points",
+        "label": "左岸假設比河底高 3 公尺，右岸高 3 公尺"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/roughness/channel",
+        "label": "河裡假設為泥沙"
+      },
+      {
+        "path": "/model/reaches/0/sections/5/roughness/left",
+        "label": "岸外的地形假設平坦"
+      },
+      {
+        "path": "/model/reaches/0/sections/0/points",
+        "label": "河床假設每 100 公尺降 20 公分"
+      },
+      {
+        "path": "/model/flow/profiles/0/estimate/intensity_mm_per_h",
+        "label": "雨量假設為大雨（1 小時下 40 毫米，像夏天午後的雷陣雨）"
+      },
+      {
+        "path": "/model/flow/profiles/0/estimate/area_ha",
+        "label": "上游假設有 100 公頃"
+      },
+      {
+        "path": "/model/flow/profiles/0/estimate/runoff_coefficient",
+        "label": "上游的地假設為丘陵或森林"
+      },
+      {
+        "path": "/model/flow/profiles/0/downstream",
+        "label": "下游假設沒有東西擋水"
+      }
+    ]
+  },
+  "baseline": null
+}

@@ -19,8 +19,8 @@ export default defineConfig({
     strictPort: true,
     // contracts/ 與 content/ 在上一層
     fs: { allow: [".."] },
-    // 一般瀏覽器沒有 pywebview，改連 dev/server.py
-    proxy: { "/api/": "http://127.0.0.1:8765" },
+    // 一般瀏覽器沒有 pywebview，改連 dev/server.py。只轉功能名稱，ui/api/ 的程式檔不能轉走
+    proxy: { "^/api/\\w+$": "http://127.0.0.1:8765" },
   },
   build: { target: "chrome111", chunkSizeWarningLimit: 1000 },
   test: { environment: "jsdom", setupFiles: ["./dev/test-setup.ts"], restoreMocks: true },
