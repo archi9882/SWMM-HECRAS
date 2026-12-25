@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 import time
 from pathlib import Path
@@ -48,6 +49,10 @@ def main() -> int:
         if not smoke_test:
             webview2.ask_to_install()
         return EXIT_NO_WEBVIEW2
+
+    # 自動測試用來從外面操作畫面。只聽本機，平常不會開啟
+    if port := os.environ.get("HYDRO_DEBUG_PORT"):
+        webview.settings["REMOTE_DEBUGGING_PORT"] = int(port)
 
     api = Api()
     window = webview.create_window(

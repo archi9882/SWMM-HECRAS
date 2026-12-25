@@ -88,13 +88,16 @@ Assert ($second.Code -eq 0 -and $second.Seconds -le $maxStartSeconds) `
     "再次開啟 $($second.Seconds) 秒，不超過 $maxStartSeconds 秒"
 
 # 開著正式程式，由 Playwright 從外面操作畫面，把四個情境走一遍
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9333'
+$env:HYDRO_DEBUG_PORT = '9333'
 $running = Start-Process "$app\hydro.exe" -PassThru
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $null
+$env:HYDRO_DEBUG_PORT = $null
 $env:HYDRO_CDP = 'http://127.0.0.1:9333'
-for ($i = 0; $i -lt 60; $i++) {
-    try { Invoke-RestMethod "$env:HYDRO_CDP/json/version" | Out-Null; break } catch { Start-Sleep 1 }
+$ready = $false
+for ($i = 0; $i -lt 60 -and -not $ready; $i++) {
+    try { Invoke-RestMethod "$env:HYDRO_CDP/json/version" | Out-Null; $ready = $true }
+    catch { Start-Sleep 1 }
 }
+Assert $ready '可以從外面連到正式程式的畫面'
 uv run --no-sync pytest "$root/tests/e2e" -m installed -rA --tb=short -q | Out-Host
 $scenarios = $LASTEXITCODE
 $env:HYDRO_CDP = $null
