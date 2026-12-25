@@ -249,9 +249,10 @@ def test_ids_swmm_cannot_read(sample):
 
 def test_export_is_ascii_and_never_overwrites(sample, tmp_path):
     engine = create_engine()
+    # Windows 版 SWMM 打不開含中文的檔名
     sample.name = "我的/社區"
     first, second = (engine.export(sample, tmp_path)[0] for _ in range(2))
-    assert (first.name, second.name) == ("我的_社區.inp", "我的_社區 (2).inp")
+    assert (first.name, second.name) == ("model.inp", "model (2).inp")
     assert first.read_bytes().isascii()
     assert first.read_text().split() == build_inp(sample.model).split()
 

@@ -148,13 +148,29 @@ class Api:
             raise UserError("這個計算功能不支援匯出。")
         if has_errors(check_project(parsed)):
             raise UserError("模型還有問題，請先檢查並修正再匯出。")
-        folder = self._ask(webview.FileDialog.FOLDER)
+        folder = self._ask_export_folder()
         if folder is None:
             return None
         try:
             return [str(path) for path in engine.export(parsed, Path(folder))]
         except OSError as error:
             raise UserError("無法匯出，請確認資料夾可以寫入，或換個位置。") from error
+
+    def _ask_export_folder(self) -> str | None:
+        """SWMM 和 HEC-RAS 在含中文的路徑裡可能打不開或算不了，先提醒，讓使用者能重選。"""
+        while True:
+            folder = self._ask(webview.FileDialog.FOLDER)
+            if folder is None or str(Path(folder).resolve()).isascii():
+                return folder
+            assert self._window is not None
+            if self._window.create_confirmation_dialog(
+                "資料夾的位置含有中文",
+                f"{folder}\n\n"
+                "SWMM 和 HEC-RAS 可能無法開啟或計算這裡的檔案。"
+                "建議改用只有英文和數字的資料夾，例如 C:\\Hydro。\n\n"
+                "按「確定」仍然匯出到這裡，按「取消」重新選擇。",
+            ):
+                return folder
 
     def _compute(self, raw: dict[str, Any], engine_id: str, compute: Compute) -> RunResult | None:
         """一次只允許一個計算。使用者取消時回傳 None。"""

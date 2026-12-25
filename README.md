@@ -13,6 +13,7 @@ uv sync                  # 安裝套件
 uv run python -m app     # 開啟程式
 uv run pytest            # 執行測試
 uv run ruff check        # 檢查程式風格
+uv run --group packaging python packaging/build.py  # 製作 Windows 安裝檔
 ```
 
 - 在 Linux 開啟視窗，要改用 `uv run --with "pywebview[qt]" python -m app`。
