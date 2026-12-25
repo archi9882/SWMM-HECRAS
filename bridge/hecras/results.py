@@ -11,6 +11,7 @@ from bridge.hecras.runner import HecRasError
 from bridge.hecras.writer import profile_names, station_text
 from contracts import ProfileResult, RiverModel, RiverSteadyResult, SectionResult
 
+GRAVITY = 9.81
 BASE = "Results/Steady/Output/Output Blocks/Base Output/Steady Profiles"
 ATTRIBUTES = (
     "Results/Steady/Output/Geometry Info/Cross Section Attributes",
@@ -76,8 +77,8 @@ def read_results(path: Path, model: RiverModel) -> RiverSteadyResult:
             velocity = table("Velocity Channel")
             area = table("Area Flow Total")
             width = table("Top Width Total")
-            froude = table("Froude # Channel", "Froude # Chl")
-            critical = table("Critical Water Surface", "Crit W.S.", required=False)
+            hydraulic_depth = table("Hydraulic Depth Channel")
+            critical = table("Critical Water Surface", required=False)
     except OSError as error:
         raise HecRasError(f"結果檔打不開：{error}") from error
 
@@ -108,7 +109,8 @@ def read_results(path: Path, model: RiverModel) -> RiverSteadyResult:
             velocity_ms=number(velocity, i, j),
             flow_area_m2=number(area, i, j),
             top_width_m=number(width, i, j),
-            froude=number(froude, i, j),
+            # 7.0.2 的結果檔沒有福祿數，用它存的河道流速和水力深度換算。
+            froude=number(velocity, i, j) / math.sqrt(GRAVITY * number(hydraulic_depth, i, j)),
             above_left_bank_m=wse - bank(s.left_bank_x_m),
             above_right_bank_m=wse - bank(s.right_bank_x_m),
         )

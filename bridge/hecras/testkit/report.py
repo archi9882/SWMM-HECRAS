@@ -8,10 +8,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+import msgspec
+
 from bridge.hecras.results import read_results
 from bridge.hecras.runner import HecRasError, compute_messages
 from bridge.hecras.testkit.cases import cases
 from contracts import CrossSection, RiverSteadyResult
+from engine.river import create_engine
 
 
 def normal_depth_level(section: CrossSection, discharge: float, slope: float) -> float:
@@ -49,7 +52,13 @@ def normal_depth_level(section: CrossSection, discharge: float, slope: float) ->
     return (low + high) / 2
 
 
-def _difference(a: RiverSteadyResult, b: RiverSteadyResult) -> float:
+def load_reference(version: str = "7.0.2") -> dict[str, RiverSteadyResult]:
+    """HEC-RAS 對各案例的實際計算結果，用來檢查自己的河道引擎。"""
+    path = Path(__file__).parent / "reference" / f"{version}.json"
+    return msgspec.json.decode(path.read_bytes(), type=dict[str, RiverSteadyResult])
+
+
+def level_difference(a: RiverSteadyResult, b: RiverSteadyResult) -> float:
     return max(
         abs(x.water_level_m - y.water_level_m)
         for p, q in zip(a.profiles, b.profiles, strict=True)
@@ -93,6 +102,9 @@ def report(archive: Path) -> str:
                 lines.append(f"失敗：{error}")
                 continue
             results[case.id] = result
+            if ours := create_engine().run(case.project, lambda _: None).data:
+                gap = level_difference(result, ours)
+                lines.append(f"和內建河道引擎的最大水位差：{gap * 100:.1f} 公分")
             for profile, flow in zip(
                 result.profiles, case.project.model.flow.profiles, strict=True
             ):
@@ -111,7 +123,7 @@ def report(archive: Path) -> str:
             ("02-backwater", "09-tight"),
         ):
             if base in results and other in results:
-                gap = _difference(results[base], results[other])
+                gap = level_difference(results[base], results[other])
                 lines += ["", f"{other} 與 {base} 的最大水位差：{gap * 100:.2f} 公分"]
     return "\n".join(lines)
 

@@ -16,6 +16,11 @@ from bridge.hecras.writer import ExportError, render, write_project
 from contracts import EngineInfo, Issue, Progress, Project, RiverModel, RunResult
 
 ID = "hec-ras"
+PATH_NOTE = """HEC-RAS 7.0.2 無法在含有中文的路徑裡計算，會出現
+Error writing geometry file (hdf version)。
+
+請先把 river 開頭的檔案搬到只有英文和數字的資料夾，例如 C:\\RAS，再用 HEC-RAS 開啟。
+"""
 
 
 def _error(code: str, message: str, fix: str) -> Issue:
@@ -23,7 +28,7 @@ def _error(code: str, message: str, fix: str) -> Issue:
 
 
 def _work_parent() -> str | None:
-    """HEC-RAS 是舊式程式，暫存路徑含中文（例如中文使用者名稱）時改用公用資料夾。"""
+    """HEC-RAS 7.0.2 在含中文的路徑裡寫不出檔案，所以中文使用者名稱要改用公用資料夾。"""
     for path in (tempfile.gettempdir(), os.environ.get("PUBLIC"), os.environ.get("ProgramData")):
         if path and path.isascii() and os.access(path, os.W_OK):
             return path
@@ -132,4 +137,9 @@ class HecRasEngine:
         while any(destination.glob(f"{name}.*")):
             number += 1
             name = f"river_{number}"
-        return write_project(project.model, destination, name)
+        paths = write_project(project.model, destination, name)
+        if not str(destination.resolve()).isascii():
+            note = destination / "請先讀我.txt"
+            note.write_text(PATH_NOTE, encoding="utf-8-sig", newline="\r\n")
+            paths.append(note)
+        return paths

@@ -12,15 +12,23 @@ import pytest
 from bridge.hecras import create_engine, runner
 from bridge.hecras.engine import HecRasEngine
 from bridge.hecras.install import Installation, find_installations, pick_installation
+from bridge.hecras.results import read_results
 from bridge.hecras.testkit.build import build
 from bridge.hecras.testkit.cases import cases
-from bridge.hecras.testkit.report import normal_depth_level, report
+from bridge.hecras.testkit.report import (
+    level_difference,
+    load_reference,
+    normal_depth_level,
+    report,
+)
 from bridge.hecras.tests.fake_ras import BASE
 from bridge.hecras.writer import ExportError, fixed, render, write_project
 from contracts import Cancelled, SectionPoint, check_project, load_project
+from engine.river import create_engine as river_engine
 
 SAMPLE = Path("contracts/samples/river.project.json")
 CASES = cases()
+REFERENCE = load_reference()
 
 
 def engine(exe: Path) -> HecRasEngine:
@@ -104,6 +112,12 @@ def test_write_never_overwrites(tmp_path, sample):
     ]
 
 
+def test_export_warns_about_chinese_paths(tmp_path, sample):
+    folder = tmp_path / "我的專案"
+    folder.mkdir()
+    assert create_engine().export(sample, folder)[-1].name == "請先讀我.txt"
+
+
 def test_check_reports_too_many_points(sample):
     section = sample.model.reaches[0].sections[0]
     a, b = section.points[1:3]
@@ -177,8 +191,6 @@ def test_cancel_passes_through(fake_exe, sample, monkeypatch):
 
 
 def test_results_from_another_model_are_refused(fake_exe, sample, tmp_path):
-    from bridge.hecras.results import read_results
-
     project = write_project(sample.model, tmp_path)[0]
     hdf = runner.run_project(fake_exe, project)
     with h5py.File(hdf, "a") as content:
@@ -186,6 +198,26 @@ def test_results_from_another_model_are_refused(fake_exe, sample, tmp_path):
         content[f"{BASE}/Profile Names"] = [b"other"]
     with pytest.raises(runner.HecRasError):
         read_results(hdf, sample.model)
+
+
+# ---- HEC-RAS 7.0.2 的實際結果（2026-12-25 在 Windows 電腦上執行） ----
+
+
+def test_reads_a_real_result_file():
+    path = Path(__file__).with_name("backwater-7.0.2.hdf")
+    result = read_results(path, CASES[1].project.model)
+    levels = [s.water_level_m for s in result.profiles[0].sections]
+    assert levels == pytest.approx([13.531, 13.296, 12.856, 12.737, 12.584, 12.543, 12.5], abs=1e-3)
+    # 最後一個情境的下游是臨界水深，換算的福祿數應該是 1。
+    assert result.profiles[3].sections[-1].froude == pytest.approx(1, abs=0.01)
+
+
+@pytest.mark.parametrize("case", [c for c in CASES if c.id in REFERENCE], ids=lambda c: c.id)
+def test_built_in_engine_matches_hec_ras(case):
+    """規格書的標準是 5 公分；實測最大差 0.9 公分，這裡用 2 公分防止退步。"""
+    ours = river_engine().run(case.project, lambda _: None)
+    assert ours.data is not None, ours.issues
+    assert level_difference(ours.data, REFERENCE[case.id]) < 0.02
 
 
 # ---- 測試包 ----

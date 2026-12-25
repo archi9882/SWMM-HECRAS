@@ -43,7 +43,7 @@ def compute(project: Path) -> None:
             "Additional Variables/Velocity Channel": np.full_like(level, 1.4),
             "Additional Variables/Area Flow Total": np.full_like(level, 12),
             "Additional Variables/Top Width Total": np.full_like(level, 13),
-            "Additional Variables/Froude # Channel": np.full_like(level, 0.45),
+            "Additional Variables/Hydraulic Depth Channel": np.full_like(level, 0.9),
         }.items():
             hdf[f"{BASE}/Cross Sections/{name}"] = values
 
