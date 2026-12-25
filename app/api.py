@@ -17,7 +17,7 @@ from typing import Any
 import msgspec
 import webview
 
-from app import registry
+from app import recent, registry
 from app.branding import APP_NAME, APP_VERSION, FILE_EXTENSION
 from contracts import (
     Cancelled,
@@ -70,6 +70,7 @@ class Api:
             project = load_project(path)
         except OSError as error:
             raise UserError("無法讀取這個檔案，它可能已被移動或刪除。") from error
+        recent.remember(path, project)
         return {"path": path, "project": msgspec.to_builtins(project)}
 
     def save_project(self, project: dict[str, Any], path: str | None = None) -> str | None:
@@ -89,7 +90,21 @@ class Api:
             save_project(parsed, path)
         except OSError as error:
             raise UserError("無法存檔，請確認資料夾可以寫入，或換個位置。") from error
+        recent.remember(path, parsed)
         return path
+
+    def recent_projects(self) -> list[dict[str, Any]]:
+        """最近開過或存過的專案，新的在前。"""
+        return msgspec.to_builtins(recent.listed())
+
+    def forget_recent(self, path: str) -> None:
+        """從清單移除，不會刪除檔案。"""
+        recent.forget(path)
+
+    def set_unsaved(self, unsaved: bool) -> None:
+        """有還沒存的修改時，關閉視窗前會先詢問。"""
+        assert self._window is not None
+        self._window.confirm_close = unsaved
 
     def check(self, project: dict[str, Any], engine_id: str) -> list[dict[str, Any]]:
         parsed = parse_project(project)

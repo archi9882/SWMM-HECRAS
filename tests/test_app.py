@@ -15,6 +15,12 @@ from contracts import Cancelled, EngineInfo, Issue, RunResult
 SAMPLES = Path(contracts.__file__).parent / "samples"
 
 
+@pytest.fixture(autouse=True)
+def data_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("HYDRO_DATA_DIR", str(tmp_path / "data"))
+    return tmp_path / "data"
+
+
 def raw_project(kind="river"):
     return msgspec.json.decode((SAMPLES / f"{kind}.project.json").read_bytes())
 
@@ -85,6 +91,26 @@ def test_save_then_open(tmp_path):
     saved = api_with_dialog((str(tmp_path / "我的河"),)).save_project(raw)
     assert saved == str(tmp_path / "我的河.hydro")
     assert Api().open_project(saved) == {"path": saved, "project": raw}
+
+
+def test_recent_projects(tmp_path, data_dir):
+    api = Api()
+    assert api.recent_projects() == []
+    river, urban = str(tmp_path / "a.hydro"), str(tmp_path / "b.hydro")
+    api.save_project(raw_project("river"), river)
+    api.save_project(raw_project("urban"), urban)
+    api.open_project(river)
+    assert [(i["path"], i["model_type"]) for i in api.recent_projects()] == [
+        (river, "river"),
+        (urban, "urban"),
+    ]
+    Path(urban).unlink()
+    assert [i["path"] for i in api.recent_projects()] == [river]
+    api.forget_recent(river)
+    assert api.recent_projects() == []
+    assert Path(river).exists()
+    (data_dir / "recent.json").write_text("壞掉", encoding="utf-8")
+    assert api.recent_projects() == []
 
 
 def test_dialog_cancelled_and_unreadable_file(tmp_path):

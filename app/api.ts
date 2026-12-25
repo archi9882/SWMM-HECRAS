@@ -22,12 +22,26 @@ export interface PondSize {
   result: RunResult;
 }
 
+export interface RecentProject {
+  path: string;
+  name: string;
+  model_type: "urban" | "river";
+  /** Unix 時間，秒。 */
+  opened_at: number;
+}
+
 export interface AppApi {
   app_info(): Promise<AppInfo>;
   /** 沒有給 path 就跳出選檔視窗。使用者取消時是 null。 */
   open_project(path?: string): Promise<{ path: string; project: Project } | null>;
   /** 回傳存檔位置。沒有給 path 就跳出存檔視窗，使用者取消時是 null。 */
   save_project(project: Project, path?: string): Promise<string | null>;
+  /** 最近開過或存過的專案，新的在前。 */
+  recent_projects(): Promise<RecentProject[]>;
+  /** 從清單移除，不會刪除檔案。 */
+  forget_recent(path: string): Promise<void>;
+  /** 有還沒存的修改時，關閉視窗前會先詢問。 */
+  set_unsaved(unsaved: boolean): Promise<void>;
   check(project: Project, engineId: EngineId): Promise<Issue[]>;
   /** 檢查並計算，算完才回傳。使用者取消時是 null。 */
   run(project: Project, engineId: EngineId): Promise<RunResult | null>;

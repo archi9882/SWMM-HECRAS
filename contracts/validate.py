@@ -98,7 +98,7 @@ def _check_urban(model: UrbanModel) -> Iterator[Issue]:
     yield from _duplicates(("catchment", c.id) for c in model.catchments)
 
     if not model.catchments:
-        yield _error("no_catchment", "模型裡沒有集水區，雨水沒有地方落下。", "請新增一個集水區。")
+        yield _error("no_catchment", "模型裡沒有土地，雨水沒有地方落下。", "請新增一塊土地。")
     if not model.outfalls:
         yield _error("no_outfall", "模型裡沒有出口，水排不出去。", "請新增一個出口。")
 
@@ -108,7 +108,7 @@ def _check_urban(model: UrbanModel) -> Iterator[Issue]:
             yield _error(
                 "missing_outlet",
                 f"「{catchment.name}」的水沒有接到人孔、滯洪池或出口。",
-                "請把集水區連到一個人孔、滯洪池或出口。",
+                "請把這塊土地連到一個人孔、滯洪池或出口。",
                 Target(kind="catchment", id=catchment.id, field="outlet_id"),
             )
 
