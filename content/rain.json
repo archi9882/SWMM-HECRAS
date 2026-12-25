@@ -1,0 +1,28 @@
+{
+  "note": "總雨量和時間取自中央氣象署的分級門檻。官方門檻沒有規定雨怎麼分配，「中間那一小時下一半」是本軟體的簡化。若把豪雨平均分配，每小時只有 33 毫米，反而比大雨的 40 毫米弱。",
+  "sources": ["cwa-rain"],
+  "default": "heavy",
+  "scenarios": [
+    {
+      "id": "heavy",
+      "label": "大雨",
+      "description": "1 小時下 40 毫米，像夏天午後的雷陣雨。",
+      "rain": { "type": "uniform", "label": "大雨", "duration_min": 60, "total_mm": 40 },
+      "peak_mm_per_h": 40
+    },
+    {
+      "id": "extremely_heavy",
+      "label": "豪雨",
+      "description": "3 小時下 100 毫米，中間那一小時最大，下 50 毫米。",
+      "rain": { "type": "series", "label": "豪雨", "interval_min": 60, "depths_mm": [25, 50, 25] },
+      "peak_mm_per_h": 50
+    },
+    {
+      "id": "torrential",
+      "label": "大豪雨",
+      "description": "3 小時下 200 毫米，中間那一小時最大，下 100 毫米。",
+      "rain": { "type": "series", "label": "大豪雨", "interval_min": 60, "depths_mm": [50, 100, 50] },
+      "peak_mm_per_h": 100
+    }
+  ]
+}

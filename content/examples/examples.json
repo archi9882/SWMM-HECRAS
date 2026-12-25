@@ -1,0 +1,79 @@
+[
+  {
+    "id": "urban",
+    "project": "urban.project.json",
+    "title": "社區排水：為什麼路邊的人孔會冒水？",
+    "summary": "兩個社區共用一條排水管。上游的水管比較粗，最後一段卻比較細。下豪雨時，水會從哪裡冒出來？",
+    "steps": [
+      "先看水管。前兩段粗 60 公分，最後一段只有 40 公分。",
+      "播放動畫。雨最大的那一小時，看水在哪裡開始塞住。",
+      "看 3 號人孔。兩個社區的水都在這裡會合，但後面的細管來不及送走，水就升到地面冒出來。"
+    ],
+    "lesson": "一套排水系統能送多少水，由最窄的那一段決定。只加粗上游的水管沒有用。",
+    "try": [
+      {
+        "label": "把 3 號水管加粗到 50 公分",
+        "expect": "3 號人孔不再冒水。只加粗一級就夠了。",
+        "edits": [{ "path": "/model/conduits/2/shape/diameter_m", "value": 0.5 }]
+      },
+      {
+        "label": "把雨改成大雨",
+        "expect": "3 號人孔的水位會升高，但不會冒出地面。",
+        "edits": [{ "path": "/model/rain", "value": { "type": "uniform", "label": "大雨", "duration_min": 60, "total_mm": 40 } }]
+      },
+      {
+        "label": "多留綠地，水泥地面從 70% 降到 30%",
+        "expect": "還是會冒水，但冒出來的水少很多。",
+        "edits": [
+          { "path": "/model/catchments/0/impervious_pct", "value": 30 },
+          { "path": "/model/catchments/1/impervious_pct", "value": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "river",
+    "project": "river.project.json",
+    "title": "河道淹水：同一條河，為什麼只有左邊淹？",
+    "summary": "一條 500 公尺長的小河，中間有一段左岸比較低。上游下大豪雨時，水會從哪裡滿出來？",
+    "steps": [
+      "先看水量。上游有 500 公頃的丘陵或森林，下大豪雨，估算約每秒 90 立方公尺。",
+      "點開斷面 3 和斷面 4。這兩處的左岸比別的地方低 1 公尺。",
+      "比較水面和岸頂。水位只在這兩處高過左岸，右岸和其他斷面都沒有淹。"
+    ],
+    "lesson": "會不會淹水，要看每個地方的水位和岸頂誰高。整條河最低的那段岸，會最先淹。",
+    "try": [
+      {
+        "label": "把雨改成大雨，流量降到每秒 36.1 立方公尺",
+        "expect": "整條河都不會淹，但斷面 3 和斷面 4 的左岸只剩不到半公尺的餘裕。",
+        "edits": [
+          { "path": "/model/flow/profiles/0/name", "value": "大雨" },
+          { "path": "/model/flow/profiles/0/discharge_cms", "value": 36.1 },
+          { "path": "/model/flow/profiles/0/estimate/intensity_mm_per_h", "value": 40 }
+        ]
+      },
+      {
+        "label": "把斷面 3 和斷面 4 的左岸加高 1 公尺",
+        "expect": "左岸不淹了，但更上游的水位會稍微升高，因為水不能再往旁邊散開。",
+        "edits": [
+          { "path": "/model/reaches/0/sections/2/points/1/z_m", "value": 13.8 },
+          { "path": "/model/reaches/0/sections/2/points/2/z_m", "value": 13.6 },
+          { "path": "/model/reaches/0/sections/3/points/1/z_m", "value": 13.6 },
+          { "path": "/model/reaches/0/sections/3/points/2/z_m", "value": 13.4 }
+        ]
+      },
+      {
+        "label": "讓河裡長滿雜草",
+        "expect": "水量沒變，水位卻升高將近 1 公尺，左右兩岸全都淹了。",
+        "edits": [
+          { "path": "/model/reaches/0/sections/0/roughness/channel", "value": 0.07 },
+          { "path": "/model/reaches/0/sections/1/roughness/channel", "value": 0.07 },
+          { "path": "/model/reaches/0/sections/2/roughness/channel", "value": 0.07 },
+          { "path": "/model/reaches/0/sections/3/roughness/channel", "value": 0.07 },
+          { "path": "/model/reaches/0/sections/4/roughness/channel", "value": 0.07 },
+          { "path": "/model/reaches/0/sections/5/roughness/channel", "value": 0.07 }
+        ]
+      }
+    ]
+  }
+]
