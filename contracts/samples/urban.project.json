@@ -117,6 +117,8 @@
         "to_offset_m": 0.0
       }
     ],
+    "ponds": [],
+    "orifices": [],
     "rain": {
       "type": "uniform",
       "label": "大豪雨",

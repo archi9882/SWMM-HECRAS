@@ -96,6 +96,27 @@ def test_urban_connection_errors():
     }
 
 
+def test_pond_connection_errors():
+    project = sample("urban")
+    model = project.model
+    place = {"x": 0, "y": 0, "invert_m": 7, "depth_m": 1.5, "area_m2": 100}
+    model.ponds = [contracts.Pond(id=id, name=id, **place) for id in ("S1", "S2", "J1")]
+    hole = contracts.Circle(diameter_m=0.1)
+    model.orifices = [
+        contracts.Orifice(id="R1", name="1", from_id="S1", to_id="J3", shape=hole),
+        contracts.Orifice(id="R2", name="2", from_id="J2", to_id="J3", shape=hole),
+        contracts.Orifice(id="P1", name="3", from_id="J1", to_id="nope", shape=hole),
+    ]
+    issues = contracts.check_project(project)
+    assert [(i.code, i.target.kind, i.target.id) for i in issues] == [
+        ("model.duplicate_id", "junction", "J1"),
+        ("model.duplicate_id", "conduit", "P1"),
+        ("model.orifice_not_on_pond", "orifice", "R2"),
+        ("model.missing_node", "orifice", "P1"),
+        ("model.no_path_to_outfall", "pond", "S2"),
+    ]
+
+
 def test_loop_without_outfall_path_terminates():
     project = sample("urban")
     project.model.conduits[2].to_id = "J1"

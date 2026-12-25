@@ -293,6 +293,9 @@ def test_checks(sample):
     base.catchments[0].outlet_id = "O1"
     base.junctions, base.conduits = [], []
     assert codes(sample) == ["swmm.no_conduit"]
+    data = run(sample).data
+    assert max(data.catchments[0].runoff_cms) > 0.1
+    assert [(n.id, n.max_depth_m, n.flood_start_s) for n in data.nodes] == [("O1", 0, None)]
 
 
 def test_runs_through_the_app():
