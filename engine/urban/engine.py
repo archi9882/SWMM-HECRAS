@@ -213,7 +213,8 @@ def _advance(model: UrbanModel, progress: Progress) -> _Stats:
                     flood_start[index] = max(0.0, now - stats.timeFlooded * 3600)
         for index in links:
             if index not in full_start:
-                duration = solver.link_get_stats(index).timeSurcharged * 3600
+                # 接到出口的水管下游端可能永遠不滿，所以只看上游端
+                duration = solver.link_get_stats(index).timeFullUpstream * 3600
                 if duration > 0:
                     full_start[index] = max(0.0, now - duration)
 
@@ -273,7 +274,7 @@ def _collect(
                 max_flow_cms=_number(link_stats.maxFlow),
                 max_flow_time_s=_seconds(link_stats.maxFlowDate, end),
                 full_start_s=_number(stats.full_start_s[index]) if full else None,
-                full_duration_s=_number(link_stats.timeSurcharged * 3600) if full else 0.0,
+                full_duration_s=_number(link_stats.timeFullUpstream * 3600) if full else 0.0,
             )
         )
 

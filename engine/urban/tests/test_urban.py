@@ -95,10 +95,11 @@ def test_events_agree_with_series(sample):
 
     full = [f >= 0.999 for f in conduits["P1"].fullness]
     first = data.times_s[full.index(True)]
-    # 圖上是整條水管的平均水深，兩端都滿才算滿管，所以會稍晚一點
+    # 圖上是整條水管的平均水深，滿管看的是上游端，所以時間會差一點
     assert first - 60 <= conduits["P1"].full_start_s <= first + 60
     assert sum(full) * 60 == pytest.approx(conduits["P1"].full_duration_s, abs=300)
-    assert conduits["P3"].full_start_s is None and conduits["P3"].full_duration_s == 0
+    # 太細的是 P3。它的出口端永遠不滿，但仍要最先被認出來，不能怪到上游的水管
+    assert min(data.conduits, key=lambda c: c.full_start_s).id == "P3"
     rain = data.catchments[0]
     assert rain.rainfall_mm == pytest.approx(200, abs=0.01)
     assert rain.infiltration_mm + rain.runoff_mm == pytest.approx(200, abs=3)
@@ -307,3 +308,10 @@ def test_import_does_not_load_the_window_library():
     code = "import sys, engine.urban; sys.exit('webview' in sys.modules or 'app' in sys.modules)"
     root = Path(contracts.__file__).parents[1]
     assert subprocess.run([sys.executable, "-c", code], cwd=root).returncode == 0
+
+
+def test_light_rain_never_fills_pipes(sample):
+    sample.model.rain.total_mm = 10
+    for conduit in run(sample).data.conduits:
+        assert max(conduit.fullness) < 1
+        assert conduit.full_start_s is None and conduit.full_duration_s == 0
