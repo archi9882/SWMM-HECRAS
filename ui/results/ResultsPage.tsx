@@ -2,6 +2,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import scenarios from "../../content/scenarios.json";
 import { messageOf } from "../api";
 import { Button, Card, CardWall, cx, Icon, Notice, Segmented, SelectField } from "../components";
+import { exampleProject } from "../shell/scenarios";
 import { CompareTable } from "./CompareTable";
 import { type CompareRow, compareDrainage, comparePond, compareRiver, inputChanges } from "./compare";
 import { savePicture, saveTables } from "./export";
@@ -38,6 +39,7 @@ import { drainageFinding, pondFinding } from "./urban";
 
 /** content/examples/examples.json 的一筆。 */
 export interface Example {
+  id: string;
   title: string;
   steps: string[];
   lesson: string;
@@ -204,6 +206,10 @@ function baselineOf(previous: PreviousRun, project: Project, baseline: Run | nul
   return load(previous.project) === load(project) ? baseline : null;
 }
 
+/** 步驟寫的是範例原本的數字和結果，模型一改就對不上。 */
+const isOriginal = (project: Project, example: Example) =>
+  JSON.stringify(project.model) === JSON.stringify(exampleProject(example).model);
+
 function Report(props: ReportProps) {
   const { project, previous, baseline = null, shown, back, example, onRun, onEdit } = props;
   const scenario = scenarioOf(project, props.scenario as ScenarioId | null);
@@ -337,11 +343,15 @@ function Report(props: ReportProps) {
       {example && (
         <Card size="half" className={styles.stack}>
           <h2>{example.title}</h2>
-          <ol className={styles.list}>
-            {example.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
+          {isOriginal(shown.project, example) ? (
+            <ol className={styles.list}>
+              {example.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          ) : (
+            <p>你改過這個範例了，原本的觀察步驟不再適用。範例想說的是：</p>
+          )}
           <p className={styles.lesson}>{example.lesson}</p>
         </Card>
       )}

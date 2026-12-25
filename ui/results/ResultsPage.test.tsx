@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import examples from "../../content/examples/examples.json";
 import { setApi } from "../api";
+import { exampleProject } from "../shell/scenarios";
 import flooded from "./fixtures/drainage-flooded.json";
 import dry from "./fixtures/drainage-ok.json";
 import before from "./fixtures/pond-before.json";
@@ -31,6 +32,18 @@ describe("ResultsPage", () => {
     const [project, options] = (onRun as ReturnType<typeof vi.fn>).mock.calls[0];
     expect(project.model.conduits[2].shape.diameter_m).toBe(0.5);
     expect(options).toEqual({ baseline: null, resizePond: false });
+  });
+
+  it("改過範例後不再顯示原本的觀察步驟，看上一次時又會出現", async () => {
+    const example = examples.find((e) => e.id === "urban") as unknown as Example;
+    const original = { ...run(flooded), project: exampleProject(example) };
+    const changed = structuredClone(original.project);
+    if (changed.model.type === "urban") changed.model.conduits[2].shape = { type: "circle", diameter_m: 0.5 };
+    show({ ...run(dry), project: changed, previous: original, example });
+    expect(screen.queryByText(/最後一段只有 40 公分/)).toBeNull();
+    expect(screen.getByText(/由最窄的那一段決定/)).toBeTruthy();
+    await userEvent.click(screen.getByRole("radio", { name: "看上一次" }));
+    expect(screen.getByText(/最後一段只有 40 公分/)).toBeTruthy();
   });
 
   it("可以看上一次的結果，收到新結果會回到這一次", async () => {
