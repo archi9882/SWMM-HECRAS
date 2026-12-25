@@ -144,7 +144,7 @@ export function SectionDrawing({ section, point, onPoint, onMove }: SectionDrawi
       <text className={styles.axis} x={px(left)} y={size.height - 10}>
         左邊
       </text>
-      <text className={styles.axis} x={px(right)} y={size.height - 10} textAnchor="end">
+      <text className={styles.axis} x={size.width - 12} y="20" textAnchor="end">
         寬 {round(spanX, 1)} 公尺
       </text>
     </svg>

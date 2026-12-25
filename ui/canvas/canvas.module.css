@@ -198,6 +198,13 @@
   flex: 1;
 }
 
+/* 視窗變窄時旁邊沒有別的卡片，所以占滿整列 */
+@media (max-width: 1100px) {
+  .side.side {
+    grid-column: 1 / -1;
+  }
+}
+
 .muted {
   color: var(--color-text-muted);
   font-size: var(--text-s);

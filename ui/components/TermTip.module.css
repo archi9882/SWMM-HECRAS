@@ -1,5 +1,6 @@
 .term {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 2px;
   padding: 0 var(--space-1);

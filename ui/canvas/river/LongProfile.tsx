@@ -14,7 +14,7 @@ export interface LongProfileProps {
   onMove(id: string, station: number): void;
 }
 
-const PAD = { left: 56, right: 64, top: 40, bottom: 34 };
+const PAD = { left: 96, right: 84, top: 40, bottom: 34 };
 
 /** 從上游看到下游的側面圖。左右拖拉斷面可以改位置。 */
 export function LongProfile({ reach, selectedId, issues, onSelect, onMove }: LongProfileProps) {
@@ -75,7 +75,7 @@ export function LongProfile({ reach, selectedId, issues, onSelect, onMove }: Lon
       <path d={line(beds)} fill="none" stroke="var(--draw-ink)" strokeWidth="2.5" />
       <path d={line(lefts)} fill="none" stroke="var(--draw-ink-muted)" strokeWidth="1.5" strokeDasharray="7 5" />
       <path d={line(rights)} fill="none" stroke="var(--draw-ink-muted)" strokeWidth="1.5" strokeDasharray="2 4" />
-      <text className={styles.axis} x={PAD.left - 8} y={y(lefts[0]) - 6} textAnchor="end">
+      <text className={styles.axis} x={PAD.left - 8} y={y(lefts[0]) + 4} textAnchor="end">
         岸頂
       </text>
       <text className={styles.axis} x={PAD.left - 8} y={y(beds[0]) + 4} textAnchor="end">

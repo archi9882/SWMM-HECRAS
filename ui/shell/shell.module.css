@@ -20,6 +20,7 @@
   background: transparent;
   font-size: var(--text-xl);
   font-weight: var(--weight-bold);
+  white-space: nowrap;
 }
 
 .project {
