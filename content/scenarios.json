@@ -1,0 +1,104 @@
+[
+  {
+    "id": "drainage",
+    "model": "urban",
+    "title": "排水溝夠不夠用？",
+    "summary": "下大雨時，路上的水會不會從人孔冒出來",
+    "questions": [
+      "area",
+      "impervious",
+      "soil",
+      "pipes",
+      "pipe_size",
+      "pipe_slope",
+      "manhole_depth",
+      "pipe_roughness",
+      "rain"
+    ],
+    "advanced": [
+      "surface_slope",
+      "site_shape"
+    ],
+    "defaults": {},
+    "notice": null,
+    "sources": []
+  },
+  {
+    "id": "pond",
+    "model": "urban",
+    "title": "蓋房子要挖多大的滯洪池？",
+    "summary": "土地開發後，不讓流出去的水比以前更急",
+    "questions": [
+      "site_area",
+      "pre_land",
+      "post_impervious",
+      "soil",
+      "pond_depth",
+      "rain"
+    ],
+    "advanced": [
+      "surface_slope",
+      "site_shape"
+    ],
+    "defaults": {},
+    "notice": "這裡算的是剛好不溢出的最小池子，沒有安全餘裕，只能用來學概念。台灣送審的計算要比對 2、5、10 年重現期的洪水，用 24 小時的雨，並乘上至少 1.2 的安全係數，算出來的池子通常會大很多。",
+    "sources": [
+      "tw-outflow"
+    ]
+  },
+  {
+    "id": "river-level",
+    "model": "river",
+    "title": "河水漲多高會淹出來？",
+    "summary": "看水位離河岸還有多遠",
+    "questions": [
+      "upstream_area",
+      "upstream_land",
+      "rain",
+      "bottom_width",
+      "bank_height",
+      "bed_slope",
+      "bed_material",
+      "downstream"
+    ],
+    "advanced": [
+      "bank_slope",
+      "reach_length",
+      "floodplain"
+    ],
+    "defaults": {},
+    "notice": null,
+    "sources": []
+  },
+  {
+    "id": "channel",
+    "model": "river",
+    "title": "河道怎麼改才不會淹？",
+    "summary": "加寬、挖深或清雜草，比較前後的水位",
+    "questions": [
+      "upstream_area",
+      "upstream_land",
+      "rain",
+      "bottom_width",
+      "bank_height",
+      "bed_slope",
+      "bed_material",
+      "improvement"
+    ],
+    "advanced": [
+      "bank_slope",
+      "reach_length",
+      "floodplain",
+      "downstream"
+    ],
+    "defaults": {
+      "upstream_area": {
+        "area_ha": 300
+      },
+      "rain": "torrential",
+      "bed_material": "weeds"
+    },
+    "notice": "這裡假設整段河和下游都一起改。下游水位若被潮水或閘門固定，改河道幾乎沒有效果。",
+    "sources": []
+  }
+]
