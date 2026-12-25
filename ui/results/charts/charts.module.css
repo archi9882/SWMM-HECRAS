@@ -1,0 +1,208 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+}
+
+.svg text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  fill: var(--color-text);
+}
+
+.svg text.minor {
+  font-size: 14px;
+  fill: var(--color-text-muted);
+}
+
+.svg text.strong {
+  font-weight: var(--weight-bold);
+}
+
+/* 字壓在線上時仍看得清楚 */
+.svg text.halo {
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.sky {
+  fill: var(--draw-sky);
+}
+
+.ground {
+  fill: var(--draw-ground);
+}
+
+.groundLine {
+  fill: none;
+  stroke: var(--draw-ground-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.water {
+  fill: var(--draw-water);
+}
+
+.surfaceLine {
+  fill: none;
+  stroke: var(--draw-water-deep);
+  stroke-width: 2.5;
+}
+
+.pipe {
+  fill: var(--draw-node);
+  stroke: var(--draw-pipe);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.flood {
+  fill: var(--draw-water);
+  stroke: var(--draw-danger);
+  stroke-width: 2.5;
+}
+
+.previous {
+  fill: none;
+  stroke: var(--draw-previous);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.grid {
+  stroke: var(--color-surface-dim);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--color-outline-soft);
+  stroke-width: 1;
+}
+
+.cursor {
+  stroke: var(--color-outline);
+  stroke-width: 1;
+}
+
+.limit {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+
+.danger {
+  fill: none;
+  stroke: var(--draw-danger);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.main {
+  fill: none;
+  stroke: var(--draw-water-deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.inflow {
+  fill: none;
+  stroke: var(--draw-danger);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.rain {
+  fill: var(--draw-rain);
+  opacity: 0.35;
+}
+
+.dot {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.dot.main {
+  fill: var(--draw-water-deep);
+}
+
+.dot.inflow {
+  fill: var(--draw-danger);
+}
+
+.dot.previous {
+  fill: var(--draw-previous);
+  stroke-dasharray: none;
+}
+
+.dot.limit {
+  fill: var(--color-text-muted);
+  stroke-dasharray: none;
+}
+
+.leftBank {
+  fill: none;
+  stroke: var(--draw-land-line);
+  stroke-width: 2.5;
+}
+
+.rightBank {
+  fill: none;
+  stroke: var(--draw-land-line);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 4;
+}
+
+.alert {
+  fill: var(--draw-danger);
+}
+
+.selected {
+  fill: var(--draw-selected);
+  opacity: 0.14;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend svg {
+  flex: none;
+}
+
+.bar {
+  fill: var(--draw-water-deep);
+}
+
+.barBefore {
+  fill: var(--color-outline);
+}
+
+.barWithout {
+  fill: var(--draw-danger);
+}

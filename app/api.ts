@@ -53,6 +53,8 @@ export interface AppApi {
   /** 計算進度，0 到 1。計算期間每隔一小段時間詢問一次。 */
   run_progress(): Promise<number>;
   cancel_run(): Promise<void>;
+  /** 跳出存檔視窗，把 .png 或 .csv 存起來。回傳存檔位置，使用者取消時是 null。 */
+  save_export(filename: string, dataBase64: string): Promise<string | null>;
   /** 跳出選資料夾視窗，回傳寫出的檔案。使用者取消時是 null。 */
   export_project(project: Project, engineId: EngineId): Promise<string[] | null>;
 }
