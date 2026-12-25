@@ -137,7 +137,7 @@ def test_import_csv_with_chinese_name(page, dialogs, encoding):
 @pytest.mark.installed
 @pytest.mark.skipif(not os.environ.get("HYDRO_CDP"), reason="只有正式程式會跳出 Windows 視窗")
 def test_native_save_dialog_accepts_chinese_path(page, tmp_path):
-    from windows_dialog import answer_save_dialog
+    from tests.e2e.windows_dialog import answer_save_dialog
 
     folder = tmp_path / "我的 水文專案"
     folder.mkdir()
