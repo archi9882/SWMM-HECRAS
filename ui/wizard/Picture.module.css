@@ -1,0 +1,150 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+  background: var(--draw-sky);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-s);
+  color: var(--color-text-muted);
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+}
+
+.rain {
+  fill: none;
+  stroke: var(--draw-rain);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.sky {
+  fill: var(--draw-sky);
+}
+
+.water {
+  fill: var(--draw-water);
+}
+
+.loam {
+  fill: var(--draw-ground);
+}
+
+.sand {
+  fill: color-mix(in srgb, var(--draw-ground) 60%, #fff3c4);
+}
+
+.clay {
+  fill: color-mix(in srgb, var(--draw-ground) 60%, var(--draw-ground-line));
+}
+
+.pavement {
+  fill: var(--draw-pavement);
+}
+
+.grass {
+  fill: var(--draw-grass);
+}
+
+.forest {
+  fill: color-mix(in srgb, var(--draw-grass) 75%, var(--draw-land-line));
+}
+
+.house {
+  fill: var(--draw-node);
+  stroke: var(--draw-pavement);
+  stroke-width: 2;
+}
+
+.part {
+  fill: var(--draw-node);
+  stroke: var(--draw-pipe);
+  stroke-width: 2.5;
+}
+
+.partActive {
+  fill: var(--draw-node);
+  stroke: var(--draw-selected);
+  stroke-width: 4;
+}
+
+.wall {
+  fill: none;
+  stroke: var(--draw-pipe);
+  stroke-width: 3;
+}
+
+.wallActive {
+  fill: none;
+  stroke: var(--draw-selected);
+  stroke-width: 6;
+}
+
+.previous {
+  fill: none;
+  stroke: var(--draw-previous);
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+
+.concrete {
+  fill: none;
+  stroke: var(--draw-pavement);
+  stroke-width: 7;
+}
+
+.grains {
+  fill: none;
+  stroke: var(--draw-ground-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.stone {
+  fill: var(--draw-pavement);
+}
+
+.weed {
+  fill: none;
+  stroke: var(--draw-land-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.measure {
+  fill: none;
+  stroke: var(--draw-selected);
+  stroke-width: 3;
+}
+
+.label {
+  fill: var(--color-text);
+  stroke: var(--color-surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 18px;
+  font-weight: var(--weight-bold);
+}
+
+.inset {
+  fill: var(--color-surface);
+}
