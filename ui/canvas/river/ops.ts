@@ -6,8 +6,7 @@ import type {
   Reach,
   SectionPoint,
 } from "../../../contracts/generated/contracts";
-import parameters from "../../../content/parameters.json";
-import rain from "../../../content/rain.json";
+import { DEFAULT_RAIN, optionsOf } from "../content";
 import {
   assume,
   change,
@@ -24,13 +23,11 @@ import {
 export const REACH = "/model/reaches/0";
 export const SECTIONS = `${REACH}/sections`;
 
-export const BED_MATERIALS = parameters.questions
-  .find((question) => question.id === "bed_material")!
-  .options.map((option) => ({
-    id: option.id,
-    label: option.label,
-    n: (option.values as { channel: number }).channel,
-  }));
+export const BED_MATERIALS = optionsOf("bed_material").map(({ id, label, values }) => ({
+  id,
+  label,
+  n: values.channel as number,
+}));
 
 export const reachOf = (project: RiverProject): Reach => project.model.reaches[0];
 
@@ -52,10 +49,9 @@ export const bankLevel = (section: CrossSection, side: "left" | "right") => {
 export function emptyRiver(): RiverProject {
   const slope = 0.002;
   const length = 500;
-  const heavy = rain.scenarios.find((scenario) => scenario.id === rain.default)!;
   const estimate = {
     runoff_coefficient: 0.65,
-    intensity_mm_per_h: heavy.peak_mm_per_h,
+    intensity_mm_per_h: DEFAULT_RAIN.peak_mm_per_h,
     area_ha: 100,
   };
   const section = (number: number, station: number): CrossSection => {
@@ -101,7 +97,7 @@ export function emptyRiver(): RiverProject {
         profiles: [
           {
             id: "F1",
-            name: heavy.label,
+            name: DEFAULT_RAIN.label,
             discharge_cms: rational(estimate),
             downstream: { type: "normal_depth", slope },
             estimate,
