@@ -37,7 +37,10 @@ export function App() {
     return () => clearTimeout(timer);
   }, [message, setMessage]);
 
-  useEffect(() => window.scrollTo?.(0, 0), [view, state.serial]);
+  useEffect(() => {
+    // 新版瀏覽器的 scrollTo 會回傳 Promise，不能直接當成清除函式
+    window.scrollTo(0, 0);
+  }, [view, state.serial]);
 
   /** 換專案前先確認有沒有要存檔。 */
   const leave = (go: () => void) => (dirty ? setLeaving({ go }) : go());

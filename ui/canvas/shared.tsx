@@ -32,7 +32,9 @@ export function Advanced({ children, open }: { children: ReactNode; open?: boole
 
 export function IssueList({ issues, onGo }: { issues: Issue[]; onGo(target: Selection): void }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => ref.current?.scrollIntoView({ block: "nearest" }), []);
+  useEffect(() => {
+    ref.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   return (
     <div ref={ref} className={styles.issues}>
       {issues.map((issue, index) => (
