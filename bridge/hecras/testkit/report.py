@@ -104,10 +104,15 @@ def report(archive: Path) -> str:
                     hand = normal_depth_level(section, flow.discharge_cms, flow.downstream.slope)
                     gap = profile.sections[-1].water_level_m - hand
                     lines.append(f"  手算 {hand:.3f}，差 {gap * 100:+.1f} 公分")
-        for other in ("04-subcritical", "05-no-cutlines", "06-chinese-path"):
-            if other in results and "01-uniform" in results:
-                gap = _difference(results["01-uniform"], results[other])
-                lines += ["", f"{other} 與 01-uniform 的最大水位差：{gap * 100:.2f} 公分"]
+        for base, other in (
+            ("01-uniform", "04-subcritical"),
+            ("01-uniform", "05-no-cutlines"),
+            ("01-uniform", "06-chinese-path"),
+            ("02-backwater", "09-tight"),
+        ):
+            if base in results and other in results:
+                gap = _difference(results[base], results[other])
+                lines += ["", f"{other} 與 {base} 的最大水位差：{gap * 100:.2f} 公分"]
     return "\n".join(lines)
 
 

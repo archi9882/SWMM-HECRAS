@@ -24,6 +24,8 @@ REACH = "Main"
 PROGRAM_VERSION = "7.00"
 MAX_POINTS = 500
 """HEC-RAS 每個斷面的點數上限。"""
+DEFAULT_TOLERANCE_M = 0.003
+"""水位與臨界水深的迭代容許誤差，和 HEC-RAS 的公制預設值相同。"""
 
 
 class ExportError(ValueError):
@@ -256,7 +258,7 @@ def _flow(model: RiverModel, mixed: bool) -> list[str]:
     return out
 
 
-def _plan(mixed: bool) -> list[str]:
+def _plan(mixed: bool, tolerance_m: float) -> list[str]:
     return [
         "Plan Title=Steady flow",
         f"Program Version={PROGRAM_VERSION}",
@@ -266,8 +268,8 @@ def _plan(mixed: bool) -> list[str]:
         "Flow File=f01",
         "Mixed Flow" if mixed else "Subcritical Flow",
         "K Sum by GR= 0 ",
-        "Std Step Tol= 0.003 ",
-        "Critical Tol= 0.003 ",
+        f"Std Step Tol= {tolerance_m:g} ",
+        f"Critical Tol= {tolerance_m:g} ",
         "Num of Std Step Trials= 20 ",
         "Max Error Tol= 0.1 ",
         "Flow Tol Ratio= 0.001 ",
@@ -295,7 +297,13 @@ def _plan(mixed: bool) -> list[str]:
     ]
 
 
-def render(model: RiverModel, *, mixed: bool = True, cut_lines: bool = True) -> dict[str, bytes]:
+def render(
+    model: RiverModel,
+    *,
+    mixed: bool = True,
+    cut_lines: bool = True,
+    tolerance_m: float = DEFAULT_TOLERANCE_M,
+) -> dict[str, bytes]:
     """回傳副檔名對應的檔案內容。有問題時丟出 ExportError。
 
     mixed 為真時採混合流，上游邊界用臨界水深，緩流與急流都能算；緩流河道不受影響。
@@ -310,7 +318,7 @@ def render(model: RiverModel, *, mixed: bool = True, cut_lines: bool = True) -> 
     files = {
         "g01": _geometry(model, cut_lines),
         "f01": _flow(model, mixed),
-        "p01": _plan(mixed),
+        "p01": _plan(mixed, tolerance_m),
         "prj": _project(),
     }
     return {ext: ("\r\n".join(lines) + "\r\n").encode("ascii") for ext, lines in files.items()}
@@ -323,9 +331,10 @@ def write_project(
     *,
     mixed: bool = True,
     cut_lines: bool = True,
+    tolerance_m: float = DEFAULT_TOLERANCE_M,
 ) -> list[Path]:
     """寫出四個檔案，第一個是 .prj。已有同名專案時丟出 FileExistsError，不覆蓋。"""
-    contents = render(model, mixed=mixed, cut_lines=cut_lines)
+    contents = render(model, mixed=mixed, cut_lines=cut_lines, tolerance_m=tolerance_m)
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.glob(f"{name}.*")):
         raise FileExistsError(f"{folder} 裡已經有 {name} 專案")

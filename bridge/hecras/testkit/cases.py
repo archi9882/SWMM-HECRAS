@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from bridge.hecras.writer import DEFAULT_TOLERANCE_M
 from contracts import (
     CriticalDepth,
     CrossSection,
@@ -26,6 +27,7 @@ class Case:
     project: Project
     mixed: bool = True
     cut_lines: bool = True
+    tolerance_m: float = DEFAULT_TOLERANCE_M
     folder: str | None = None
     """執行時的資料夾名稱，預設和 id 相同。"""
 
@@ -116,6 +118,24 @@ def _steep() -> Project:
     )
 
 
+def _overtopped() -> Project:
+    normal = NormalDepth(slope=0.002)
+    return _project(
+        "水位高過斷面兩端",
+        [channel(s, 10 + s * 0.002, plain=5, wall=0.3) for s in range(500, -1, -100)],
+        [(150, normal), (300, normal)],
+    )
+
+
+def _near_critical() -> Project:
+    rough = (0.035, 0.03, 0.035)
+    return _project(
+        "漫過河岸且接近臨界",
+        [channel(s, 10 + s * 0.006, depth=1.5, plain=50, n=rough) for s in range(500, -1, -100)],
+        [(70, CriticalDepth()), (100, CriticalDepth()), (160, CriticalDepth())],
+    )
+
+
 def cases() -> list[Case]:
     uniform = _uniform()
     return [
@@ -127,4 +147,7 @@ def cases() -> list[Case]:
         Case(
             "06-chinese-path", "資料夾名稱含中文和空格能計算嗎？", uniform, folder="06 中文資料夾"
         ),
+        Case("07-overtopped", "水位高過斷面兩端時怎麼算？", _overtopped()),
+        Case("08-near-critical", "漫過河岸又接近臨界時怎麼算？", _near_critical()),
+        Case("09-tight", "迭代誤差調小後能計算嗎？", _backwater(), tolerance_m=0.0005),
     ]
