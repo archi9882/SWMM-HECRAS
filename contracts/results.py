@@ -12,13 +12,13 @@ from contracts.project import Base
 
 
 class NodeResult(Base, kw_only=True):
-    """人孔或出口。"""
+    """人孔、滯洪池或出口。"""
 
     id: str
     depth_m: list[float]
     """水深，從節點底部量起。"""
     flooding_cms: list[float]
-    """冒出地面的流量。"""
+    """冒出地面（滯洪池則是溢出池頂）的流量。"""
     max_depth_m: float
     max_depth_time_s: float
     flood_volume_m3: float
@@ -41,6 +41,17 @@ class ConduitResult(Base, kw_only=True):
     full_duration_s: float
 
 
+class OrificeResult(Base, kw_only=True):
+    """滯洪池的放流孔。"""
+
+    id: str
+    flow_cms: list[float]
+    """正值代表從 from_id 流向 to_id。"""
+    max_flow_cms: float
+    """流量絕對值的最大值。"""
+    max_flow_time_s: float
+
+
 class CatchmentResult(Base, kw_only=True):
     id: str
     runoff_cms: list[float]
@@ -56,6 +67,7 @@ class UrbanResult(Base, tag="urban", kw_only=True):
     catchments: list[CatchmentResult]
     nodes: list[NodeResult]
     conduits: list[ConduitResult]
+    orifices: list[OrificeResult] = []
     runoff_error_pct: float
     """地表逕流的水量平衡誤差。"""
     routing_error_pct: float

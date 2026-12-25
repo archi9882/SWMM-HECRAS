@@ -18,6 +18,8 @@ _KINDS = {
     "junctions": "junction",
     "outfalls": "outfall",
     "conduits": "conduit",
+    "ponds": "pond",
+    "orifices": "orifice",
     "reaches": "reach",
     "sections": "section",
     "profiles": "flow_profile",
@@ -89,8 +91,10 @@ def _duplicates(items: Iterable[tuple[str, str]]) -> Iterator[Issue]:
 def _check_urban(model: UrbanModel) -> Iterator[Issue]:
     nodes = [("junction", n.id) for n in model.junctions]
     nodes += [("outfall", n.id) for n in model.outfalls]
+    nodes += [("pond", n.id) for n in model.ponds]
     yield from _duplicates(nodes)
-    yield from _duplicates(("conduit", c.id) for c in model.conduits)
+    links = [("conduit", c) for c in model.conduits] + [("orifice", o) for o in model.orifices]
+    yield from _duplicates((kind, link.id) for kind, link in links)
     yield from _duplicates(("catchment", c.id) for c in model.catchments)
 
     if not model.catchments:
@@ -103,41 +107,52 @@ def _check_urban(model: UrbanModel) -> Iterator[Issue]:
         if catchment.outlet_id not in node_ids:
             yield _error(
                 "missing_outlet",
-                f"「{catchment.name}」的水沒有接到人孔或出口。",
-                "請把集水區連到一個人孔或出口。",
+                f"「{catchment.name}」的水沒有接到人孔、滯洪池或出口。",
+                "請把集水區連到一個人孔、滯洪池或出口。",
                 Target(kind="catchment", id=catchment.id, field="outlet_id"),
             )
 
     downstream: dict[str, list[str]] = {}
-    for conduit in model.conduits:
+    pond_ids = {p.id for p in model.ponds}
+    for kind, link in links:
         connected = True
-        for field, id in (("from_id", conduit.from_id), ("to_id", conduit.to_id)):
+        for field, id in (("from_id", link.from_id), ("to_id", link.to_id)):
             if id not in node_ids:
                 connected = False
                 yield _error(
                     "missing_node",
-                    f"「{conduit.name}」有一端沒有接到人孔或出口。",
-                    "請把水管的兩端都接好。",
-                    Target(kind="conduit", id=conduit.id, field=field),
+                    f"「{link.name}」有一端沒有接好。",
+                    "請把兩端都接到人孔、滯洪池或出口。",
+                    Target(kind=kind, id=link.id, field=field),
                 )
-        if connected and conduit.from_id == conduit.to_id:
+        if connected and link.from_id == link.to_id:
             yield _error(
                 "self_loop",
-                f"「{conduit.name}」的兩端接在同一個地方。",
-                "請把其中一端改接到別的人孔或出口。",
-                Target(kind="conduit", id=conduit.id, field="to_id"),
+                f"「{link.name}」的兩端接在同一個地方。",
+                "請把其中一端改接到別的地方。",
+                Target(kind=kind, id=link.id, field="to_id"),
             )
-        downstream.setdefault(conduit.from_id, []).append(conduit.to_id)
+        if kind == "orifice" and link.from_id in node_ids - pond_ids:
+            yield _error(
+                "orifice_not_on_pond",
+                f"「{link.name}」不是從滯洪池放水。",
+                "請把放流孔的上游端接到滯洪池，其他地方請改用水管。",
+                Target(kind="orifice", id=link.id, field="from_id"),
+            )
+        downstream.setdefault(link.from_id, []).append(link.to_id)
 
     outfall_ids = {o.id for o in model.outfalls}
     if outfall_ids:
-        for junction in model.junctions:
-            if not _reaches(junction.id, downstream, outfall_ids):
+        for kind, node in (
+            *(("junction", j) for j in model.junctions),
+            *(("pond", p) for p in model.ponds),
+        ):
+            if not _reaches(node.id, downstream, outfall_ids):
                 yield _error(
                     "no_path_to_outfall",
-                    f"「{junction.name}」的水流不到任何出口。",
-                    "請用水管把它往下游接到出口，並確認水管方向。",
-                    Target(kind="junction", id=junction.id),
+                    f"「{node.name}」的水流不到任何出口。",
+                    "請用水管（滯洪池也可以用放流孔）把它往下游接到出口，並確認方向。",
+                    Target(kind=kind, id=node.id),
                 )
 
 
