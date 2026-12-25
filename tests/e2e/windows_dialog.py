@@ -28,11 +28,22 @@ def answer_save_dialog(path: Path, timeout_s: float = 20) -> None:
         enumerate_windows(collect)
         return found
 
+    user32.GetDlgItem.restype = wintypes.HWND
+    user32.FindWindowExW.restype = wintypes.HWND
+    user32.FindWindowExW.argtypes = [
+        wintypes.HWND,
+        wintypes.HWND,
+        wintypes.LPCWSTR,
+        wintypes.LPCWSTR,
+    ]
+
     def filename_box():
+        # 檔名欄位是代號 0x47C 的下拉框裡的輸入框，視窗裡的其他輸入框是網址列和搜尋
         for dialog in visible(lambda f: user32.EnumWindows(f, 0), "#32770"):
-            edits = visible(lambda f, d=dialog: user32.EnumChildWindows(d, f, 0), "Edit")
-            if edits:
-                return dialog, edits[0]
+            combo = user32.GetDlgItem(dialog, 0x47C)
+            edit = combo and user32.FindWindowExW(combo, None, "Edit", None)
+            if edit:
+                return dialog, edit
         return None
 
     deadline = time.monotonic() + timeout_s

@@ -152,7 +152,9 @@ def test_native_save_dialog_accepts_chinese_path(page, tmp_path):
             page.get_by_label("專案名稱").fill("許功蓋")
         button.click()
         answer_save_dialog(folder / filename)
-        page.get_by_text(re.compile("已經存到|已經存檔")).wait_for()
+        toast = page.get_by_text(re.compile("已經存到|已經存檔"))
+        toast.wait_for()
+        print(toast.inner_text())
         assert (folder / filename).stat().st_size > 0
         page.get_by_role("button", name=re.compile("^關閉")).first.click()
     back_home(page)
