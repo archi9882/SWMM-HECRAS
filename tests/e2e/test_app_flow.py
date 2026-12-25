@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from playwright.sync_api import expect
 
 from engine.urban.output import LINK_FLOW, OutputFile
 
@@ -61,7 +62,10 @@ def back_home(page):
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])
 def test_every_question_unknown_still_gives_a_result(page, scenario):
     answer_unknown(page, scenario)
-    page.get_by_role("button", name=re.compile("開始計算")).click()
+    run = page.get_by_role("button", name=re.compile("開始計算"))
+    # 新手不一定會往下捲
+    expect(run).to_be_in_viewport()
+    run.click()
     print(result_of(page))
     assumed = page.locator("section", has=page.get_by_text("這些數字是假設的")).last
     assert assumed.get_by_role("listitem").count() > 0

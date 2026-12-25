@@ -145,7 +145,8 @@ def page(browser, request):
         page = browser.contexts[0].pages[0]
         page.reload()
     else:
-        context = browser.new_context(viewport={"width": 1280, "height": 800})
+        # 和正式程式 1280×800 的視窗扣掉邊框、標題列後一樣大
+        context = browser.new_context(viewport={"width": 1264, "height": 761})
         page = context.new_page()
         page.add_init_script(BRIDGE)
     errors: list[str] = []
