@@ -53,11 +53,10 @@
   width: min(520px, calc(100vw - 32px));
   max-height: calc(100vh - 64px);
   padding: var(--space-6);
-  border: 0;
+  border: var(--border-card);
   border-radius: var(--radius-l);
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-high);
 }
 
 .dialog::backdrop {

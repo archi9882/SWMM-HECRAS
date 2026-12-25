@@ -20,7 +20,7 @@
   min-height: var(--size-control);
   border: var(--border);
   border-radius: var(--radius-m);
-  background: var(--color-surface);
+  background: var(--color-field);
   color: var(--color-text);
 }
 
@@ -57,7 +57,7 @@
 
 .error {
   font-size: var(--text-s);
-  color: var(--color-danger);
+  color: var(--color-danger-text);
 }
 
 .assumed {

@@ -1,8 +1,17 @@
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
+/** 字型套件同時附 woff 與 woff2。只留 woff2，安裝檔少一半的字型。 */
+const woff2Only: Plugin = {
+  name: "woff2-only",
+  enforce: "pre",
+  transform: (code, id) =>
+    id.includes("@fontsource") ? code.replace(/, url\([^)]*\.woff\) format\('woff'\)/g, "") : null,
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), woff2Only],
   // 程式從本機檔案或內建伺服器載入，路徑必須是相對的
   base: "./",
   server: {

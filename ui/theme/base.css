@@ -6,7 +6,7 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-bg) var(--bg-image) center / cover fixed;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-m);
@@ -23,14 +23,15 @@ p {
 h1,
 h2,
 h3 {
-  font-family: var(--font-heading);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-2xl);
+  font-family: var(--font-heading);
+  font-size: var(--text-question);
+  font-weight: 400;
 }
 
 h2 {
