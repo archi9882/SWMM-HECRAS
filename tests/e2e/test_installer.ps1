@@ -104,3 +104,6 @@ if ($env:GITHUB_STEP_SUMMARY) {
     "安裝檔 $size MB，第一次開啟 $($first.Seconds) 秒，再次開啟 $($second.Seconds) 秒" |
         Add-Content $env:GITHUB_STEP_SUMMARY
 }
+
+# 故意讓 curl 連線失敗過，不明寫的話，GitHub 會拿它的錯誤代碼當作整個測試的結果
+exit 0
