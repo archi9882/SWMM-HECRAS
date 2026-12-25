@@ -180,7 +180,7 @@ export function channelFinding(run: RiverRun, before: RiverRun | null, profileId
   if (flooded.length > 0) {
     parts.push(
       wasFlooded.length > 0
-        ? `會淹的斷面從 ${wasFlooded.length} 個變成 ${flooded.length} 個，最嚴重的地方水位還比岸頂高 ${length(worst.over_m)}。`
+        ? `會淹的斷面${wasFlooded.length === flooded.length ? "一樣是" : `從 ${wasFlooded.length} 個變成`} ${flooded.length} 個，最嚴重的地方水位還比岸頂高 ${length(worst.over_m)}。`
         : `原本不會淹，現在有 ${flooded.length} 個斷面會淹。`,
     );
   } else {

@@ -1,10 +1,11 @@
 import type { Ref } from "react";
 import type { CrossSection } from "../../../contracts/generated/contracts";
-import { cx } from "../../components";
-import { num } from "../format";
+import { cx, Hatches } from "../../components";
+import { length, num } from "../format";
 import type { SectionView } from "../river";
 import styles from "./charts.module.css";
-import { levelTicks, path, type Point } from "./scale";
+import { Flag, LevelRule, Tag } from "./Marks";
+import { path, type Point } from "./scale";
 
 const W = 820;
 const LEFT = 56;
@@ -36,7 +37,7 @@ export function SectionChart({
   old: SectionView | null;
   oldLabel: string;
 }) {
-  const [H, TOP, BOTTOM] = [300, 40, 262];
+  const [H, TOP, BOTTOM] = [304, 62, 252];
   const all = [...view.section.points, ...(old?.section.points ?? [])];
   const levels = [view.result.water_level_m, ...(old ? [old.result.water_level_m] : [])];
   const [x0, x1] = [Math.min(...all.map((p) => p.x_m)), Math.max(...all.map((p) => p.x_m))];
@@ -48,7 +49,7 @@ export function SectionChart({
   );
   const x = (m: number) => LEFT + ((RIGHT - LEFT) * (m - x0)) / Math.max(x1 - x0, 0.1);
   const y = (m: number) =>
-    Math.max(TOP - 14, BOTTOM - ((BOTTOM - TOP) * (m - low)) / Math.max(high - low, 0.1));
+    Math.max(TOP - 20, BOTTOM - ((BOTTOM - TOP) * (m - low)) / Math.max(high - low, 0.1));
   const line = (section: CrossSection) => section.points.map((p): Point => [x(p.x_m), y(p.z_m)]);
   const ground = line(view.section);
   const level = view.result.water_level_m;
@@ -65,7 +66,9 @@ export function SectionChart({
       viewBox={`0 0 ${W} ${H}`}
       className={styles.svg}
     >
+      <Hatches />
       <rect width={W} height={H} className={styles.sky} />
+      <LevelRule low={low} high={high} x={LEFT} right={RIGHT} y={y} />
       <path d={path(water, true)} className={styles.water} />
       <path d={path([...ground, [x(x1), H], [x(x0), H]], true)} className={styles.ground} />
       <path d={path(ground)} className={styles.groundLine} />
@@ -84,33 +87,20 @@ export function SectionChart({
       {banks.map((bank) => (
         <g key={bank.name}>
           <circle cx={x(bank.at)} cy={y(bank.top)} r="5" className={bank.over > 0 ? styles.alert : styles.surfaceLine} />
-          <text
+          <Flag
             x={x(bank.at)}
-            y={y(Math.max(bank.top, bank.over > 0 ? level : bank.top)) - 14}
-            textAnchor="middle"
-            className={cx(styles.halo, bank.over > 0 && styles.strong)}
-          >
-            {bank.name}
-            {bank.over > 0 && "，淹過"}
-          </text>
+            y={y(Math.max(bank.top, level)) - 5}
+            name={bank.name}
+            alert={bank.over > 0 ? `淹過 ${length(bank.over)}` : undefined}
+          />
         </g>
       ))}
-      {levelTicks(low, high).map((m) => (
-        <text key={m} x={LEFT - 8} y={y(m) + 5} textAnchor="end" className={cx(styles.minor, styles.halo)}>
-          {num(m, 1)}
-        </text>
-      ))}
-      <text
+      <Tag
         x={(x(view.section.left_bank_x_m) + x(view.section.right_bank_x_m)) / 2}
         y={(y(level) + y(view.bed_m)) / 2 + 5}
-        textAnchor="middle"
-        className={styles.strong}
-      >
-        水深 {num(view.result.max_depth_m)} 公尺
-      </text>
-      <text x={RIGHT} y={H - 12} textAnchor="end">
-        寬 {num(x1 - x0, 0)} 公尺，面向下游
-      </text>
+        text={`水深 ${num(view.result.max_depth_m)} 公尺`}
+      />
+      <Tag x={RIGHT - 104} y={H - 14} text={`寬 ${num(x1 - x0, 0)} 公尺，面向下游`} />
     </svg>
   );
 }
@@ -140,12 +130,13 @@ export function RiverProfile({
   selectedId: string;
   onSelect(id: string): void;
 }) {
-  const [H, TOP, BOTTOM] = [280, 40, 226];
+  const [W, H, TOP, BOTTOM] = [640, 300, 52, 236];
+  const RIGHT = W - 12;
   const far = sections[0].section.station_m;
   const near = sections.at(-1)!.section.station_m;
   // 上游在左，水往右流
   const x = (station: number) =>
-    LEFT + 24 + ((RIGHT - LEFT - 60) * (far - station)) / Math.max(far - near, 1);
+    LEFT + 40 + ((RIGHT - LEFT - 76) * (far - station)) / Math.max(far - near, 1);
   const heights = sections.flatMap((s) => [s.left_bank_m, s.right_bank_m, s.result.water_level_m]);
   const low = Math.min(...sections.map((s) => s.bed_m), ...(old ?? []).map((s) => s.bed_m));
   const high = Math.max(...heights, ...(old ?? []).map((s) => s.result.water_level_m));
@@ -156,7 +147,7 @@ export function RiverProfile({
     sections.map((s): Point => [x(s.section.station_m), y(value(s))]);
   const [a, b] = [x(far), x(near)];
   // 名稱太擠時只標選到的和會淹的
-  const roomy = sections.length <= 8;
+  const roomy = sections.length <= 7;
 
   return (
     <svg
@@ -166,7 +157,9 @@ export function RiverProfile({
       viewBox={`0 0 ${W} ${H}`}
       className={styles.svg}
     >
+      <Hatches />
       <rect width={W} height={H} className={styles.sky} />
+      <LevelRule low={low} high={high} x={LEFT} right={RIGHT} y={y} />
       <path
         d={path([...points((s) => s.result.water_level_m), ...points((s) => s.bed_m).reverse()], true)}
         className={styles.water}
@@ -177,11 +170,6 @@ export function RiverProfile({
       <path d={line(sections, (s) => s.right_bank_m)} className={styles.rightBank} />
       <path d={line(sections, (s) => s.result.water_level_m)} className={styles.surfaceLine} />
       {old && <path d={line(old, (s) => s.result.water_level_m)} className={styles.previous} />}
-      {levelTicks(low, high).map((m) => (
-        <text key={m} x={LEFT + 10} y={y(m) + 5} textAnchor="end" className={styles.minor}>
-          {num(m, 1)}
-        </text>
-      ))}
       {sections.map((s) => {
         const at = x(s.section.station_m);
         const over = Math.max(s.result.above_left_bank_m, s.result.above_right_bank_m) > 0;
@@ -193,15 +181,13 @@ export function RiverProfile({
             {over && (
               <>
                 <path d={`M${at} ${top - 3}l-8 -13h16Z`} className={styles.alert} />
-                <text x={at} y={top - 21} textAnchor="middle" className={cx(styles.minor, styles.strong)}>
+                <text x={at} y={top - 21} textAnchor="middle" className={cx(styles.halo, styles.alertText)}>
                   會淹
                 </text>
               </>
             )}
             {(roomy || selected) && (
-              <text x={at} y={H - 14} textAnchor="middle" className={cx(selected && styles.strong)}>
-                {s.name}
-              </text>
+              <Tag x={at} y={H - 14} text={s.name} />
             )}
             <rect
               x={at - Math.min(50, (RIGHT - LEFT) / sections.length / 2)}

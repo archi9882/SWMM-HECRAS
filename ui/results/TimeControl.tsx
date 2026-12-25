@@ -50,7 +50,16 @@ export function useClock(end_s: number, start_s: number): Clock {
   };
 }
 
-export function TimeControl({ clock, times_s }: { clock: Clock; times_s: number[] }) {
+export function TimeControl({
+  clock,
+  times_s,
+  index,
+}: {
+  clock: Clock;
+  times_s: number[];
+  /** 圖上顯示的是第幾筆。 */
+  index: number;
+}) {
   return (
     <div className={styles.clock}>
       <Button variant="tonal" icon={clock.playing ? "pause" : "play"} onClick={clock.toggle}>
@@ -62,7 +71,7 @@ export function TimeControl({ clock, times_s }: { clock: Clock; times_s: number[
         min={0}
         max={times_s.at(-1) ?? 0}
         step={60}
-        format={minute}
+        format={() => minute(times_s[index])}
         onChange={clock.seek}
       />
     </div>

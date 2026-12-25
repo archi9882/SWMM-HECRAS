@@ -1,5 +1,6 @@
 import { cx } from "../components";
 import type { CompareRow } from "./compare";
+import { spaced } from "./format";
 import styles from "./results.module.css";
 
 const WORD = { better: "變好", worse: "變差", same: "一樣" } as const;
@@ -29,7 +30,7 @@ export function CompareTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row.label}>
-              <th scope="row">{row.label}</th>
+              <th scope="row">{spaced(row.label)}</th>
               <td>{row.before}</td>
               <td>
                 {row.after}

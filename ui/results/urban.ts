@@ -280,7 +280,7 @@ export function pondFinding(run: UrbanRun, before: UrbanRun | null): Finding {
     };
   }
   const tight = pond.max_depth_m >= pond.depth_m * 0.95;
-  const goal = pond.limit === null ? "這場雨不會溢出" : "流出去的水就不會比開發前多";
+  const goal = pond.limit === null ? "這場雨不會溢出" : "流出去的最大流量就不會超過開發前";
   return {
     tone: "good",
     headline: tight
@@ -293,25 +293,32 @@ export function pondFinding(run: UrbanRun, before: UrbanRun | null): Finding {
 
 // ---- 縱剖面 ----
 
-/** 經過指定節點的一條水路：往上游接最長的一條，往下游走到出口。 */
+/** 經過指定節點的一條水路：往上游和下游都跟著流量最大的水管走。 */
 export function pathThrough(run: UrbanRun, nodeId: string): { nodes: NodeView[]; links: LinkView[] } {
   const nodes = new Map(nodesOf(run).map((n) => [n.id, n]));
-  const links = linksOf(run);
-  const follow = (id: string, up: boolean, seen: Set<string>): LinkView[] => {
-    let best: LinkView[] = [];
-    let bestLength = -1;
-    for (const link of links) {
-      const [here, next] = up ? [link.to_id, link.from_id] : [link.from_id, link.to_id];
-      if (here !== id || seen.has(next) || !nodes.has(next)) continue;
-      const rest = follow(next, up, new Set(seen).add(next));
-      const total = [link, ...rest].reduce((sum, l) => sum + l.length_m, 0);
-      if (total > bestLength) [best, bestLength] = [[link, ...rest], total];
+  const links = linksOf(run)
+    .map((link) => ({ link, peak: Math.max(0, ...link.flow_cms.map(Math.abs)) }))
+    .sort((a, b) => b.peak - a.peak)
+    .map(({ link }) => link);
+  const seen = new Set([nodeId]);
+  const follow = (up: boolean): LinkView[] => {
+    const found: LinkView[] = [];
+    let here = nodeId;
+    for (;;) {
+      const link = links.find((l) => {
+        const [near, far] = up ? [l.to_id, l.from_id] : [l.from_id, l.to_id];
+        return near === here && !seen.has(far) && nodes.has(far);
+      });
+      if (!link) return found;
+      found.push(link);
+      here = up ? link.from_id : link.to_id;
+      seen.add(here);
     }
-    return best;
   };
-  const above = follow(nodeId, true, new Set([nodeId])).reverse();
-  const used = new Set([nodeId, ...above.map((l) => l.from_id)]);
-  const path = [...above, ...follow(nodeId, false, used)];
+  // 先走下游，環狀管網才不會被上游佔走通往出口的路
+  const below = follow(false);
+  const above = follow(true).reverse();
+  const path = [...above, ...below];
   const ids = path.length > 0 ? [path[0].from_id, ...path.map((l) => l.to_id)] : [nodeId];
   return { nodes: ids.flatMap((id) => nodes.get(id) ?? []), links: path };
 }

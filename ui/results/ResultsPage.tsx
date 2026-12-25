@@ -5,6 +5,7 @@ import { Button, Card, CardWall, cx, Icon, Notice, Segmented, SelectField } from
 import { CompareTable } from "./CompareTable";
 import { type CompareRow, compareDrainage, comparePond, compareRiver, inputChanges } from "./compare";
 import { savePicture, saveTables } from "./export";
+import { mergeLabels, spaced } from "./format";
 import styles from "./results.module.css";
 import { RiverViews } from "./RiverViews";
 import { channelFinding, riverFinding } from "./river";
@@ -277,8 +278,8 @@ function Report(props: ReportProps) {
       <h2>這些數字是假設的</h2>
       {shown.project.assumptions.length > 0 ? (
         <ul className={styles.list}>
-          {shown.project.assumptions.map((a) => (
-            <li key={a.path}>{a.label}</li>
+          {mergeLabels(shown.project.assumptions.map((a) => a.label)).map((label) => (
+            <li key={label}>{label}</li>
           ))}
         </ul>
       ) : (
@@ -384,10 +385,30 @@ function FindingCard({
     <Card size="small" className={cx(styles.finding, styles[finding.tone])} aria-live="polite">
       <Icon name={finding.tone === "good" ? "check" : "warning"} />
       {back && <p className={styles.tag}>上一次的結果</p>}
-      <h1>{finding.headline}</h1>
-      <p>{finding.detail}</p>
+      <h1>
+        <Phrases text={finding.headline} />
+      </h1>
+      <p>
+        <Phrases text={finding.detail} />
+      </p>
       {children}
     </Card>
+  );
+}
+
+/** 數字和單位、名稱和編號不要被拆到兩行。 */
+function Phrases({ text }: { text: string }) {
+  const parts = spaced(text).split(
+    /((?:第 |約 |每秒 )?[\d.,]+ (?:分鐘|公分|公尺|立方公尺|平方公尺|小時|個)|斷面 \d+|\d+ 號..)/,
+  );
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className={styles.phrase}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -488,19 +509,24 @@ function TryIt({
       <ul className={styles.tries}>
         {list.map((s, i) => (
           <li key={s.id}>
-            {s.why && <p>{s.why}</p>}
+            {s.why && <p>{spaced(s.why)}</p>}
             <Button
               variant={i === 0 ? "filled" : "tonal"}
               disabled={running !== null}
               onClick={() => run(s)}
             >
-              {running === s.id ? "計算中…" : s.label}
+              {running === s.id ? "計算中…" : spaced(s.label)}
             </Button>
           </li>
         ))}
       </ul>
       {error && <Notice tone="danger">{error}</Notice>}
-      <Button variant="text" onClick={() => onEdit()} disabled={running !== null}>
+      <Button
+        variant="text"
+        className={styles.own}
+        onClick={() => onEdit()}
+        disabled={running !== null}
+      >
         自己到畫布上改
       </Button>
     </section>

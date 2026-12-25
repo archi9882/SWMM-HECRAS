@@ -16,6 +16,10 @@
   fill: var(--color-text-muted);
 }
 
+.svg text.small {
+  font-size: 14px;
+}
+
 .svg text.strong {
   font-weight: var(--weight-bold);
 }
@@ -37,7 +41,7 @@
 }
 
 .ground {
-  fill: var(--draw-ground);
+  fill: url(#hatch-loam);
 }
 
 .groundLine {
@@ -48,26 +52,26 @@
 }
 
 .water {
-  fill: var(--draw-water);
+  fill: url(#hatch-water);
 }
 
 .surfaceLine {
   fill: none;
-  stroke: var(--draw-water-deep);
+  stroke: var(--draw-current);
   stroke-width: 2.5;
 }
 
 .pipe {
-  fill: var(--draw-node);
-  stroke: var(--draw-pipe);
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
   stroke-width: 2;
   stroke-linejoin: round;
 }
 
 .flood {
-  fill: var(--draw-water);
+  fill: url(#hatch-water);
   stroke: var(--draw-danger);
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 
 .previous {
@@ -78,7 +82,7 @@
 }
 
 .grid {
-  stroke: var(--color-surface-dim);
+  stroke: var(--draw-grid);
   stroke-width: 1;
 }
 
@@ -99,30 +103,29 @@
   stroke-dasharray: 3 4;
 }
 
-.danger {
+.edge {
   fill: none;
-  stroke: var(--draw-danger);
-  stroke-width: 2;
-  stroke-dasharray: 7 5;
+  stroke: var(--draw-ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
 }
 
 .main {
   fill: none;
-  stroke: var(--draw-water-deep);
+  stroke: var(--draw-current);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
 .inflow {
   fill: none;
-  stroke: var(--draw-danger);
+  stroke: var(--draw-previous);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
 .rain {
   fill: var(--draw-rain);
-  opacity: 0.35;
 }
 
 .dot {
@@ -131,11 +134,11 @@
 }
 
 .dot.main {
-  fill: var(--draw-water-deep);
+  fill: var(--draw-current);
 }
 
 .dot.inflow {
-  fill: var(--draw-danger);
+  fill: var(--draw-previous);
 }
 
 .dot.previous {
@@ -150,15 +153,15 @@
 
 .leftBank {
   fill: none;
-  stroke: var(--draw-land-line);
-  stroke-width: 2.5;
+  stroke: var(--draw-ink);
+  stroke-width: 2;
 }
 
 .rightBank {
   fill: none;
-  stroke: var(--draw-land-line);
-  stroke-width: 2.5;
-  stroke-dasharray: 2 4;
+  stroke: var(--draw-ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
 }
 
 .alert {
@@ -196,13 +199,37 @@
 }
 
 .bar {
-  fill: var(--draw-water-deep);
+  fill: var(--draw-current);
 }
 
 .barBefore {
-  fill: var(--color-outline);
+  fill: var(--draw-ink-muted);
 }
 
 .barWithout {
-  fill: var(--draw-danger);
+  fill: var(--draw-previous);
+}
+
+/* 高程刻度與標籤 */
+.rule {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 1.5;
+}
+
+.flag {
+  fill: none;
+  stroke: var(--draw-ink);
+  stroke-width: 1.2;
+}
+
+.tag {
+  fill: var(--color-surface);
+  stroke: var(--draw-ink);
+  stroke-width: 1;
+}
+
+.svg text.alertText {
+  font-weight: var(--weight-bold);
+  fill: var(--color-danger-text);
 }

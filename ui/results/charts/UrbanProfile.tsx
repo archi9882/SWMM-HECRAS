@@ -1,9 +1,10 @@
 import type { Ref } from "react";
-import { cx } from "../../components";
+import { Hatches } from "../../components";
 import { num } from "../format";
 import type { UrbanRun } from "../types";
 import { type LinkView, type NodeView, pathThrough } from "../urban";
 import styles from "./charts.module.css";
+import { Flag, LevelRule, Tag } from "./Marks";
 import { path, type Point } from "./scale";
 
 export interface UrbanProfileProps {
@@ -15,15 +16,16 @@ export interface UrbanProfileProps {
   onSelect(nodeId: string): void;
 }
 
-const H = 300;
-const TOP = 62;
-const BOTTOM = H - 46;
+const H = 316;
+const LEFT = 48;
+const TOP = 76;
+const BOTTOM = H - 54;
 
 /** 從側面看水管和人孔裡的水。 */
 export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfileProps) {
   const { nodes, links } = pathThrough(run, nodeId);
   if (nodes.length === 0) return null;
-  const W = Math.max(820, 100 + links.length * 120);
+  const W = Math.max(820, 150 + links.length * 130);
   const conduits = new Map(run.data.conduits.map((c) => [c.id, c]));
 
   const half = (n: NodeView) => (n.kind === "pond" ? 44 : n.kind === "junction" ? 14 : 0);
@@ -31,7 +33,7 @@ export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfile
   const total = links.reduce((sum, l) => sum + l.length_m, 0);
   const weight = links.map((l) => Math.max(l.length_m, total / links.length / 2, 1));
   const sum = weight.reduce((a, b) => a + b, 0) || 1;
-  const [x0, x1] = [half(nodes[0]) + 56, W - 100];
+  const [x0, x1] = [LEFT + half(nodes[0]) + 50, W - 100];
   const xs = [x0];
   for (const w of weight) xs.push(xs.at(-1)! + ((x1 - x0) * w) / sum);
 
@@ -47,7 +49,7 @@ export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfile
   const isOutfall = last.kind === "outfall";
   const lastX = xs.at(-1)!;
   const surface: Point[] = [
-    [0, y(ground(nodes[0]))],
+    [LEFT, y(ground(nodes[0]))],
     ...nodes.map((n, i): Point => [xs[i], y(ground(n))]),
   ];
   if (!isOutfall) surface.push([W, y(ground(last))]);
@@ -72,18 +74,18 @@ export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfile
         className={styles.svg}
         style={W > 820 ? { minWidth: W * 0.75 } : undefined}
       >
+        <Hatches />
         <rect width={W} height={H} className={styles.sky} />
+        <LevelRule low={low} high={high} x={LEFT} right={W} y={y} />
         <path
-          d={path([...surface, [isOutfall ? lastX : W, H], [0, H]], true)}
+          d={path([...surface, [isOutfall ? lastX : W, H], [LEFT, H]], true)}
           className={styles.ground}
         />
         <path d={path(surface)} className={styles.groundLine} />
         {isOutfall && (
           <>
             <path d={`M${lastX} ${H}V${H - 26}H${W}V${H}Z`} className={styles.water} />
-            <text x={(lastX + W) / 2} y={H - 34} textAnchor="middle">
-              {last.name}
-            </text>
+            <Flag x={lastX} y={y(ground(last))} name={last.name} />
           </>
         )}
 
@@ -116,9 +118,11 @@ export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfile
                 )}
                 className={styles.water}
               />
-              <text x={middle} y={y((link.from_m + link.to_m) / 2) + 24} textAnchor="middle">
-                {link.name}，{num(link.height_m * 100, 0)} 公分
-              </text>
+              <Tag
+                x={middle}
+                y={Math.min(H - 14, y((link.from_m + link.to_m) / 2) + 32)}
+                text={`${link.name}，${num(link.height_m * 100, 0)} 公分`}
+              />
             </g>
           );
         })}
@@ -141,24 +145,18 @@ export function UrbanProfile({ ref, run, nodeId, index, onSelect }: UrbanProfile
                   className={styles.flood}
                 />
               )}
-              <text
+              <Flag
                 x={x}
-                y={top - (flooding ? 40 : 12)}
-                textAnchor="middle"
-                className={cx(n.id === nodeId && styles.strong)}
-              >
-                {n.name}
-              </text>
-              {flooding && (
-                <text x={x} y={top - 22} textAnchor="middle" className={cx(styles.strong, styles.minor)}>
-                  {n.kind === "pond" ? "溢出中" : "冒水中"}
-                </text>
-              )}
+                y={top - (flooding ? 16 : 0)}
+                name={n.name}
+                strong={n.id === nodeId}
+                alert={flooding ? (n.kind === "pond" ? "溢出中" : "冒水中") : undefined}
+              />
               <rect
                 x={x - w - 20}
-                y={TOP - 56}
+                y="0"
                 width={(w + 20) * 2}
-                height={H - TOP}
+                height={H}
                 className={styles.hit}
                 onClick={() => onSelect(n.id)}
                 data-screen-only

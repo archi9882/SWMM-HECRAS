@@ -21,13 +21,15 @@ export interface TimeChartProps {
   rain?: { times_s: number[]; mm_per_h: number[] };
   time_s: number;
   onTime(time_s: number): void;
+  /** 放在較寬的卡片裡，讓字不要被放得太大。 */
+  wide?: boolean;
 }
 
-const W = 640;
 const LEFT = 52;
-const RIGHT = W - 16;
 
-export function TimeChart({ ref, label, series, line, rain, time_s, onTime }: TimeChartProps) {
+export function TimeChart({ ref, label, series, line, rain, time_s, onTime, wide }: TimeChartProps) {
+  const W = wide ? 900 : 640;
+  const RIGHT = W - 16;
   const end = Math.max(60, ...series.map((s) => s.times_s.at(-1) ?? 0));
   const top = rain ? 84 : 26;
   const bottom = top + 170;
@@ -74,7 +76,7 @@ export function TimeChart({ ref, label, series, line, rain, time_s, onTime }: Ti
       <path d={`M${x(time_s)} ${top - 6}V${bottom}`} className={styles.cursor} data-screen-only />
       {line && (
         <>
-          <path d={`M${LEFT} ${y(line.value)}H${RIGHT}`} className={styles.danger} />
+          <path d={`M${LEFT} ${y(line.value)}H${RIGHT}`} className={styles.edge} />
           <text
             x={RIGHT}
             y={y(line.value) - 7}

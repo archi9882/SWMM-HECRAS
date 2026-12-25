@@ -5,10 +5,8 @@ export type LineKind =
   | "previous"
   | "limit"
   | "inflow"
-  | "danger"
   | "leftBank"
-  | "rightBank"
-  | "groundLine";
+  | "rightBank";
 
 export function Legend({ items }: { items: { kind: LineKind; label: string }[] }) {
   return (

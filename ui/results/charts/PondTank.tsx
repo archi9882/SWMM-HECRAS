@@ -1,10 +1,12 @@
 import type { Ref } from "react";
+import { Hatches } from "../../components";
 import { num } from "../format";
 import type { UrbanRun } from "../types";
 import { linksOf, type PondView } from "../urban";
 import styles from "./charts.module.css";
+import { LevelRule, Tag } from "./Marks";
 
-const [W, H, TOP, BOTTOM, LEFT, RIGHT] = [820, 280, 74, 232, 210, 600];
+const [W, H, TOP, BOTTOM, LEFT, RIGHT] = [820, 276, 50, 222, 210, 620];
 
 /** 池子的側面，水位跟著時間變。 */
 export function PondTank({
@@ -33,9 +35,11 @@ export function PondTank({
       viewBox={`0 0 ${W} ${H}`}
       className={styles.svg}
     >
+      <Hatches />
       <rect width={W} height={H} className={styles.sky} />
+      <LevelRule low={0} high={pond.depth_m} x={LEFT - 60} right={RIGHT} y={y} />
       <path
-        d={`M0 ${TOP}H${LEFT}V${BOTTOM}H${RIGHT}V${TOP}H${W}V${H}H0Z`}
+        d={`M${LEFT - 60} ${TOP}H${LEFT}V${BOTTOM}H${RIGHT}V${TOP}H${W}V${H}H${LEFT - 60}Z`}
         className={styles.ground}
       />
       <rect x={LEFT} y={water} width={RIGHT - LEFT} height={BOTTOM - water} className={styles.water} />
@@ -56,22 +60,25 @@ export function PondTank({
             {hole.flow_cms[index] > 1e-5 && (
               <rect x={RIGHT} y={base - wet} width={W - RIGHT} height={wet} className={styles.water} />
             )}
-            <text x={(RIGHT + W) / 2} y={base - height - 10} textAnchor="middle">
-              {hole.name}，{num(hole.height_m * 100, 0)} 公分
-            </text>
+            <Tag
+              x={(RIGHT + W) / 2}
+              y={base - height - 16}
+              text={`${hole.name}，${num(hole.height_m * 100, 0)} 公分`}
+            />
           </g>
         );
       })}
-      <path d={`M0 ${TOP}H${LEFT}V${BOTTOM}H${RIGHT}V${TOP}H${W}`} className={styles.groundLine} />
-      <text x={LEFT - 14} y={TOP - 10} textAnchor="end">
-        池頂，{num(pond.depth_m)} 公尺
-      </text>
-      <text x={(LEFT + RIGHT) / 2} y={Math.min(water + 26, BOTTOM - 10)} textAnchor="middle" className={styles.strong}>
-        水深 {num(depth)} 公尺{flooding ? "，溢出中" : ""}
-      </text>
-      <text x={(LEFT + RIGHT) / 2} y={H - 18} textAnchor="middle">
-        {pond.name}，底面積 {num(pond.area_m2, 0)} 平方公尺
-      </text>
+      <path d={`M${LEFT - 60} ${TOP}H${LEFT}V${BOTTOM}H${RIGHT}V${TOP}H${W}`} className={styles.groundLine} />
+      <Tag
+        x={(LEFT + RIGHT) / 2 + 20}
+        y={Math.min(water + 30, BOTTOM - 14)}
+        text={`水深 ${num(depth)} 公尺${flooding ? "，溢出中" : ""}`}
+      />
+      <Tag
+        x={(LEFT + RIGHT) / 2}
+        y={H - 14}
+        text={`${pond.name}，底面積 ${num(pond.area_m2, 0)} 平方公尺`}
+      />
     </svg>
   );
 }
@@ -104,7 +111,7 @@ export function PeakBars({ ref, pond }: { ref?: Ref<SVGSVGElement>; pond: PondVi
               {bar.label}
             </text>
             <path
-              d={`M0 ${top}H${width - 4}q4 0 4 4V${top + 14}q0 4 -4 4H0Z`}
+              d={`M0 ${top}H${width}V${top + 18}H0Z`}
               className={bar.className}
             />
             <text x={width + 10} y={top + 15} className={styles.strong}>

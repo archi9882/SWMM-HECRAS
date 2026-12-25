@@ -12,9 +12,13 @@ import { TimeControl, useClock } from "./TimeControl";
 import type { UrbanRun } from "./types";
 import { type NodeView, nodesOf, pondView } from "./urban";
 
-/** 一開始停在最值得看的時刻：水位最高的時候。 */
+/** 一開始停在最值得看的時刻：水位最高，或冒水最多。 */
 function peakTime(run: UrbanRun, nodeId: string | null): number {
-  return run.data.nodes.find((n) => n.id === nodeId)?.max_depth_time_s ?? 0;
+  const node = run.data.nodes.find((n) => n.id === nodeId);
+  if (!node) return 0;
+  // 滿到地面之後水深不再增加，改看冒水最多的時候
+  const flood = Math.max(...node.flooding_cms);
+  return flood > 0 ? run.data.times_s[node.flooding_cms.indexOf(flood)] : node.max_depth_time_s;
 }
 
 const edgeOf = (n: NodeView) => (n.kind === "pond" ? "池頂" : "地面");
@@ -49,7 +53,7 @@ export function DrainageViews({ run, other, otherLabel, focusId }: UrbanViewsPro
         {(ref) => (
           <>
             <UrbanProfile ref={ref} run={run} nodeId={node.id} index={index} onSelect={setChosen} />
-            <TimeControl clock={clock} times_s={times} />
+            <TimeControl clock={clock} times_s={times} index={index} />
           </>
         )}
       </ChartCard>
@@ -122,7 +126,7 @@ export function PondViews({ run, before }: { run: UrbanRun; before: UrbanRun | n
             ) : (
               <PondTank ref={ref} run={run} pond={pond} index={index} />
             )}
-            <TimeControl clock={clock} times_s={times} />
+            <TimeControl clock={clock} times_s={times} index={index} />
           </>
         )}
       </ChartCard>
@@ -131,6 +135,7 @@ export function PondViews({ run, before }: { run: UrbanRun; before: UrbanRun | n
           <>
             <TimeChart
               ref={ref}
+              wide
               label={`流量隨時間變化。沒有池子最大${flow(pond.peak_in)}，有池子最大${flow(pond.peak_out)}`}
               series={[
                 { kind: "inflow", label: "沒有池子", times_s: times, values: pond.inflow },
