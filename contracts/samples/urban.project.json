@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "name": "範例：社區排水",
+  "model": {
+    "type": "urban",
+    "catchments": [
+      {
+        "id": "C1",
+        "name": "上游社區",
+        "x": 60,
+        "y": 60,
+        "outlet_id": "J1",
+        "area_ha": 1.0,
+        "impervious_pct": 70,
+        "slope_pct": 1,
+        "width_m": 100,
+        "infiltration": {
+          "type": "preset",
+          "soil": "loam"
+        }
+      },
+      {
+        "id": "C2",
+        "name": "下游社區",
+        "x": 300,
+        "y": 60,
+        "outlet_id": "J3",
+        "area_ha": 1.0,
+        "impervious_pct": 70,
+        "slope_pct": 1,
+        "width_m": 100,
+        "infiltration": {
+          "type": "preset",
+          "soil": "loam"
+        }
+      }
+    ],
+    "junctions": [
+      {
+        "id": "J1",
+        "name": "1 號人孔",
+        "x": 60,
+        "y": 200,
+        "invert_m": 8.5,
+        "depth_m": 1.5
+      },
+      {
+        "id": "J2",
+        "name": "2 號人孔",
+        "x": 180,
+        "y": 200,
+        "invert_m": 8.0,
+        "depth_m": 1.5
+      },
+      {
+        "id": "J3",
+        "name": "3 號人孔",
+        "x": 300,
+        "y": 200,
+        "invert_m": 7.5,
+        "depth_m": 1.5
+      }
+    ],
+    "outfalls": [
+      {
+        "id": "O1",
+        "name": "出口",
+        "x": 420,
+        "y": 200,
+        "invert_m": 7.0,
+        "boundary": {
+          "type": "free"
+        }
+      }
+    ],
+    "conduits": [
+      {
+        "id": "P1",
+        "name": "1 號水管",
+        "from_id": "J1",
+        "to_id": "J2",
+        "length_m": 100,
+        "roughness_n": 0.013,
+        "shape": {
+          "type": "circle",
+          "diameter_m": 0.6
+        },
+        "from_offset_m": 0.0,
+        "to_offset_m": 0.0
+      },
+      {
+        "id": "P2",
+        "name": "2 號水管",
+        "from_id": "J2",
+        "to_id": "J3",
+        "length_m": 100,
+        "roughness_n": 0.013,
+        "shape": {
+          "type": "circle",
+          "diameter_m": 0.6
+        },
+        "from_offset_m": 0.0,
+        "to_offset_m": 0.0
+      },
+      {
+        "id": "P3",
+        "name": "3 號水管",
+        "from_id": "J3",
+        "to_id": "O1",
+        "length_m": 100,
+        "roughness_n": 0.013,
+        "shape": {
+          "type": "circle",
+          "diameter_m": 0.4
+        },
+        "from_offset_m": 0.0,
+        "to_offset_m": 0.0
+      }
+    ],
+    "rain": {
+      "type": "uniform",
+      "label": "大豪雨",
+      "duration_min": 180,
+      "total_mm": 200
+    },
+    "simulation": {
+      "duration_min": 300,
+      "report_step_s": 60
+    }
+  },
+  "assumptions": [
+    {
+      "path": "/model/catchments/0/infiltration/soil",
+      "label": "沒鋪水泥的地方假設為一般土壤"
+    }
+  ]
+}

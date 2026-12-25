@@ -1,0 +1,165 @@
+import re
+import threading
+from pathlib import Path
+
+import msgspec
+import pytest
+
+import app.api
+import contracts
+from app import registry
+from app.api import Api, UserError
+from contracts import Cancelled, EngineInfo, Issue, RunResult
+
+SAMPLES = Path(contracts.__file__).parent / "samples"
+
+
+def raw_project(kind="river"):
+    return msgspec.json.decode((SAMPLES / f"{kind}.project.json").read_bytes())
+
+
+class FakeEngine:
+    def __init__(self, run=None):
+        self.warning = Issue(severity="warning", code="fake.note", message="提醒")
+        if run:
+            self.run = run
+
+    def info(self):
+        return EngineInfo(id="river-steady", name="假引擎", version="1", model_type="river")
+
+    def check(self, project):
+        return [self.warning]
+
+    def run(self, project, progress):
+        progress(0.5)
+        raw = (SAMPLES / "river.result.json").read_bytes()
+        result = msgspec.json.decode(raw, type=RunResult)
+        result.issues = [self.warning]
+        return result
+
+
+@pytest.fixture
+def use_engine(monkeypatch):
+    def use(engine):
+        monkeypatch.setattr(registry, "load_engine", lambda _: engine)
+
+    return use
+
+
+class FakeWindow:
+    def __init__(self, answer):
+        self.answer = answer
+
+    def create_file_dialog(self, *args, **kwargs):
+        return self.answer
+
+
+def api_with_dialog(answer):
+    api = Api()
+    api._window = FakeWindow(answer)
+    return api
+
+
+def test_typescript_api_lists_the_same_functions():
+    text = Path(app.api.__file__).with_suffix(".ts").read_text(encoding="utf-8")
+    body = text[text.index("interface AppApi") : text.index("declare global")]
+    assert set(re.findall(r"^  (\w+)\(", body, re.M)) == {
+        n for n, v in vars(Api).items() if callable(v) and not n.startswith("_")
+    }
+    assert set(re.findall(r'"([\w-]+)"', text[text.index("type EngineId") :].split(";")[0])) == set(
+        registry.ENGINES
+    )
+
+
+def test_missing_engine_is_unavailable(monkeypatch):
+    entry = registry.Entry("engine.nothing_here", "測試", "river")
+    monkeypatch.setitem(registry.ENGINES, "missing", entry)
+    assert registry.engine_info("missing").available is False
+    with pytest.raises(UserError, match="無法使用"):
+        Api().run(raw_project(), "missing")
+
+
+def test_save_then_open(tmp_path):
+    raw = raw_project()
+    saved = api_with_dialog((str(tmp_path / "我的河"),)).save_project(raw)
+    assert saved == str(tmp_path / "我的河.hydro")
+    assert Api().open_project(saved) == {"path": saved, "project": raw}
+
+
+def test_dialog_cancelled_and_unreadable_file(tmp_path):
+    assert api_with_dialog(None).save_project(raw_project()) is None
+    assert api_with_dialog(None).open_project() is None
+    with pytest.raises(UserError, match="無法讀取"):
+        Api().open_project(str(tmp_path / "nope.hydro"))
+
+
+def test_run_returns_result_with_warnings_once(use_engine):
+    use_engine(FakeEngine())
+    api = Api()
+    result = api.run(raw_project(), "river-steady")
+    assert result["status"] == "ok"
+    assert [i["code"] for i in result["issues"]] == ["fake.note"]
+    assert api.run_progress() == 1.0
+
+
+def test_invalid_value_points_to_the_object(use_engine):
+    use_engine(FakeEngine())
+    raw = raw_project()
+    raw["model"]["reaches"][0]["sections"][1]["roughness"]["channel"] = 0
+    [issue] = Api().check(raw, "river-steady")
+    assert issue["code"] == "model.invalid_value"
+    assert issue["target"] == {"kind": "section", "id": "S2", "field": "roughness"}
+    assert "斷面 2" in issue["message"]
+    assert Api().run(raw, "river-steady")["status"] == "failed"
+
+
+def test_wrong_model_for_engine(use_engine):
+    use_engine(FakeEngine())
+    with pytest.raises(UserError, match="不適用"):
+        Api().run(raw_project("urban"), "river-steady")
+
+
+def test_engine_crash_becomes_failed_result(use_engine):
+    def crash(project, progress):
+        raise ZeroDivisionError
+
+    use_engine(FakeEngine(crash))
+    result = Api().run(raw_project(), "river-steady")
+    assert result["status"] == "failed"
+    assert result["issues"][-1]["code"] == "app.engine_crashed"
+
+
+def test_cancel_and_single_run(use_engine):
+    started = threading.Event()
+
+    def endless(project, progress):
+        while True:
+            progress(0.1)
+            started.set()
+
+    use_engine(FakeEngine(endless))
+    api = Api()
+    results = []
+    worker = threading.Thread(target=lambda: results.append(api.run(raw_project(), "river-steady")))
+    worker.start()
+    assert started.wait(5)
+    with pytest.raises(UserError, match="還沒結束"):
+        api.run(raw_project(), "river-steady")
+    api.cancel_run()
+    worker.join(5)
+    assert results == [None]
+
+
+def test_cancelled_is_not_swallowed(use_engine):
+    def cancelled(project, progress):
+        raise Cancelled
+
+    use_engine(FakeEngine(cancelled))
+    assert Api().run(raw_project(), "river-steady") is None
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"), [("a/b:c", "a_b_c"), (" .. ", "未命名專案"), ("我的河", "我的河")]
+)
+def test_safe_filename(name, expected):
+    assert app.api._safe_filename(name) == expected

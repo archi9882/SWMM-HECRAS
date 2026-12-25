@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>開發中</title>
+<style>
+  body { font: 16px/1.7 "Microsoft JhengHei", "Noto Sans TC", sans-serif; margin: 3rem; color: #1b1c1e; }
+</style>
+<h1 id="name">載入中</h1>
+<p>正式畫面還在設計中。這個視窗只用來確認程式可以開啟，並能和計算部分溝通。</p>
+<ul id="engines"></ul>
+<script>
+  window.addEventListener("pywebviewready", async () => {
+    const info = await window.pywebview.api.app_info();
+    document.getElementById("name").textContent = info.name;
+    for (const engine of info.engines) {
+      const item = document.createElement("li");
+      item.textContent = `${engine.name}：${engine.available ? "可以使用" : engine.unavailable_reason}`;
+      document.getElementById("engines").append(item);
+    }
+  });
+</script>
+</html>
