@@ -86,6 +86,21 @@ Assert ($first.Code -eq 0) "離線時能開啟，兩個範例都算得出來（�
 $second = Invoke-App
 Assert ($second.Code -eq 0 -and $second.Seconds -le $maxStartSeconds) `
     "再次開啟 $($second.Seconds) 秒，不超過 $maxStartSeconds 秒"
+
+# 開著正式程式，由 Playwright 從外面操作畫面，把四個情境走一遍
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9333'
+$running = Start-Process "$app\hydro.exe" -PassThru
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $null
+$env:HYDRO_CDP = 'http://127.0.0.1:9333'
+for ($i = 0; $i -lt 60; $i++) {
+    try { Invoke-RestMethod "$env:HYDRO_CDP/json/version" | Out-Null; break } catch { Start-Sleep 1 }
+}
+uv run --no-sync pytest "$root/tests/e2e" -m installed -rA --tb=short -q | Out-Host
+$scenarios = $LASTEXITCODE
+$env:HYDRO_CDP = $null
+$running | Stop-Process
+$running.WaitForExit()
+Assert ($scenarios -eq 0) '離線時四個情境全部按「我不知道」都有結果，兩個範例能改了再算'
 Remove-NetFirewallRule -DisplayName 'hydro-e2e'
 
 Write-Host '== 覆蓋安裝'

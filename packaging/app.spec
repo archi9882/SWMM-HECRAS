@@ -31,7 +31,7 @@ a = Analysis(
     pathex=[str(ROOT)],
     datas=datas,
     hiddenimports=engines,
-    excludes=["tkinter", "unittest", "pydoc", "pytest", "setuptools", "PIL", "numpy"],
+    excludes=["tkinter", "unittest", "pydoc", "pytest", "setuptools", "PIL"],
 )
 a.datas = [entry for entry in a.datas if not entry[0].endswith("pywebview-android.jar")]
 

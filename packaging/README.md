@@ -12,4 +12,4 @@ uv run --group packaging python packaging/build.py
 - **權限**：裝在使用者自己的資料夾，不需要系統管理員。
 - **沒有數位簽章**：第一次執行時，Windows 可能顯示「已保護您的電腦」，要按「其他資訊」再按「仍要執行」。
 
-`tests/e2e/test_installer.ps1` 會在 GitHub 的 Windows 上移除 WebView2、安裝到含中文的路徑、斷網計算兩個範例，再更新和移除。
+`tests/e2e/test_installer.ps1` 會在 GitHub 的 Windows 上移除 WebView2、安裝到含中文的路徑、斷網操作四個情境，再更新和移除。`tests/e2e/test_app_flow.py` 測畫面流程、中文檔名，並用官方 SWMM 5.2.4 重算匯出的模型。執行方式見 `tests/e2e/conftest.py`。
