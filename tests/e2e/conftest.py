@@ -36,6 +36,7 @@ const call = async (name, args) => {
 };
 window.pywebview = { api: new Proxy({}, {
   get: (_, name) => name === "then" ? undefined : (...args) => call(String(name), args),
+  has: (_, name) => name !== "then",
 }) };
 """
 
