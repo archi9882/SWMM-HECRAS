@@ -15,6 +15,13 @@ export interface AppInfo {
   engines: EngineInfo[];
 }
 
+export interface PondSize {
+  /** 換上新池面積和放流孔的專案。找不到合適的大小時是 null，原因在 result.issues。 */
+  project: Project | null;
+  /** 用上面的專案計算的結果。 */
+  result: RunResult;
+}
+
 export interface AppApi {
   app_info(): Promise<AppInfo>;
   /** 沒有給 path 就跳出選檔視窗。使用者取消時是 null。 */
@@ -24,6 +31,11 @@ export interface AppApi {
   check(project: Project, engineId: EngineId): Promise<Issue[]>;
   /** 檢查並計算，算完才回傳。使用者取消時是 null。 */
   run(project: Project, engineId: EngineId): Promise<RunResult | null>;
+  /**
+   * 找出放流不超過 targetCms（每秒立方公尺）、又不溢出的最小滯洪池，池深維持不變。
+   * 池子必須剛好有一個放流孔。進度與取消和 run 共用，使用者取消時是 null。
+   */
+  size_pond(project: Project, pondId: string, targetCms: number): Promise<PondSize | null>;
   /** 計算進度，0 到 1。計算期間每隔一小段時間詢問一次。 */
   run_progress(): Promise<number>;
   cancel_run(): Promise<void>;

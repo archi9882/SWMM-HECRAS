@@ -150,6 +150,66 @@ def test_cancel_and_single_run(use_engine):
     assert results == [None]
 
 
+@pytest.fixture
+def pond_project():
+    """範例的 2 號人孔換成滯洪池，再由放流孔排到 3 號人孔。"""
+    raw = raw_project("urban")
+    model = raw["model"]
+    junction = model["junctions"].pop(1)
+    model["conduits"].pop(1)
+    model["ponds"] = [{**junction, "area_m2": 500}]
+    hole = {"type": "circle", "diameter_m": 0.1}
+    model["orifices"] = [
+        {"id": "R1", "name": "放流孔", "from_id": "J2", "to_id": "J3", "shape": hole}
+    ]
+    return raw
+
+
+def test_size_pond_returns_resized_project_and_result(pond_project):
+    api = Api()
+    size = api.size_pond(pond_project, "J2", 0.05)
+    assert size["result"]["status"] == "ok"
+    [pond] = size["project"]["model"]["ponds"]
+    assert pond["area_m2"] != 500
+    [node] = [n for n in size["result"]["data"]["nodes"] if n["id"] == "J2"]
+    assert node["flood_start_s"] is None
+    assert api.run_progress() == 1.0
+    # 回傳的專案可以直接再計算，結果相同
+    assert api.run(size["project"], "swmm")["data"] == size["result"]["data"]
+
+
+def test_size_pond_rejects_bad_input_in_plain_words(pond_project):
+    api = Api()
+    for target in (0, -1, None, float("nan"), float("inf")):
+        with pytest.raises(UserError, match="大於 0"):
+            api.size_pond(pond_project, "J2", target)
+    with pytest.raises(UserError, match="找不到這個滯洪池"):
+        api.size_pond(pond_project, "nope", 0.05)
+    second = {**pond_project["model"]["orifices"][0], "id": "R2"}
+    pond_project["model"]["orifices"].append(second)
+    with pytest.raises(UserError, match="一個放流孔"):
+        api.size_pond(pond_project, "J2", 0.05)
+
+
+def test_size_pond_with_invalid_model_has_no_project(pond_project):
+    pond_project["model"]["ponds"][0]["depth_m"] = 0
+    size = Api().size_pond(pond_project, "J2", 0.05)
+    assert size["project"] is None
+    assert size["result"]["status"] == "failed"
+
+
+def test_size_pond_can_be_cancelled(pond_project, monkeypatch):
+    api = Api()
+    report = api._report
+
+    def cancel_then_report(fraction):
+        api.cancel_run()
+        report(fraction)
+
+    monkeypatch.setattr(api, "_report", cancel_then_report)
+    assert api.size_pond(pond_project, "J2", 0.05) is None
+
+
 def test_cancelled_is_not_swallowed(use_engine):
     def cancelled(project, progress):
         raise Cancelled
