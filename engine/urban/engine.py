@@ -23,6 +23,7 @@ from contracts import (
     EngineInfo,
     Issue,
     NodeResult,
+    OrificeResult,
     Progress,
     Project,
     Rectangle,
@@ -31,8 +32,8 @@ from contracts import (
     UrbanResult,
 )
 from engine.urban import output
-from engine.urban.checks import check_urban, conduit_height
-from engine.urban.inp import START, build_inp, timing
+from engine.urban.checks import check_urban, shape_height
+from engine.urban.inp import START, build_inp, links_in_order, nodes_in_order, timing
 from engine.urban.output import OutputFile
 
 log = logging.getLogger(__name__)
@@ -127,7 +128,7 @@ def _accuracy_issues(model: UrbanModel, data: UrbanResult) -> list[Issue]:
         for result, catchment in zip(data.catchments, model.catchments, strict=True)
     )
     # 水很少時，差一點點百分比就很大，但對水位沒有影響
-    if inflow * routing / 100 < 0.01 * _pipe_volume(model):
+    if inflow * routing / 100 < 0.01 * _storage_volume(model):
         routing = 0.0
     worst = max(abs(data.runoff_error_pct), routing)
     if worst <= WARN_ERROR_PCT:
@@ -144,8 +145,9 @@ def _accuracy_issues(model: UrbanModel, data: UrbanResult) -> list[Issue]:
     ]
 
 
-def _pipe_volume(model: UrbanModel) -> float:
-    volume = 0.0
+def _storage_volume(model: UrbanModel) -> float:
+    """水管和滯洪池全滿時裝得下多少水。"""
+    volume = sum(pond.area_m2 * pond.depth_m for pond in model.ponds)
     for conduit in model.conduits:
         shape = conduit.shape
         if isinstance(shape, Rectangle):
@@ -199,8 +201,11 @@ def _report_errors(report: Path) -> str:
 def _advance(model: UrbanModel, progress: Progress) -> _Stats:
     """一路算到結束。統計值要在 swmm_end 之前取出，之後就被釋放了。"""
     time_plan = timing(model)
-    nodes = range(len(model.junctions) + len(model.outfalls))
-    links = range(len(model.conduits))
+    all_links = links_in_order(model)
+    # 沒有管網時 SWMM 不會準備這些統計值，讀了會讓整個程式當掉
+    nodes = range(len(nodes_in_order(model)) if all_links else 0)
+    links = range(len(all_links))
+    conduits = range(len(model.conduits))
     flood_start: dict[int, float] = {}
     full_start: dict[int, float] = {}
 
@@ -211,7 +216,7 @@ def _advance(model: UrbanModel, progress: Progress) -> _Stats:
                 stats = solver.node_get_stats(index)
                 if stats.volFlooded >= MIN_FLOOD_M3:
                     flood_start[index] = max(0.0, now - stats.timeFlooded * 3600)
-        for index in links:
+        for index in conduits:
             if index not in full_start:
                 # 接到出口的水管下游端可能永遠不滿，所以只看上游端
                 duration = solver.link_get_stats(index).timeFullUpstream * 3600
@@ -242,16 +247,16 @@ def _collect(
     end = time_plan.duration_s
 
     nodes = []
-    for index, node in enumerate((*model.junctions, *model.outfalls)):
-        node_stats = stats.nodes[index]
+    for index, node in enumerate(nodes_in_order(model)):
+        node_stats = stats.nodes[index] if stats.nodes else None
         flooded = index in stats.flood_start_s
         nodes.append(
             NodeResult(
                 id=node.id,
                 depth_m=_series(results.node(index, output.NODE_DEPTH)),
                 flooding_cms=_series(results.node(index, output.NODE_FLOODING)),
-                max_depth_m=_number(node_stats.maxDepth),
-                max_depth_time_s=_seconds(node_stats.maxDepthDate, end),
+                max_depth_m=_number(node_stats.maxDepth) if node_stats else 0.0,
+                max_depth_time_s=_seconds(node_stats.maxDepthDate, end) if node_stats else 0.0,
                 flood_volume_m3=_number(node_stats.volFlooded) if flooded else 0.0,
                 flood_start_s=_number(stats.flood_start_s[index]) if flooded else None,
             )
@@ -261,7 +266,7 @@ def _collect(
     for index, conduit in enumerate(model.conduits):
         link_stats = stats.links[index]
         full = index in stats.full_start_s
-        height = conduit_height(conduit)
+        height = shape_height(conduit)
         conduits.append(
             ConduitResult(
                 id=conduit.id,
@@ -275,6 +280,18 @@ def _collect(
                 max_flow_time_s=_seconds(link_stats.maxFlowDate, end),
                 full_start_s=_number(stats.full_start_s[index]) if full else None,
                 full_duration_s=_number(link_stats.timeFullUpstream * 3600) if full else 0.0,
+            )
+        )
+
+    orifices = []
+    for index, orifice in enumerate(model.orifices, start=len(model.conduits)):
+        link_stats = stats.links[index]
+        orifices.append(
+            OrificeResult(
+                id=orifice.id,
+                flow_cms=_series(results.link(index, output.LINK_FLOW)),
+                max_flow_cms=_number(link_stats.maxFlow),
+                max_flow_time_s=_seconds(link_stats.maxFlowDate, end),
             )
         )
 
@@ -299,6 +316,7 @@ def _collect(
         catchments=catchments,
         nodes=nodes,
         conduits=conduits,
+        orifices=orifices,
         runoff_error_pct=_number(errors[0]),
         routing_error_pct=_number(errors[1]),
     )

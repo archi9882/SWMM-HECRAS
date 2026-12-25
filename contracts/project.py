@@ -42,7 +42,7 @@ class SoilPreset(Base, tag="preset", kw_only=True):
 
 
 class Catchment(Base, kw_only=True):
-    """集水區：雨落在上面，流到 `outlet_id` 指定的節點。"""
+    """集水區：雨落在上面，流到 `outlet_id` 指定的人孔、滯洪池或出口。"""
 
     id: Id
     name: str
@@ -70,6 +70,21 @@ class Junction(Base, kw_only=True):
     """人孔底部高程。"""
     depth_m: Positive
     """從底部到地面的深度。"""
+
+
+class Pond(Base, kw_only=True):
+    """滯洪池：垂直池壁，先把水存起來再慢慢放掉。水深超過 depth_m 就會溢出。"""
+
+    id: Id
+    name: str
+    x: float
+    y: float
+    invert_m: float
+    """池底高程。"""
+    depth_m: Positive
+    """從池底到池頂的深度。"""
+    area_m2: Positive
+    """池底面積，乘上 depth_m 就是容量。"""
 
 
 class FreeOutfall(Base, tag="free", kw_only=True):
@@ -117,6 +132,21 @@ class Conduit(Base, kw_only=True):
     to_offset_m: NonNegative = 0.0
 
 
+class Orifice(Base, kw_only=True):
+    """滯洪池的放流孔，開在池壁上，從 `from_id` 流向 `to_id`。"""
+
+    id: Id
+    name: str
+    from_id: Id
+    """必須是滯洪池。"""
+    to_id: Id
+    """人孔、出口或另一座滯洪池。"""
+    shape: Circle | Rectangle
+    offset_m: NonNegative = 0.0
+    """孔的底部比池底高多少。"""
+    discharge_coefficient: Positive = 0.65
+
+
 class UniformRain(Base, tag="uniform", kw_only=True):
     """總雨量平均分配在整段時間。"""
 
@@ -145,6 +175,8 @@ class UrbanModel(Base, tag="urban", kw_only=True):
     junctions: list[Junction]
     outfalls: list[Outfall]
     conduits: list[Conduit]
+    ponds: list[Pond] = []
+    orifices: list[Orifice] = []
     rain: UniformRain | RainSeries
     simulation: UrbanSimulation = msgspec.field(default_factory=UrbanSimulation)
 

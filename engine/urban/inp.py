@@ -13,7 +13,12 @@ from typing import NamedTuple
 
 from contracts import (
     Circle,
+    Conduit,
     FixedStage,
+    Junction,
+    Orifice,
+    Outfall,
+    Pond,
     RainSeries,
     UniformRain,
     UrbanModel,
@@ -65,14 +70,22 @@ def timing(model: UrbanModel) -> Timing:
     return Timing(duration, min(model.simulation.report_step_s, duration))
 
 
+def nodes_in_order(model: UrbanModel) -> list[Junction | Outfall | Pond]:
+    """SWMM 依檔案裡的順序編號，讀結果時依賴這個順序。"""
+    return [*model.junctions, *model.outfalls, *model.ponds]
+
+
+def links_in_order(model: UrbanModel) -> list[Conduit | Orifice]:
+    return [*model.conduits, *model.orifices]
+
+
 def build_inp(model: UrbanModel) -> str:
-    """物件的順序與模型相同，節點則是人孔在前、出口在後，讀結果時依賴這個順序。"""
+    nodes, all_links = nodes_in_order(model), links_in_order(model)
     # SWMM 不允許集水區和節點同名，所以一起編號
     places = _swmm_ids(
-        [("node", n.id) for n in (*model.junctions, *model.outfalls)]
-        + [("catchment", c.id) for c in model.catchments]
+        [("node", n.id) for n in nodes] + [("catchment", c.id) for c in model.catchments]
     )
-    links = _swmm_ids([("link", c.id) for c in model.conduits])
+    links = _swmm_ids([("link", c.id) for c in all_links])
     rain_interval_s, rain = _rain(model.rain)
     time = timing(model)
     end = START + timedelta(seconds=time.duration_s)
@@ -85,6 +98,8 @@ def build_inp(model: UrbanModel) -> str:
             ("FLOW_UNITS", "CMS"),
             ("INFILTRATION", "GREEN_AMPT"),
             ("FLOW_ROUTING", "DYNWAVE"),
+            # 只有集水區和出口時沒有管網可算
+            ("IGNORE_ROUTING", "NO" if all_links else "YES"),
             ("LINK_OFFSETS", "DEPTH"),
             ("MIN_SLOPE", 0),
             ("ALLOW_PONDING", "NO"),
@@ -142,6 +157,11 @@ def build_inp(model: UrbanModel) -> str:
             else (node(o.id), o.invert_m, "FREE", "NO")
             for o in model.outfalls
         ],
+        # 池面積固定，寫成面積 = 0 × 水深^0 + 常數
+        "STORAGE": [
+            (node(p.id), p.invert_m, p.depth_m, 0, "FUNCTIONAL", 0, 0, p.area_m2, 0, 0)
+            for p in model.ponds
+        ],
         "CONDUITS": [
             (
                 links["link", c.id],
@@ -156,16 +176,29 @@ def build_inp(model: UrbanModel) -> str:
             )
             for c in model.conduits
         ],
+        "ORIFICES": [
+            (
+                links["link", o.id],
+                node(o.from_id),
+                node(o.to_id),
+                "SIDE",
+                o.offset_m,
+                o.discharge_coefficient,
+                "NO",
+                0,
+            )
+            for o in model.orifices
+        ],
         "XSECTIONS": [
             (links["link", c.id], "CIRCULAR", c.shape.diameter_m, 0, 0, 0, 1)
             if isinstance(c.shape, Circle)
             else (links["link", c.id], "RECT_CLOSED", c.shape.height_m, c.shape.width_m, 0, 0, 1)
-            for c in model.conduits
+            for c in all_links
         ],
         "TIMESERIES": [("RAIN", _clock(at), depth) for at, depth in rain],
         "REPORT": [("SUBCATCHMENTS", "ALL"), ("NODES", "ALL"), ("LINKS", "ALL")],
         # 畫布的 y 往下增加，SWMM 的地圖往上增加
-        "COORDINATES": [(node(n.id), n.x, -n.y) for n in (*model.junctions, *model.outfalls)],
+        "COORDINATES": [(node(n.id), n.x, -n.y) for n in nodes],
         "POLYGONS": [
             (places["catchment", c.id], c.x + dx, -c.y + dy)
             for c in model.catchments
