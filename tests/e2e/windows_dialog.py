@@ -28,22 +28,30 @@ def answer_save_dialog(path: Path, timeout_s: float = 20) -> None:
         enumerate_windows(collect)
         return found
 
-    user32.GetDlgItem.restype = wintypes.HWND
-    user32.FindWindowExW.restype = wintypes.HWND
-    user32.FindWindowExW.argtypes = [
-        wintypes.HWND,
-        wintypes.HWND,
-        wintypes.LPCWSTR,
-        wintypes.LPCWSTR,
-    ]
+    class GuiThreadInfo(ctypes.Structure):
+        _fields_ = [
+            ("cbSize", wintypes.DWORD),
+            ("flags", wintypes.DWORD),
+            ("hwndActive", wintypes.HWND),
+            ("hwndFocus", wintypes.HWND),
+            ("hwndCapture", wintypes.HWND),
+            ("hwndMenuOwner", wintypes.HWND),
+            ("hwndMoveSize", wintypes.HWND),
+            ("hwndCaret", wintypes.HWND),
+            ("rcCaret", wintypes.RECT),
+        ]
 
     def filename_box():
-        # 檔名欄位是代號 0x47C 的下拉框裡的輸入框，視窗裡的其他輸入框是網址列和搜尋
+        # 視窗剛開時，游標停在檔名欄位。用它比照代號找可靠，各版本 Windows 的代號不同
         for dialog in visible(lambda f: user32.EnumWindows(f, 0), "#32770"):
-            combo = user32.GetDlgItem(dialog, 0x47C)
-            edit = combo and user32.FindWindowExW(combo, None, "Edit", None)
-            if edit:
-                return dialog, edit
+            thread = user32.GetWindowThreadProcessId(dialog, None)
+            info = GuiThreadInfo(cbSize=ctypes.sizeof(GuiThreadInfo))
+            if not user32.GetGUIThreadInfo(thread, ctypes.byref(info)) or not info.hwndFocus:
+                continue
+            name = ctypes.create_unicode_buffer(64)
+            user32.GetClassNameW(info.hwndFocus, name, 64)
+            if name.value == "Edit":
+                return dialog, info.hwndFocus
         return None
 
     deadline = time.monotonic() + timeout_s
