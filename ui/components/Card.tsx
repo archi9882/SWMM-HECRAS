@@ -41,7 +41,7 @@ export function Card({
   const titled = title !== undefined;
   return (
     <section
-      className={cx(look({ size, tone }), (flush || titled) && styles.flush, className)}
+      className={cx(look({ size, tone }), titled ? styles.titled : flush && styles.flush, className)}
       {...rest}
     >
       {titled ? (
