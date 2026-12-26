@@ -194,7 +194,7 @@ def test_hecras_compares_water_levels(page):
     print(text)
     found = re.search(r"最多差 (\d+) 公分", text)
     assert "都差不到 1 公分" in text or (found and int(found.group(1)) <= 5)
-    expect(page.get_by_text("HEC-RAS的水位").first).to_be_visible()
+    expect(page.get_by_text("HEC-RAS 的水位").first).to_be_visible()
 
 
 def export(page, label):
