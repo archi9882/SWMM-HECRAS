@@ -37,6 +37,8 @@ export interface Session {
   /** 軟體決定的池子大小。跟目前的一樣，代表使用者沒有自己改過，計算時可以重新找。 */
   autoPond: string | null;
   runs: Runs | null;
+  /** 用 HEC-RAS 算 of 那一次結果的模型。of 不是目前的結果就作廢。 */
+  hecRas: { of: RunResult; run: Run } | null;
 }
 
 export interface Message {
@@ -59,6 +61,7 @@ const EMPTY: Session = {
   baseline: null,
   autoPond: null,
   runs: null,
+  hecRas: null,
 };
 
 const HISTORY_LIMIT = 200;
@@ -275,6 +278,26 @@ export function useSession() {
       });
     };
 
+    /** 用 HEC-RAS 再算一次目前結果的模型，和內建的計算比較。 */
+    const runHecRas = async (): Promise<void> => {
+      const current = latest.current.runs?.current;
+      if (!current || busy.current) return;
+      busy.current = true;
+      setRunning(true);
+      setMessage(null);
+      try {
+        const result = await (await getApi()).run(current.project, "hec-ras");
+        // 取消了，或等待時已經重新計算
+        if (!result || latest.current.runs?.current !== current) return;
+        update({ hecRas: { of: current.result, run: { project: current.project, result } } });
+      } catch (error) {
+        fail(error);
+      } finally {
+        busy.current = false;
+        setRunning(false);
+      }
+    };
+
     /** 回到上一次計算的模型和結果。 */
     const restore = () => {
       const previous = latest.current.runs?.previous;
@@ -322,7 +345,19 @@ export function useSession() {
       }
     };
 
-    return { start, edit, undo, redo, run, runPresent, restore, save, open, exportFiles };
+    return {
+      start,
+      edit,
+      undo,
+      redo,
+      run,
+      runPresent,
+      runHecRas,
+      restore,
+      save,
+      open,
+      exportFiles,
+    };
   }, [update, fail]);
 
   return { state, dirty, running, message, setMessage, update, ...actions };

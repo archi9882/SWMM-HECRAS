@@ -51,6 +51,13 @@ export interface RunOptions {
   resizePond: boolean;
 }
 
+/** 電腦有裝 HEC-RAS 時，可以用它再算一次同一個河道模型來比較。 */
+export interface HecRasCompare {
+  /** HEC-RAS 算的結果，還沒算時是 null。 */
+  run: Run | null;
+  onRun(): void;
+}
+
 export type { Issue, Project, RunResult, Target };
 
 export function urbanRun(run: Run | null | undefined): UrbanRun | null {
