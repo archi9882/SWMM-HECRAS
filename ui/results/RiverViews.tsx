@@ -28,7 +28,9 @@ export function RiverViews({
   const view = sections.find((s) => s.id === (chosen ?? focusId)) ?? sections[0];
   const was = old?.find((s) => s.id === view.id) ?? null;
   const change = was ? view.result.water_level_m - was.result.water_level_m : 0;
-  const oldLevel = old ? [{ kind: "previous" as const, label: `${otherLabel}的水位` }] : [];
+  // 英文名稱和中文之間空一格，例如「HEC-RAS 的水位」
+  const gap = /[A-Za-z]/.test(otherLabel) ? " " : "";
+  const oldLevel = old ? [{ kind: "previous" as const, label: `${otherLabel}${gap}的水位` }] : [];
 
   return (
     <>
@@ -43,7 +45,7 @@ export function RiverViews({
       >
         {(ref) => (
           <>
-            <SectionChart ref={ref} view={view} old={was} oldLabel={`${otherLabel}的水位`} />
+            <SectionChart ref={ref} view={view} old={was} oldLabel={`${otherLabel}${gap}的水位`} />
             <div className={styles.below}>
               {sections.length > 1 && (
                 <SelectField
@@ -58,11 +60,11 @@ export function RiverViews({
                 公尺，流速每秒 {num(view.result.velocity_ms, 1)} 公尺。
                 {was &&
                   (Math.abs(change) < 0.005
-                    ? `水位和${otherLabel}一樣。`
-                    : `水位比${otherLabel}${change < 0 ? "低" : "高"} ${length(change)}。`)}
+                    ? `水位和${gap}${otherLabel}${gap}一樣。`
+                    : `水位比${gap}${otherLabel}${gap}${change < 0 ? "低" : "高"} ${length(change)}。`)}
               </p>
             </div>
-            {was && <Legend items={[{ kind: "previous", label: `${otherLabel}的水位和河床` }]} />}
+            {was && <Legend items={[{ kind: "previous", label: `${otherLabel}${gap}的水位和河床` }]} />}
           </>
         )}
       </ChartCard>

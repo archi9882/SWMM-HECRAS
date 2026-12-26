@@ -230,7 +230,11 @@ def test_export_warns_about_chinese_folder_and_lets_user_choose_again(folders):
     assert export_urban([chinese, None], confirm=False)[0] is None
 
 
-def test_export_works_without_hecras_installed(folders):
+def test_export_works_without_hecras_installed(folders, monkeypatch):
+    # 裝了 HEC-RAS 的電腦也要模擬成沒裝
+    nothing = lambda: []  # noqa: E731
+    monkeypatch.setattr("bridge.hecras.install.find_installations", nothing)
+    monkeypatch.setattr("bridge.hecras.engine.find_installations", nothing)
     api = Api()
     api._window = ExportWindow([folders[0]], confirm=False)
     assert registry.engine_info("hec-ras").available is False
@@ -319,3 +323,11 @@ def test_cancelled_is_not_swallowed(use_engine):
 )
 def test_safe_filename(name, expected):
     assert app.api._safe_filename(name) == expected
+
+
+def test_user_guide_uses_the_app_name():
+    # 使用說明在 GitHub 上直接閱讀，無法代入名稱；改名時這裡會提醒一起改
+    from app.branding import APP_NAME
+
+    guide = Path(__file__).parents[1] / "docs" / "使用說明.md"
+    assert guide.read_text(encoding="utf-8").startswith(f"# {APP_NAME} 使用說明\n")

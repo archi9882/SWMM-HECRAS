@@ -127,7 +127,7 @@ describe("ResultsPage", () => {
       const card = within(screen.getByRole("region", { name: "和 HEC-RAS 比一比" }));
       expect(card.getByText(/水位最多差 3 公分，在斷面 2/)).toBeTruthy();
       expect(card.queryByRole("button", { name: "用 HEC-RAS 計算" })).toBeNull();
-      expect(screen.getAllByText("HEC-RAS的水位").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("HEC-RAS 的水位").length).toBeGreaterThan(0);
     });
 
     it("差不到 1 公分時直接說幾乎一樣", () => {
