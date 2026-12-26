@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -32,6 +33,15 @@ def _work_parent() -> str | None:
         if path and path.isascii() and os.access(path, os.W_OK):
             return path
     return None
+
+
+def _remove(folder: Path, tries: int = 10) -> None:
+    """Ras.exe 結束後，它帶起的 RasPlotDriver.exe 還會佔住資料夾約 2 秒，所以每秒重試。"""
+    for _ in range(tries):
+        shutil.rmtree(folder, ignore_errors=True)
+        if not folder.exists():
+            return
+        time.sleep(1)
 
 
 class HecRasEngine:
@@ -123,7 +133,9 @@ class HecRasEngine:
                 _error("launch", f"無法執行 HEC-RAS：{error}", "請確認 HEC-RAS 能正常開啟。")
             )
         finally:
-            shutil.rmtree(folder, ignore_errors=True)
+            # 在背景刪，不讓使用者多等。算完馬上關閉程式時也要等它刪完；新執行緒預設沿用
+            # 呼叫端的 daemon 設定（例如測試用的網頁伺服器），所以要明寫
+            threading.Thread(target=_remove, args=(folder,), daemon=False).start()
         progress(1.0)
         return RunResult(
             status="ok",

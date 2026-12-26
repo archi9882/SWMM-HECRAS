@@ -2,6 +2,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -151,6 +152,50 @@ def test_finds_newest_supported_version(tmp_path, monkeypatch):
 # ---- 執行與讀回 ----
 
 
+def test_ras_gets_quoted_paths(monkeypatch, tmp_path):
+    """HEC-RAS 要求檔名一定要有引號。Python 傳清單時，只有含空格的路徑才會加。"""
+    monkeypatch.chdir(tmp_path)
+    project = Path("river.prj")  # 不能含空格，否則清單也會被加上引號
+    plan, result = project.with_suffix(".p01"), project.with_suffix(".p01.hdf")
+    commands = []
+
+    class Finished:
+        def __init__(self, command, **_):
+            commands.append(command)
+            result.touch()
+
+        def poll(self):
+            return 0
+
+    monkeypatch.setattr(runner.sys, "platform", "win32")
+    monkeypatch.setattr(runner.subprocess, "Popen", Finished)
+    runner.run_project(Path("Ras.exe"), project)
+    [command] = commands
+    line = command if isinstance(command, str) else subprocess.list2cmdline(command)
+    assert line.endswith(f'-c "{project}" "{plan}"')
+
+
+def test_ras_temp_folder_is_the_work_folder(monkeypatch, tmp_path):
+    """使用者名稱是中文時 TEMP 也是中文，HEC-RAS 會寫不出結果，所以改用專案所在的英文資料夾。"""
+    monkeypatch.setenv("TEMP", str(tmp_path / "中文"))
+    monkeypatch.setenv("TMP", str(tmp_path / "中文"))
+    project = tmp_path / "river.prj"
+    environments = []
+
+    class Finished:
+        def __init__(self, command, env=None, **_):
+            environments.append(env)
+            project.with_suffix(".p01.hdf").touch()
+
+        def poll(self):
+            return 0
+
+    monkeypatch.setattr(runner.subprocess, "Popen", Finished)
+    runner.run_project(Path("Ras.exe"), project)
+    [env] = environments
+    assert env["TEMP"] == env["TMP"] == str(tmp_path)
+
+
 def test_run_reads_results(fake_exe, sample):
     before = msgspec.json.encode(sample)
     result = engine(fake_exe).run(sample, lambda _: None)
@@ -168,6 +213,65 @@ def test_no_result_is_a_plain_failure(fake_exe, sample, monkeypatch):
     monkeypatch.setattr(runner, "FLUSH_S", 0.3)
     result = engine(fake_exe).run(sample, lambda _: None)
     assert [i.code for i in result.issues] == ["hecras.no_result"]
+
+
+def test_work_folder_removed_after_ras_helper_exits(fake_exe, sample, monkeypatch, tmp_path):
+    """Ras.exe 結束後，它帶起的 RasPlotDriver.exe 還會佔住資料夾幾秒，第一次刪不掉。"""
+    import bridge.hecras.engine as module
+
+    monkeypatch.setattr(module.tempfile, "tempdir", str(tmp_path))
+    real_rmtree, calls = shutil.rmtree, []
+
+    def busy_first(path, **options):
+        calls.append(path)
+        if len(calls) > 1:
+            real_rmtree(path, **options)
+
+    monkeypatch.setattr(module.shutil, "rmtree", busy_first)
+    assert engine(fake_exe).run(sample, lambda _: None).status == "ok"
+    for _ in range(50):
+        if not list(tmp_path.glob("hecras-*")):
+            break
+        time.sleep(0.1)
+    assert not list(tmp_path.glob("hecras-*"))
+
+
+def test_work_folder_removed_even_if_program_exits_right_away(fake_exe, tmp_path):
+    """算完馬上關閉程式時，也要等資料夾刪掉才結束。畫面呼叫 Python 時是在 daemon 執行緒裡。"""
+    root = Path(__file__).parents[3]
+    script = tmp_path / "run_and_exit.py"
+    script.write_text(
+        f"""
+import shutil, sys, tempfile, threading
+from pathlib import Path
+sys.path.insert(0, {str(root)!r})
+import bridge.hecras.engine as module
+from bridge.hecras.install import Installation
+from contracts import load_project
+
+tempfile.tempdir = {str(tmp_path)!r}
+real, calls = shutil.rmtree, []
+
+def busy_first(path, **options):
+    calls.append(path)
+    if len(calls) > 1:
+        real(path, **options)
+
+module.shutil.rmtree = busy_first
+engine = module.HecRasEngine(lambda: Installation("7.0.2", Path({str(fake_exe)!r})))
+project = load_project({str(root / SAMPLE)!r})
+results = []
+thread = threading.Thread(
+    target=lambda: results.append(engine.run(project, lambda _: None).status), daemon=True
+)
+thread.start()
+thread.join()
+assert results == ["ok"]
+""",
+        encoding="utf-8",
+    )
+    subprocess.run([sys.executable, str(script)], check=True, timeout=60)
+    assert not list(tmp_path.glob("hecras-*"))
 
 
 def test_hanging_ras_is_stopped(fake_exe, sample, monkeypatch, tmp_path):

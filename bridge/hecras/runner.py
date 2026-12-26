@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
@@ -56,9 +57,16 @@ def run_project(
     plan = project.with_suffix(".p01")
     result = project.with_suffix(".p01.hdf")
     result.unlink(missing_ok=True)
+    command: str | list[str] = [str(exe), "-c", str(project), str(plan)]
+    if sys.platform == "win32":
+        # HEC-RAS 要求檔名一定要有引號，Python 傳清單時只有含空格的路徑才會加
+        command = f'"{exe}" -c "{project}" "{plan}"'
+    # 使用者名稱是中文時 TEMP 也是中文，HEC-RAS 會寫不出結果
+    work = str(project.parent)
     process = subprocess.Popen(
-        [str(exe), "-c", str(project), str(plan)],
+        command,
         cwd=project.parent,
+        env={**os.environ, "TEMP": work, "TMP": work},
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
