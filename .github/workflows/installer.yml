@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # 手動執行時，測試通過也會更新下載頁
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -45,3 +47,36 @@ jobs:
       - name: 測試安裝檔
         shell: pwsh
         run: tests/e2e/test_installer.ps1 -Installer (Get-Item dist/*-setup-*.exe).FullName
+
+  # 測試通過後，把安裝檔放到固定的下載頁：Releases 裡的「最新版」
+  release:
+    needs: installer
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: dist
+      - name: 更新下載頁
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(python3 -c "import sys; sys.path.insert(0, '.'); from app.branding import APP_NAME; print(APP_NAME)")
+          notes=$(mktemp)
+          sed "s/{name}/$name/g; s/{commit}/${GITHUB_SHA::7}/g" packaging/release-notes.md > "$notes"
+          git tag -f latest
+          git push -f origin refs/tags/latest
+          if gh release view latest > /dev/null 2>&1; then
+            gh release edit latest --title "$name 最新版" --notes-file "$notes" --latest
+            # 換版本號時舊檔名會留著，先清掉
+            gh release view latest --json assets --jq '.assets[].name' |
+              while read -r old; do gh release delete-asset latest "$old" --yes; done
+          else
+            gh release create latest --title "$name 最新版" --notes-file "$notes" --latest
+          fi
+          gh release upload latest dist/*.exe --clobber
