@@ -6,10 +6,10 @@ import { exampleProject } from "../shell/scenarios";
 import { CompareTable } from "./CompareTable";
 import { type CompareRow, compareDrainage, comparePond, compareRiver, inputChanges } from "./compare";
 import { savePicture, saveTables } from "./export";
-import { mergeLabels, spaced } from "./format";
+import { length, mergeLabels, spaced } from "./format";
 import styles from "./results.module.css";
 import { RiverViews } from "./RiverViews";
-import { channelFinding, riverFinding } from "./river";
+import { channelFinding, riverFinding, sectionsOf } from "./river";
 import { type Save, SaveContext, useSave } from "./save";
 import {
   applyEdits,
@@ -23,8 +23,10 @@ import {
 import { riverTable, type Table, urbanSeries, urbanTables } from "./table";
 import {
   type Finding,
+  type HecRasCompare,
   type Issue,
   type Project,
+  type RiverRun,
   type Run,
   type RunOptions,
   type RunResult,
@@ -66,6 +68,8 @@ export interface ResultsPageProps {
   onEdit(target?: Target | null): void;
   /** 放棄這次的修改，回到 previous。 */
   onRestore?(): void;
+  /** 沒有裝 HEC-RAS 或不是河道時不給。 */
+  hecRas?: HecRasCompare | null;
 }
 
 const NOTICES = new Map(
@@ -228,6 +232,8 @@ function Report(props: ReportProps) {
   const riverBefore = useMemo(() => riverRun(shownBaseline), [shownBaseline]);
   const urbanOther = useMemo(() => urbanRun(other), [other?.project, other?.result]);
   const riverOther = useMemo(() => riverRun(other), [other?.project, other?.result]);
+  const hecRas = back ? null : (props.hecRas ?? null);
+  const riverRas = useMemo(() => riverRun(hecRas?.run), [hecRas?.run]);
 
   const profiles = river?.model.flow.profiles ?? [];
   const profileId = profiles.find((p) => p.id === profileChoice)?.id ?? profiles[0]?.id ?? "";
@@ -261,8 +267,8 @@ function Report(props: ReportProps) {
     views = (
       <RiverViews
         run={river}
-        other={channel ? riverBefore : riverOther}
-        otherLabel={channel ? "改善前" : otherLabel}
+        other={riverRas ?? (channel ? riverBefore : riverOther)}
+        otherLabel={riverRas ? "HEC-RAS" : channel ? "改善前" : otherLabel}
         profileId={profileId}
         focusId={finding.focusId}
       />
@@ -314,6 +320,17 @@ function Report(props: ReportProps) {
         )}
       </FindingCard>
       {views}
+      {river && hecRas && (
+        <Card size="half" className={styles.stack}>
+          <HecRas
+            hecRas={hecRas}
+            river={river}
+            ras={riverRas}
+            profileId={profileId}
+            onEdit={onEdit}
+          />
+        </Card>
+      )}
       <Card size={scenario === "pond" ? "large" : "half"} className={styles.stack}>
         {riverBefore && river && scenario === "channel" && (
           <CompareTable
@@ -357,6 +374,51 @@ function Report(props: ReportProps) {
       )}
       {example ? [assumed, numbers] : [numbers, assumed]}
     </CardWall>
+  );
+}
+
+function HecRas({
+  hecRas,
+  river,
+  ras,
+  profileId,
+  onEdit,
+}: {
+  hecRas: HecRasCompare;
+  river: RiverRun;
+  ras: RiverRun | null;
+  profileId: string;
+  onEdit: ResultsPageProps["onEdit"];
+}) {
+  const result = hecRas.run?.result;
+  const theirs = ras ? sectionsOf(ras, profileId) : [];
+  const gaps = sectionsOf(river, profileId).flatMap((mine) => {
+    const other = theirs.find((s) => s.id === mine.id);
+    return other ? [{ name: mine.name, m: Math.abs(mine.result.water_level_m - other.result.water_level_m) }] : [];
+  });
+  const widest = gaps.reduce<(typeof gaps)[number] | null>((a, b) => (a && a.m >= b.m ? a : b), null);
+  return (
+    <section className={styles.stack} aria-label="和 HEC-RAS 比一比">
+      <h2>和 HEC-RAS 比一比</h2>
+      <p>
+        HEC-RAS 是美國陸軍工兵團的專業河道軟體。用你電腦上的 HEC-RAS 再算一次同一個模型，看兩邊的水位差多少，大約要
+        10 秒。
+      </p>
+      {widest && (
+        <p>
+          上面的圖已經疊上 HEC-RAS 的水位。
+          {Math.round(widest.m * 100) === 0
+            ? "各斷面的水位都差不到 1 公分。"
+            : `各斷面的水位最多差 ${length(widest.m)}，在${widest.name}。`}
+        </p>
+      )}
+      {result?.status === "failed" && <Issues issues={result.issues} onEdit={onEdit} />}
+      {!ras && (
+        <div className={styles.buttons}>
+          <Button onClick={hecRas.onRun}>用 HEC-RAS 計算</Button>
+        </div>
+      )}
+    </section>
   );
 }
 

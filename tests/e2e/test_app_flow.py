@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import expect
 
+from app import registry
 from engine.urban.output import LINK_FLOW, OutputFile
 
 ROOT = Path(__file__).parents[2]
@@ -177,6 +178,23 @@ def test_native_save_dialog_accepts_chinese_names(page):
     back_home(page)
     for path in saved:
         path.unlink()
+
+
+@pytest.mark.skipif(
+    not registry.engine_info("hec-ras").available, reason="這台電腦沒有安裝 HEC-RAS"
+)
+def test_hecras_compares_water_levels(page):
+    """用電腦上的 HEC-RAS 再算一次河道範例，兩邊的水位差在 5 公分內。"""
+    open_example(page, "river-level")
+    card = page.get_by_role("region", name="和 HEC-RAS 比一比")
+    card.get_by_role("button", name="用 HEC-RAS 計算").click()
+    gap = card.get_by_text(re.compile("水位(最多差|都差不到)"))
+    gap.wait_for(timeout=120_000)
+    text = gap.inner_text()
+    print(text)
+    found = re.search(r"最多差 (\d+) 公分", text)
+    assert "都差不到 1 公分" in text or (found and int(found.group(1)) <= 5)
+    expect(page.get_by_text("HEC-RAS的水位").first).to_be_visible()
 
 
 def export(page, label):
