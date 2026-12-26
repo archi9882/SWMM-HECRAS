@@ -8,6 +8,7 @@ import flooded from "./fixtures/drainage-flooded.json";
 import dry from "./fixtures/drainage-ok.json";
 import before from "./fixtures/pond-before.json";
 import sized from "./fixtures/pond-sized.json";
+import riverOk from "./fixtures/river-ok.json";
 import { type Example, ResultsPage, type ResultsPageProps } from "./index";
 import type { Run } from "./types";
 
@@ -98,5 +99,55 @@ describe("ResultsPage", () => {
     save_export.mockRejectedValue(Object.assign(new Error("無法存檔。"), { name: "UserError" }));
     await userEvent.click(card.getByRole("button", { name: "存成 CSV" }));
     await waitFor(() => expect(screen.getByText("無法存檔。")).toBeTruthy());
+  });
+
+  describe("和 HEC-RAS 比一比", () => {
+    const ras = (shift_m: number, at = 1) => {
+      const copy = structuredClone(run(riverOk));
+      copy.result.engine_id = "hec-ras";
+      const data = copy.result.data as { profiles: { sections: { water_level_m: number }[] }[] };
+      data.profiles[0].sections[at].water_level_m += shift_m;
+      return copy;
+    };
+
+    it("沒有裝 HEC-RAS 就不出現", () => {
+      show(run(riverOk));
+      expect(screen.queryByRole("region", { name: "和 HEC-RAS 比一比" })).toBeNull();
+    });
+
+    it("按下去就請 HEC-RAS 計算", async () => {
+      const onRun = vi.fn();
+      show({ ...run(riverOk), hecRas: { run: null, onRun } });
+      await userEvent.click(screen.getByRole("button", { name: "用 HEC-RAS 計算" }));
+      expect(onRun).toHaveBeenCalledOnce();
+    });
+
+    it("算完把 HEC-RAS 的水位疊在圖上，並說出最多差多少", () => {
+      show({ ...run(riverOk), hecRas: { run: ras(-0.03), onRun: vi.fn() } });
+      const card = within(screen.getByRole("region", { name: "和 HEC-RAS 比一比" }));
+      expect(card.getByText(/水位最多差 3 公分，在斷面 2/)).toBeTruthy();
+      expect(card.queryByRole("button", { name: "用 HEC-RAS 計算" })).toBeNull();
+      expect(screen.getAllByText("HEC-RAS的水位").length).toBeGreaterThan(0);
+    });
+
+    it("差不到 1 公分時直接說幾乎一樣", () => {
+      show({ ...run(riverOk), hecRas: { run: ras(0.004), onRun: vi.fn() } });
+      expect(screen.getByText(/各斷面的水位都差不到 1 公分。/)).toBeTruthy();
+    });
+
+    it("HEC-RAS 算不出來時說明原因，可以再試一次", () => {
+      const failed = {
+        project: run(riverOk).project,
+        result: {
+          ...run(riverOk).result,
+          status: "failed" as const,
+          data: null,
+          issues: [{ severity: "error" as const, code: "hecras.timeout", message: "HEC-RAS 一直沒有回應。", fix: "請先開一次 HEC-RAS。", target: null }],
+        },
+      };
+      show({ ...run(riverOk), hecRas: { run: failed, onRun: vi.fn() } });
+      expect(screen.getByText("HEC-RAS 一直沒有回應。")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "用 HEC-RAS 計算" })).toBeTruthy();
+    });
   });
 });

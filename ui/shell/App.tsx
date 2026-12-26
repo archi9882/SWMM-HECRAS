@@ -17,6 +17,7 @@ export function App() {
   const { state, dirty, running, message, setMessage, update } = session;
   const { view, present } = state;
   const [appName, setAppName] = useState("");
+  const [hasHecRas, setHasHecRas] = useState(false);
   const [choosingBlank, setChoosingBlank] = useState(false);
   /** 要離開目前的專案，等使用者決定存不存檔。 */
   const [leaving, setLeaving] = useState<{ go(): void } | null>(null);
@@ -27,6 +28,7 @@ export function App() {
       .then((info) => {
         setAppName(info.name);
         document.title = info.name;
+        setHasHecRas(info.engines?.some((e) => e.id === "hec-ras" && e.available) ?? false);
       })
       .catch(() => {});
   }, []);
@@ -210,6 +212,15 @@ export function App() {
                 })
               }
               onRestore={state.runs.previous ? session.restore : undefined}
+              hecRas={
+                hasHecRas && shownProject.model.type === "river"
+                  ? {
+                      run:
+                        state.hecRas?.of === state.runs.current.result ? state.hecRas.run : null,
+                      onRun: session.runHecRas,
+                    }
+                  : null
+              }
             />
           ) : (
             <Missing

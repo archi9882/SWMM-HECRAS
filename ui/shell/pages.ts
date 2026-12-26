@@ -36,6 +36,8 @@ export interface ResultsPageProps extends Run {
   onRun(project: Project, options?: RunOptions): Promise<void>;
   onEdit(target?: Target): void;
   onRestore?(): void;
+  /** 有裝 HEC-RAS 的河道才給。run 是 HEC-RAS 算這一次模型的結果，還沒算是 null。 */
+  hecRas: { run: Run | null; onRun(): void } | null;
 }
 
 const wizard = import.meta.glob<{ Wizard: ComponentType<WizardProps> }>("../wizard/index.ts", {
