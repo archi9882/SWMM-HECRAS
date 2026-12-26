@@ -16,17 +16,70 @@ export function CardWall({ children, className }: { children: ReactNode; classNa
   return <div className={cx(styles.wall, className)}>{children}</div>;
 }
 
-export interface CardProps extends HTMLAttributes<HTMLElement>, Look {
+export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title">, Look {
   /** 沒有內距，給滿版的圖用。 */
   flush?: boolean;
+  /** 面板上方的標題列，像 CFD 軟體的面板名稱。 */
+  title?: ReactNode;
+  /** 標題列右邊的按鈕。 */
+  actions?: ReactNode;
+  /** 有標題列時，內容區的 class。 */
+  bodyClassName?: string;
 }
 
-export function Card({ size, tone, flush, className, ...rest }: CardProps) {
+export function Card({
+  size,
+  tone,
+  flush,
+  title,
+  actions,
+  className,
+  bodyClassName,
+  children,
+  ...rest
+}: CardProps) {
+  const titled = title !== undefined;
   return (
     <section
-      className={cx(look({ size, tone }), flush && styles.flush, className)}
+      className={cx(look({ size, tone }), titled ? styles.titled : flush && styles.flush, className)}
       {...rest}
-    />
+    >
+      {titled ? (
+        <>
+          <header className={styles.head}>
+            <h2>{title}</h2>
+            {actions && <div className={styles.actions}>{actions}</div>}
+          </header>
+          <div className={cx(styles.body, flush && styles.flush, bodyClassName)}>{children}</div>
+        </>
+      ) : (
+        children
+      )}
+    </section>
+  );
+}
+
+/** 深色的模型視窗，放立體圖或平面圖。 */
+export function Viewport({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx(styles.viewport, className)} {...rest} />;
+}
+
+/** 疊在深色視窗上的小面板，放圖例、模型清單或工具。 */
+export function ViewChip({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx(styles.chip, className)} {...rest} />;
+}
+
+/** 顏色代表數值時的色帶。 */
+export function Legend({ title, low, high }: { title: ReactNode; low: ReactNode; high: ReactNode }) {
+  return (
+    <div className={styles.legend}>
+      <span className={styles.legendTitle}>{title}</span>
+      <span aria-hidden="true" className={styles.ramp} />
+      <span className={styles.legendEnds}>
+        <span>{low}</span>
+        <span>{high}</span>
+      </span>
+    </div>
   );
 }
 

@@ -67,7 +67,7 @@ export function RiverCanvas(props: CanvasProps<RiverProject>) {
   return (
     <CardWall>
       {issues && (
-        <Card size="large">
+        <Card size="large" title="要先修正">
           <IssueList issues={issues} onGo={onSelect} />
         </Card>
       )}
@@ -107,7 +107,7 @@ export function RiverCanvas(props: CanvasProps<RiverProject>) {
         )}
       </Card>
 
-      <Card size="medium">
+      <Card size="medium" title="屬性">
         <RiverPanel
           project={project}
           index={index}
@@ -122,7 +122,7 @@ export function RiverCanvas(props: CanvasProps<RiverProject>) {
         />
       </Card>
 
-      <Card size="small" className={styles.side}>
+      <Card size="small" title="水量" bodyClassName={styles.side}>
         <span ref={flowRef} />
         <FlowCard
           project={project}

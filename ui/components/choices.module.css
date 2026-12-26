@@ -88,7 +88,7 @@
   margin: 0;
   padding: 3px;
   border: var(--border-soft);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-s);
   background: var(--color-surface);
 }
 
@@ -97,7 +97,7 @@
   align-items: center;
   min-height: 38px;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-s);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
   cursor: pointer;

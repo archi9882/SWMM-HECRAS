@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getApi, type RecentProject } from "../api";
-import { ActionCard, Button, IconButton } from "../components";
-import { PICTURES } from "./pictures";
+import { ActionCard, Button, FlowView, IconButton, Legend, Viewport } from "../components";
+import { HOME_SCENES } from "./scenes";
 import { SCENARIOS } from "./scenarios";
 import styles from "./shell.module.css";
 
@@ -25,7 +25,10 @@ export function Home({
 
   return (
     <main className={`${styles.main} ${styles.home}`}>
-      <h1 className={styles.homeTitle}>你想知道什麼？</h1>
+      <div className={styles.homeHead}>
+        <h1 className={styles.homeTitle}>你想知道什麼？</h1>
+        <p className={styles.muted}>選一個最像你的問題。</p>
+      </div>
       <div className={styles.scenarios}>
         {SCENARIOS.map((scenario) => (
           <ActionCard
@@ -35,14 +38,17 @@ export function Home({
             style={{ gridColumn: "auto" }}
             onClick={() => onScenario(scenario.id)}
           >
-            <svg
-              aria-hidden="true"
-              className={styles.picture}
-              viewBox="0 0 600 270"
-              preserveAspectRatio="xMidYMax slice"
-            >
-              {PICTURES[scenario.id]}
-            </svg>
+            <Viewport className={styles.picture}>
+              <FlowView
+                className={styles.flow}
+                label={HOME_SCENES[scenario.id].label}
+                scene={HOME_SCENES[scenario.id].scene}
+                options={HOME_SCENES[scenario.id].options}
+              />
+              <div className={styles.legend}>
+                <Legend title={HOME_SCENES[scenario.id].legend.title} low="0" high={HOME_SCENES[scenario.id].legend.high} />
+              </div>
+            </Viewport>
             <span className={styles.scenarioText}>
               <span>
                 <span className={styles.cardTitle}>{scenario.title}</span>

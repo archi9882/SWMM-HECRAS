@@ -85,7 +85,7 @@ export function SectionDrawing({ section, point, onPoint, onMove }: SectionDrawi
       </text>
       <path
         d={`${ground}V${size.height}H${px(shown.points[0].x_m)}Z`}
-        fill="url(#hatch-loam)"
+        fill="var(--draw-ground)"
       />
       <path d={ground} fill="none" stroke="var(--draw-ink)" strokeWidth="2.5" />
       {banks.map((bank) => (
