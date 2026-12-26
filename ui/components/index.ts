@@ -7,3 +7,4 @@ export * from "./fields";
 export { Hatches, HatchSheet } from "./Hatches";
 export { Icon, type IconName } from "./Icon";
 export { getTerm, type Term, TermTip } from "./TermTip";
+export * from "./flow3d";

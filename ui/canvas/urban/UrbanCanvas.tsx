@@ -116,7 +116,7 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
   return (
     <CardWall>
       {issues && (
-        <Card size="large">
+        <Card size="large" title="要先修正">
           <IssueList
             issues={issues}
             onGo={(target) => {
@@ -146,6 +146,7 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
             onSelect(added.selection);
           }}
         />
+        <ModelTree model={model} selection={selection} issues={issues} onSelect={onSelect} />
         {hint && (
           <p role="status" className={cx(styles.hint, refusal && styles.refused)}>
             {hint}
@@ -173,7 +174,7 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
         </div>
       </Card>
 
-      <Card size="medium">
+      <Card size="medium" title="屬性">
         {chosen && selection ? (
           <UrbanPanel
             project={project}
@@ -190,11 +191,11 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
             }}
           />
         ) : (
-          <Overview project={project} onSelect={onSelect} />
+          <Overview project={project} />
         )}
       </Card>
 
-      <Card size="small" className={styles.side}>
+      <Card size="small" title="這場雨" bodyClassName={styles.side}>
         <span ref={rainRef} />
         <RainCard rain={model.rain} onChange={(rain) => onEdit(setRain(project, rain))} />
         <SimulationField project={project} onEdit={onEdit} open={rainTarget} />
@@ -208,21 +209,11 @@ export function UrbanCanvas(props: CanvasProps<UrbanProject>) {
   );
 }
 
-/** 沒有選東西時，列出全部物件。物件多時比在圖上找快。 */
-function Overview({
-  project,
-  onSelect,
-}: {
-  project: UrbanProject;
-  onSelect(selection: Selection): void;
-}) {
+/** 沒有選東西時的說明。 */
+function Overview({ project }: { project: UrbanProject }) {
   const { model } = project;
-  const all = [
-    ...model.catchments.map((item) => ({ kind: "catchment" as const, item })),
-    ...nodesOf(model).map(({ kind, node }) => ({ kind, item: node })),
-    ...linksOf(model).map(({ kind, link }) => ({ kind, item: link })),
-  ];
-  if (!all.length)
+  const empty = !model.catchments.length && !nodesOf(model).length;
+  if (empty)
     return (
       <div className={styles.about}>
         <h2 className={styles.objectName}>從一塊土地開始</h2>
@@ -234,18 +225,56 @@ function Overview({
   return (
     <div className={styles.about}>
       <h2 className={styles.objectName}>點一個東西來看</h2>
-      <p>在圖上點，或從這裡選。</p>
-      <div className={styles.chips}>
-        {all.map(({ kind, item }) => (
-          <Button
-            key={`${kind}/${item.id}`}
-            size="small"
-            onClick={() => isItemKind(kind) && onSelect({ kind, id: item.id })}
-          >
-            {item.name}
-          </Button>
-        ))}
-      </div>
+      <p>在圖上點，或從左上角的模型清單選。選到的東西會在這裡列出所有數值。</p>
     </div>
+  );
+}
+
+const DOTS: Record<string, string | undefined> = {
+  junction: styles.round,
+  conduit: styles.line,
+  orifice: styles.line,
+};
+
+/** 視窗左上角的模型清單。物件多時比在圖上找快。 */
+function ModelTree({
+  model,
+  selection,
+  issues,
+  onSelect,
+}: {
+  model: UrbanProject["model"];
+  selection: Selection | null;
+  issues: CanvasProps["issues"];
+  onSelect(selection: Selection): void;
+}) {
+  const all = [
+    ...model.catchments.map((item) => ({ kind: "catchment" as const, item })),
+    ...nodesOf(model).map(({ kind, node }) => ({ kind, item: node })),
+    ...linksOf(model).map(({ kind, link }) => ({ kind, item: link })),
+  ];
+  if (!all.length) return null;
+  return (
+    <nav aria-label="模型裡的東西" className={styles.tree}>
+      <h2>模型</h2>
+      <ul>
+        {all.map(({ kind, item }) => {
+          const wrong = issues?.some((issue) => issue.target?.kind === kind && issue.target.id === item.id);
+          return (
+            <li key={`${kind}/${item.id}`}>
+              <button
+                type="button"
+                aria-pressed={selection?.kind === kind && selection.id === item.id}
+                className={cx(wrong && styles.problem)}
+                onClick={() => isItemKind(kind) && onSelect({ kind, id: item.id })}
+              >
+                <span aria-hidden="true" className={cx(styles.dot, DOTS[kind])} />
+                {item.name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

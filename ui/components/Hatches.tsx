@@ -1,4 +1,4 @@
-/** 測繪圖的底紋。用 fill="url(#hatch-water)"，另有 sand、loam、clay。
+/** 淺色面板上用的底紋。用 fill="url(#hatch-water)"，另有 sand、loam、clay。
     App 已經放了一份 HatchSheet，畫面上的 SVG 直接用就好。
     要把 SVG 單獨匯出成圖片時，才在它裡面放 <Hatches />。 */
 export function Hatches() {

@@ -32,6 +32,9 @@ export function Header(props: HeaderProps) {
     <header className={styles.header}>
       <div className={styles.project}>
         <button type="button" className={styles.brand} title="回首頁" onClick={props.onHome}>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--header-active)" strokeWidth="2" strokeLinecap="round">
+            <path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0" />
+          </svg>
           {appName}
         </button>
         {projectName !== null && (

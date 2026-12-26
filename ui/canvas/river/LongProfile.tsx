@@ -70,7 +70,7 @@ export function LongProfile({ reach, selectedId, issues, onSelect, onMove }: Lon
     >
       <path
         d={`${line(beds)}L${x(stations[stations.length - 1])} ${base}L${x(stations[0])} ${base}Z`}
-        fill="url(#hatch-loam)"
+        fill="var(--draw-ground)"
       />
       <path d={line(beds)} fill="none" stroke="var(--draw-ink)" strokeWidth="2.5" />
       <path d={line(lefts)} fill="none" stroke="var(--draw-ink-muted)" strokeWidth="1.5" strokeDasharray="7 5" />

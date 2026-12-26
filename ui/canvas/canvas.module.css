@@ -4,16 +4,45 @@
   gap: var(--space-4);
 }
 
+/* 深色的模型視窗。圖面的顏色在這裡換成深底用的，SVG 裡照樣寫 var(--draw-…) */
 .stage {
   position: relative;
   padding: 0;
+  border: 0;
+  background: var(--view-bg);
+  color: var(--view-text);
+  --draw-ink: var(--view-line);
+  --draw-ink-muted: var(--view-text-muted);
+  --draw-paper: transparent;
+  --draw-grid: var(--view-line-soft);
+  --draw-land: var(--view-fill);
+  --draw-land-selected: var(--view-select-fill);
+  --draw-ground: var(--view-fill);
+  --draw-pipe: #9fb2c3;
+  --draw-node: #2a3846;
+  --draw-selected: var(--view-select);
+  --draw-danger: var(--view-danger);
+  --draw-halo: rgb(16 24 32 / 0.85);
+}
+
+/* 視窗上的按鈕用深色小面板，顏色也跟著換 */
+.stage .toolbar,
+.stage .zoom {
+  --color-text: var(--view-text);
+  --color-primary: var(--view-text);
+  --color-surface-dim: rgb(255 255 255 / 0.1);
+  --color-primary-soft: #0a62c2;
+  --color-on-primary-soft: #ffffff;
 }
 
 .drawing {
   display: block;
   width: 100%;
   height: clamp(300px, 50vh, 620px);
-  background: var(--draw-paper) var(--bg-image) center / cover;
+  background-image:
+    linear-gradient(var(--view-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--view-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
   touch-action: none;
   user-select: none;
 }
@@ -34,8 +63,8 @@
   gap: 2px;
   max-width: calc(100% - 24px);
   padding: var(--space-1);
-  border: var(--border-card);
-  background: var(--color-surface);
+  border-radius: var(--radius-l);
+  background: rgb(16 24 32 / 0.85);
   pointer-events: auto;
 }
 
@@ -43,25 +72,95 @@
   width: 1px;
   height: 24px;
   margin: 0 var(--space-1);
-  background: var(--color-outline-soft);
+  background: rgb(226 236 244 / 0.3);
 }
 
 .hint {
   position: absolute;
   top: var(--space-3);
   left: 50%;
-  max-width: calc(100% - 140px);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-soft);
-  background: var(--color-surface);
+  max-width: calc(100% - 420px);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-s);
+  background: var(--view-chip);
+  color: var(--view-text);
+  font-size: var(--text-s);
   transform: translateX(-50%);
   text-align: center;
   pointer-events: none;
 }
 
 .hint.refused {
-  border-color: var(--color-danger);
-  color: var(--color-danger-text);
+  box-shadow: inset 0 0 0 1px var(--view-danger);
+  color: var(--view-danger);
+}
+
+/* 左上角的模型清單 */
+.tree {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  width: 180px;
+  max-height: calc(100% - 90px);
+  overflow: auto;
+  padding: 10px 0 8px;
+  border-radius: var(--radius-s);
+  background: var(--view-chip);
+}
+
+.tree h2 {
+  margin: 0 14px 6px;
+  color: var(--view-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 30px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--view-text);
+  font-size: var(--text-s);
+  text-align: left;
+}
+
+.tree button:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.tree button[aria-pressed="true"] {
+  background: #0a62c2;
+}
+
+.tree .problem {
+  color: var(--view-danger);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #9fb2c3;
+}
+
+.dot.round {
+  border-radius: 50%;
+}
+
+.dot.line {
+  height: 3px;
 }
 
 .zoom {
@@ -70,8 +169,8 @@
   right: var(--space-3);
   display: flex;
   flex-direction: column;
-  border: var(--border-soft);
-  background: var(--color-surface);
+  border-radius: var(--radius-s);
+  background: rgb(16 24 32 / 0.85);
 }
 
 .item {
@@ -85,7 +184,7 @@
   font-size: 14px;
   text-anchor: middle;
   paint-order: stroke;
-  stroke: var(--draw-paper);
+  stroke: var(--draw-halo, var(--draw-paper));
   stroke-width: 4px;
   stroke-linejoin: round;
 }
@@ -167,9 +266,7 @@
 }
 
 .objectName {
-  font-family: var(--font-heading);
   font-size: var(--text-object);
-  font-weight: 400;
 }
 
 .nameInput {
@@ -179,8 +276,8 @@
   border: 1px solid transparent;
   border-bottom-color: var(--color-outline-soft);
   background: transparent;
-  font-family: var(--font-heading);
   font-size: var(--text-object);
+  font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
 }
 
@@ -270,8 +367,7 @@
   display: block;
   width: 100%;
   height: clamp(130px, 19vh, 220px);
-  border-bottom: var(--border-card);
-  background: var(--draw-paper) var(--bg-image) center / cover;
+  border-bottom: 1px solid var(--view-line-soft);
   touch-action: none;
   user-select: none;
 }
@@ -280,7 +376,6 @@
   display: block;
   width: 100%;
   height: clamp(230px, 34vh, 440px);
-  background: var(--draw-paper);
   touch-action: none;
   user-select: none;
 }

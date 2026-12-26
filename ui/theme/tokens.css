@@ -1,97 +1,124 @@
-/* 全部的顏色、字型、圓角與間距只寫在這裡，風格是「測繪圖」。
+/* 全部的顏色、字型、圓角與間距只寫在這裡，風格是「CFD 風格 1：深色視窗＋淺色面板」（design-final/cfd/tokens.json）。
    元件與各頁面一律用 var(--…)，不要另外寫死數值。 */
 :root {
   color-scheme: light;
 
-  /* 介面顏色 */
-  --color-bg: #edf2ef;
-  --color-surface: #fbfdfc;
-  --color-surface-dim: #dce6e4;
+  /* 介面顏色：淺色面板 */
+  --color-bg: #e8ecf0;
+  --color-surface: #ffffff;
+  /* 面板標題列、輸入框的底色 */
+  --color-surface-dim: #f5f7f9;
   --color-field: #ffffff;
-  --color-text: #0e3038;
-  --color-text-muted: #46626a;
-  --color-outline: #5f7b82;
-  --color-outline-soft: #b8cac8;
-  --color-primary: #14669a;
-  --color-primary-strong: #0f4f78;
+  --color-text: #15202b;
+  --color-text-muted: #4a5866;
+  --color-outline: #8796a4;
+  --color-outline-soft: #c5ced7;
+  --color-primary: #0a62c2;
+  --color-primary-strong: #084e9c;
   --color-on-primary: #ffffff;
   /* 選到的東西 */
-  --color-primary-soft: #d5e4e2;
-  --color-on-primary-soft: #0e3038;
-  /* 紅色只用在淹水、警告和目前分頁的底線，不用在一般按鈕 */
-  --color-danger: #c8371b;
-  --color-danger-text: #a62b12;
+  --color-primary-soft: #e3eefa;
+  --color-on-primary-soft: #0b3f7a;
+  /* 橘紅色只用在冒水、淹水和警告 */
+  --color-danger: #c2410c;
+  --color-danger-text: #b23c0b;
   --color-on-danger: #ffffff;
-  --color-danger-soft: #f9e6e0;
-  --color-on-danger-soft: #7d1f0c;
-  --color-warning: #8c6b45;
-  --color-warning-soft: #f6f1df;
-  --color-on-warning-soft: #4f3a1f;
-  --color-success: #3e6632;
-  --color-success-soft: #e2eedb;
-  --color-on-success-soft: #22401a;
-  --color-scrim: rgb(14 48 56 / 0.45);
-  --bg-image: url("./contour.svg");
+  --color-danger-soft: #fbece4;
+  --color-on-danger-soft: #7c2a07;
+  --color-warning: #a16207;
+  --color-warning-soft: #fdf3dc;
+  --color-on-warning-soft: #5c3a05;
+  --color-success: #2f6b3a;
+  --color-success-soft: #e4f0e6;
+  --color-on-success-soft: #1d4425;
+  --color-scrim: rgb(16 24 32 / 0.55);
+  --bg-image: none;
 
-  /* 圖面顏色 */
-  --draw-ink: #0e3038;
-  --draw-ink-muted: #46626a;
-  --draw-sky: #fbfdfc;
-  --draw-paper: #fbfdfc;
-  --draw-grid: #dce6e4;
-  --draw-contour: #cedbd7;
-  --draw-land: #dce6de;
-  --draw-land-line: #0e3038;
-  --draw-land-selected: #cbe2ec;
-  --draw-ground: #f3f0e6;
-  --draw-ground-line: #0e3038;
-  --draw-pavement: #0e3038;
-  --draw-grass: #7e9f6b;
-  --draw-pipe: #46626a;
+  /* 頂端的深色工具列 */
+  --header-bg: #1b242d;
+  --header-text: #e9eff4;
+  --header-text-muted: #a9b7c4;
+  --header-active: #4ea1ff;
+
+  /* 深色的模型視窗，像 CFD 軟體的繪圖區 */
+  --view-bg: linear-gradient(180deg, #1c2732, #475868);
+  --view-chip: rgb(16 24 32 / 0.8);
+  --view-text: #f2f7fb;
+  --view-text-muted: #c9d6e1;
+  --view-line: rgb(226 236 244 / 0.75);
+  --view-line-soft: rgb(200 214 226 / 0.22);
+  --view-grid: rgb(200 214 226 / 0.1);
+  --view-fill: rgb(178 192 205 / 0.28);
+  --view-fill-strong: rgb(178 192 205 / 0.5);
+  --view-select: #7cc4ff;
+  --view-select-fill: rgb(124 196 255 / 0.25);
+  --view-danger: #ff9b54;
+  /* 顏色只表示數值（viridis），不用彩虹色 */
+  --colormap: linear-gradient(90deg, #482878, #3e4a89, #31688e, #26828e, #1f9e89, #35b779, #6dcd59, #b4de2c, #fde725);
+
+  /* 淺色面板上的圖 */
+  --draw-ink: #15202b;
+  --draw-ink-muted: #4a5866;
+  --draw-sky: #ffffff;
+  --draw-paper: #ffffff;
+  --draw-grid: #e1e6eb;
+  --draw-contour: #d5dce3;
+  --draw-land: #e8ecf0;
+  --draw-land-line: #4a5866;
+  --draw-land-selected: #e3eefa;
+  --draw-ground: #eef1f4;
+  --draw-ground-line: #4a5866;
+  --draw-pavement: #4a5866;
+  --draw-grass: #6b8f5e;
+  --draw-pipe: #4a5866;
   --draw-node: #ffffff;
-  --draw-water: #cbe2ec;
-  --draw-water-deep: #14669a;
-  --draw-rain: #7fa7b8;
-  --draw-danger: #c8371b;
-  --draw-previous: #c8371b;
-  --draw-current: #14669a;
-  --draw-selected: #14669a;
-  --draw-loam: #f3f0e6;
-  --draw-loam-line: #a99f7e;
-  --draw-sand: #f6f1df;
-  --draw-sand-dot: #a08f5c;
-  --draw-clay: #e9ddcb;
-  --draw-clay-line: #8c6b45;
+  --draw-water: #b9d6f2;
+  --draw-water-deep: #0a62c2;
+  --draw-rain: #8aa4bc;
+  --draw-danger: #c2410c;
+  --draw-previous: #a16207;
+  --draw-current: #0a62c2;
+  --draw-selected: #0a62c2;
+  --draw-loam: #eef1f4;
+  --draw-loam-line: #aab6c1;
+  --draw-sand: #f3f1ea;
+  --draw-sand-dot: #a59b80;
+  --draw-clay: #ece6df;
+  --draw-clay-line: #9a8670;
+  /* 兩組資料比較時：改善前（或開發前）與現在 */
+  --series-1: #a16207;
+  --series-2: #0a62c2;
 
-  /* 字。兩種字型都隨程式打包，見 index.ts */
+  /* 字。字型隨程式打包，見 index.ts；數字等寬才好對齊 */
   --font-body: "Noto Sans TC Variable", "Microsoft JhengHei", sans-serif;
-  --font-heading: "Cactus Classical Serif", "Noto Serif TC", serif;
+  --font-heading: var(--font-body);
+  --numbers: tabular-nums;
+  --text-xs: 0.8125rem;
   --text-s: 0.875rem;
   --text-m: 1rem;
   --text-l: 1.0625rem;
-  --text-xl: 1.25rem;
-  /* 標題用 --font-heading：卡片、選到的物件、問答題目、結論、首頁 */
-  --text-card: 1.875rem;
-  --text-object: 2.125rem;
-  --text-question: 2.5rem;
-  --text-result: 2.875rem;
-  --text-home: 3.75rem;
+  --text-xl: 1.125rem;
+  --text-card: 1.5rem;
+  --text-object: 1.875rem;
+  --text-question: 2.25rem;
+  --text-result: 2.5rem;
+  --text-home: 2.75rem;
   --weight-medium: 500;
   --weight-bold: 700;
-  --leading-tight: 1.35;
+  --leading-tight: 1.3;
   --leading-body: 1.6;
 
-  /* 形狀。只有人孔是圓的 */
-  --radius-s: 0;
-  --radius-m: 0;
-  --radius-l: 0;
-  --radius-pill: 0;
+  /* 形狀 */
+  --radius-s: 4px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+  --radius-pill: 999px;
   --radius-round: 50%;
-  --border-card: 1.5px solid var(--draw-ink);
+  --border-card: 1px solid var(--color-outline-soft);
   --border: 1px solid var(--color-outline);
   --border-soft: 1px solid var(--color-outline-soft);
-  --focus-ring: 3px solid var(--color-primary);
-  --tab-line: 3px solid var(--color-danger);
+  --focus-ring: 3px solid #4ea1ff;
+  --tab-line: 3px solid var(--header-active);
 
   /* 間距與大小 */
   --space-1: 4px;
@@ -102,9 +129,9 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-page: var(--space-6);
-  --space-card: 26px;
-  --size-control: 48px;
-  --size-control-small: 44px;
+  --space-card: 22px;
+  --size-control: 44px;
+  --size-control-small: 40px;
   --size-icon: 20px;
 
   --motion-fast: 120ms ease-out;
