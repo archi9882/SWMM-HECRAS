@@ -133,8 +133,9 @@ class HecRasEngine:
                 _error("launch", f"無法執行 HEC-RAS：{error}", "請確認 HEC-RAS 能正常開啟。")
             )
         finally:
-            # 在背景刪，不讓使用者多等。不設 daemon，算完馬上關閉程式時也會等它刪完
-            threading.Thread(target=_remove, args=(folder,)).start()
+            # 在背景刪，不讓使用者多等。算完馬上關閉程式時也要等它刪完；新執行緒預設沿用
+            # 呼叫端的 daemon 設定（例如測試用的網頁伺服器），所以要明寫
+            threading.Thread(target=_remove, args=(folder,), daemon=False).start()
         progress(1.0)
         return RunResult(
             status="ok",
