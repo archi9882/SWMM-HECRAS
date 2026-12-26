@@ -35,7 +35,7 @@ def _work_parent() -> str | None:
     return None
 
 
-def _remove(folder: Path, tries: int = 30) -> None:
+def _remove(folder: Path, tries: int = 10) -> None:
     """Ras.exe 結束後，它帶起的 RasPlotDriver.exe 還會佔住資料夾約 2 秒，所以每秒重試。"""
     for _ in range(tries):
         shutil.rmtree(folder, ignore_errors=True)
@@ -133,8 +133,8 @@ class HecRasEngine:
                 _error("launch", f"無法執行 HEC-RAS：{error}", "請確認 HEC-RAS 能正常開啟。")
             )
         finally:
-            # 在背景刪，不讓使用者多等
-            threading.Thread(target=_remove, args=(folder,), daemon=True).start()
+            # 在背景刪，不讓使用者多等。不設 daemon，算完馬上關閉程式時也會等它刪完
+            threading.Thread(target=_remove, args=(folder,)).start()
         progress(1.0)
         return RunResult(
             status="ok",

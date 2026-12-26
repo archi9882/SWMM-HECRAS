@@ -236,6 +236,38 @@ def test_work_folder_removed_after_ras_helper_exits(fake_exe, sample, monkeypatc
     assert not list(tmp_path.glob("hecras-*"))
 
 
+def test_work_folder_removed_even_if_program_exits_right_away(fake_exe, tmp_path):
+    """算完馬上關閉程式時，也要等資料夾刪掉才結束。"""
+    root = Path(__file__).parents[3]
+    script = tmp_path / "run_and_exit.py"
+    script.write_text(
+        f"""
+import shutil, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, {str(root)!r})
+import bridge.hecras.engine as module
+from bridge.hecras.install import Installation
+from contracts import load_project
+
+tempfile.tempdir = {str(tmp_path)!r}
+real, calls = shutil.rmtree, []
+
+def busy_first(path, **options):
+    calls.append(path)
+    if len(calls) > 1:
+        real(path, **options)
+
+module.shutil.rmtree = busy_first
+engine = module.HecRasEngine(lambda: Installation("7.0.2", Path({str(fake_exe)!r})))
+project = load_project({str(root / SAMPLE)!r})
+assert engine.run(project, lambda _: None).status == "ok"
+""",
+        encoding="utf-8",
+    )
+    subprocess.run([sys.executable, str(script)], check=True, timeout=60)
+    assert not list(tmp_path.glob("hecras-*"))
+
+
 def test_hanging_ras_is_stopped(fake_exe, sample, monkeypatch, tmp_path):
     monkeypatch.setenv("FAKE_RAS_MODE", "hang")
     project = write_project(sample.model, tmp_path)[0]
