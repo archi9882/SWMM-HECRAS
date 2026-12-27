@@ -210,7 +210,15 @@ export function App() {
 
       {view === "canvas" && present?.model.type === "swmm" && (
         <main className={styles.main}>
-          <AdvancedView key={state.serial} model={present.model} />
+          <AdvancedView
+            key={state.serial}
+            model={present.model}
+            onEdit={(model, key) => session.edit({ ...present, model }, key)}
+            canUndo={state.past.length > 0}
+            canRedo={state.future.length > 0}
+            onUndo={session.undo}
+            onRedo={session.redo}
+          />
         </main>
       )}
 

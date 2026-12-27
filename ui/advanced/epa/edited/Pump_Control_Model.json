@@ -1,0 +1,2527 @@
+{
+ "type": "swmm",
+ "sections": [
+  {
+   "name": "TITLE",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Project Title/Notes"
+    },
+    {
+     "values": [
+      "A pump control model."
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "See Pump_Control_Model.txt for more details."
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "OPTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Option            \tValue"
+    },
+    {
+     "values": [
+      "FLOW_UNITS",
+      "CFS"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INFILTRATION",
+      "HORTON"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FLOW_ROUTING",
+      "DYNWAVE"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINK_OFFSETS",
+      "DEPTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SLOPE",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ALLOW_PONDING",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SKIP_STEADY_STATE",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_DATE",
+      "01/01/2001"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_DATE",
+      "01/01/2001"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_DATE",
+      "01/02/2001"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_START",
+      "01/01"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_END",
+      "12/31"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_DAYS",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_STEP",
+      "00:00:20"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "WET_STEP",
+      "00:15:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_STEP",
+      "01:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ROUTING_STEP",
+      "0:00:20"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RULE_STEP",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INERTIAL_DAMPING",
+      "PARTIAL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NORMAL_FLOW_LIMITED",
+      "BOTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FORCE_MAIN_EQUATION",
+      "H-W"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "VARIABLE_STEP",
+      "0.00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LENGTHENING_STEP",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SURFAREA",
+      "12.566"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MAX_TRIALS",
+      "8"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "HEAD_TOLERANCE",
+      "0.005"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SYS_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LAT_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MINIMUM_STEP",
+      "0.5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "THREADS",
+      "1"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "EVAPORATION",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Data Source   \tParameters"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------"
+    },
+    {
+     "values": [
+      "CONSTANT",
+      "0.0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_ONLY",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "JUNCTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElevation \tMaxDepth  \tInitDepth \tSurDepth  \tAponded"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "KRO3001",
+      "556.19",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6015",
+      "585.98",
+      "8",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6016",
+      "584.14",
+      "9",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6017",
+      "582.01",
+      "14",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1002",
+      "594.89",
+      "3",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1003",
+      "594.73",
+      "5",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1004",
+      "588.09",
+      "8",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1005",
+      "579.40",
+      "16",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1006",
+      "602.48",
+      "7",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1007",
+      "596.76",
+      "15",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1008",
+      "593.58",
+      "12",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1009",
+      "590.56",
+      "15",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1010",
+      "584.82",
+      "11",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1012",
+      "584.25",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1013",
+      "591.58",
+      "14",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1014",
+      "592.41",
+      "6",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1015",
+      "586.69",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2001",
+      "576.29",
+      "8",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4004",
+      "587.39",
+      "11",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4008",
+      "583.48",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4009",
+      "581.68",
+      "8",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4010",
+      "579.88",
+      "12",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4011",
+      "578.43",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4012",
+      "564.71",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4013",
+      "567.88",
+      "12",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4014",
+      "573.18",
+      "14",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4015",
+      "563.71",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4016",
+      "563.24",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4017",
+      "558.36",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4018",
+      "556.02",
+      "9",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4019",
+      "552.42",
+      "10",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "OUTFALLS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElevation \tType      \tStage Data      \tGated   \tRoute To"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------------\t--------\t----------------"
+    },
+    {
+     "values": [
+      "KRO2005",
+      "574.32",
+      "FREE",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PSO",
+      "548.36",
+      "FREE",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElev.   \tMaxDepth  \tInitDepth \tShape     \tCurve Type/Params           \tSurDepth \tFevap   \tPsi     \tKsat    \tIMD"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t--------\t----------\t-----------\t----------\t----------------------------\t---------\t--------\t        \t--------\t--------"
+    },
+    {
+     "values": [],
+     "comment": "4' diameter wet well"
+    },
+    {
+     "values": [
+      "SU1",
+      "544.74",
+      "17",
+      "0",
+      "CYLINDRICAL",
+      "6",
+      "6",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "CONDUITS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFrom Node       \tTo Node         \tLength    \tRoughness \tInOffset  \tOutOffset \tInitFlow  \tMaxFlow"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t----------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "KRO3001-KRO3002",
+      "KRO3001",
+      "SU1",
+      "176.7171053",
+      "0.013",
+      "0",
+      "5",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [],
+     "comment": "Pump Station"
+    },
+    {
+     "values": [
+      "SU1-PSO",
+      "SU1",
+      "PSO",
+      "65.78947368",
+      "0.013",
+      "6",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1002-KRO1003",
+      "KRO1002",
+      "KRO1003",
+      "27.23684211",
+      "0.02",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1003-KRO1008",
+      "KRO1003",
+      "KRO1008",
+      "197.7236842",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1004-KRO6016",
+      "KRO1004",
+      "KRO6016",
+      "197.4144737",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1005-KRO2001",
+      "KRO1005",
+      "KRO2001",
+      "134.3092105",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1006-KRO1007",
+      "KRO1006",
+      "KRO1007",
+      "162.5921053",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1007-KRO1008",
+      "KRO1007",
+      "KRO1008",
+      "165.8881579",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1008-KRO1009",
+      "KRO1008",
+      "KRO1009",
+      "157.3223684",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1009-KRO1010",
+      "KRO1009",
+      "KRO1010",
+      "210.9539474",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1010-KRO2001",
+      "KRO1010",
+      "KRO2001",
+      "190.1842105",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1012-KRO4009",
+      "KRO1012",
+      "KRO4009",
+      "128.2631579",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1013-KRO1009",
+      "KRO1013",
+      "KRO1009",
+      "170.1052632",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1014-KRO1013",
+      "KRO1014",
+      "KRO1013",
+      "500",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1015-KRO4014",
+      "KRO1015",
+      "KRO4014",
+      "151.4342105",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2001-KRO2005",
+      "KRO2001",
+      "KRO2005",
+      "243.7631579",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4004-KRO4008",
+      "KRO4004",
+      "KRO4008",
+      "140",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4008-KRO4011",
+      "KRO4008",
+      "KRO4011",
+      "78.72368421",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4009-KRO4010",
+      "KRO4009",
+      "KRO4010",
+      "180.0526316",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4010-KRO4011",
+      "KRO4010",
+      "KRO4011",
+      "144.5328947",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4011-KRO4012",
+      "KRO4011",
+      "KRO4012",
+      "198.0723684",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4012-KRO3001",
+      "KRO4012",
+      "KRO3001",
+      "129.0526316",
+      "0.013",
+      "0",
+      "0.5",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4013-KRO4017",
+      "KRO4013",
+      "KRO4017",
+      "176.5394737",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4014-KRO4015",
+      "KRO4014",
+      "KRO4015",
+      "138.7039474",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4015-KRO4016",
+      "KRO4015",
+      "KRO4016",
+      "16.95394737",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4016-KRO4017",
+      "KRO4016",
+      "KRO4017",
+      "108.7697368",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4017-KRO4018",
+      "KRO4017",
+      "KRO4018",
+      "101.5592105",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4018-KRO4019",
+      "KRO4018",
+      "KRO4019",
+      "159.8486842",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4019-KRO3002",
+      "KRO4019",
+      "SU1",
+      "87.57894737",
+      "0.013",
+      "0",
+      "5",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6015-KRO6016",
+      "KRO6015",
+      "KRO6016",
+      "91.85526316",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6016-KRO6017",
+      "KRO6016",
+      "KRO6017",
+      "211.9736842",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6017-KRO1005",
+      "KRO6017",
+      "KRO1005",
+      "178.8092105",
+      "0.013",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "PUMPS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFrom Node       \tTo Node         \tPump Curve      \tStatus  \tSartup\tShutoff"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t----------------\t------\t--------\t--------"
+    },
+    {
+     "values": [
+      "PUMP1",
+      "SU1",
+      "KRO1014",
+      "PC1",
+      "ON",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "XSECTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Link          \tShape       \tGeom1           \tGeom2     \tGeom3     \tGeom4     \tBarrels   \tCulvert"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------\t----------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "KRO3001-KRO3002",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SU1-PSO",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1002-KRO1003",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1003-KRO1008",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1004-KRO6016",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1005-KRO2001",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1006-KRO1007",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1007-KRO1008",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1008-KRO1009",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1009-KRO1010",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1010-KRO2001",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1012-KRO4009",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1013-KRO1009",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1014-KRO1013",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1015-KRO4014",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2001-KRO2005",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4004-KRO4008",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4008-KRO4011",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4009-KRO4010",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4010-KRO4011",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4011-KRO4012",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4012-KRO3001",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4013-KRO4017",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4014-KRO4015",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4015-KRO4016",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4016-KRO4017",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4017-KRO4018",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4018-KRO4019",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4019-KRO3002",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6015-KRO6016",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6016-KRO6017",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6017-KRO1005",
+      "CIRCULAR",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "CONTROLS",
+   "rows": [
+    {
+     "values": [
+      "RULE",
+      "PUMP1A"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "IF",
+      "NODE",
+      "SU1",
+      "DEPTH",
+      ">=",
+      "4"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "THEN",
+      "PUMP",
+      "PUMP1",
+      "status",
+      "=",
+      "ON"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PRIORITY",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RULE",
+      "PUMP1B"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "IF",
+      "NODE",
+      "SU1",
+      "DEPTH",
+      "<",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "THEN",
+      "PUMP",
+      "PUMP1",
+      "status",
+      "=",
+      "OFF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PRIORITY",
+      "1"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "DWF",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Node          \tConstituent     \tBaseline  \tPatterns"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------\t----------"
+    },
+    {
+     "values": [
+      "KRO6015",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6016",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6017",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1002",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1003",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1004",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1005",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1006",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1007",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1008",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1009",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1010",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1012",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1013",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1015",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2001",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4004",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4008",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4009",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4010",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4011",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4012",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4013",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4014",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4015",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4017",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4018",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4019",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SU1",
+      "FLOW",
+      "1",
+      "",
+      "",
+      "DWF"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "CURVES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tType      \tX-Value   \tY-Value"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "PC1",
+      "Pump4",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PC1",
+      "1",
+      "0.2"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PC1",
+      "2",
+      "0.4"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PC1",
+      "3",
+      "0.6"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PC1",
+      "4",
+      "0.9"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PC1",
+      "17",
+      "0.9"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TIMESERIES",
+   "rows": [
+    {
+     "values": [
+      "NewSeries",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "PATTERNS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tType      \tMultipliers"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t-----------"
+    },
+    {
+     "values": [
+      "DWF",
+      "HOURLY",
+      ".0151",
+      ".01373",
+      ".01812",
+      ".01098",
+      ".01098",
+      ".01922"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DWF",
+      ".02773",
+      ".03789",
+      ".03515",
+      ".03982",
+      ".02059",
+      ".02471"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DWF",
+      ".03021",
+      ".03789",
+      ".03350",
+      ".03158",
+      ".03954",
+      ".02114"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DWF",
+      ".02801",
+      ".03680",
+      ".02911",
+      ".02334",
+      ".02499",
+      ".02718"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "REPORT",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Reporting Options"
+    },
+    {
+     "values": [
+      "CONTROLS",
+      "YES"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SUBCATCHMENTS",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NODES",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINKS",
+      "ALL"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TAGS",
+   "rows": []
+  },
+  {
+   "name": "MAP",
+   "rows": [
+    {
+     "values": [
+      "DIMENSIONS",
+      "1361856.362",
+      "428552.651",
+      "1363638.769",
+      "431248.506"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Units",
+      "None"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "COORDINATES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Node          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "KRO3001",
+      "1362408.250",
+      "431113.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6015",
+      "1362748.630",
+      "428675.190"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6016",
+      "1362767.000",
+      "428813.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO6017",
+      "1363087.250",
+      "428778.190"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1002",
+      "1362361.780",
+      "429189.370"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1003",
+      "1362367.000",
+      "429230.440"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1004",
+      "1362860.250",
+      "429098.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1005",
+      "1363142.000",
+      "429044.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1006",
+      "1361937.380",
+      "429699.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1007",
+      "1362171.000",
+      "429619.190"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1008",
+      "1362406.250",
+      "429528.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1009",
+      "1362629.000",
+      "429441.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1010",
+      "1362927.630",
+      "429324.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1012",
+      "1362287.630",
+      "429934.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1013",
+      "1362657.380",
+      "429698.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1014",
+      "1362656.752",
+      "430800.636"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO1015",
+      "1362725.750",
+      "429953.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2001",
+      "1363203.750",
+      "429239.000"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4004",
+      "1362024.630",
+      "430653.190"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4008",
+      "1362236.380",
+      "430632.000"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4009",
+      "1362307.000",
+      "430128.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4010",
+      "1362333.380",
+      "430400.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4011",
+      "1362355.380",
+      "430619.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4012",
+      "1362385.250",
+      "430919.000"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4013",
+      "1362511.750",
+      "430605.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4014",
+      "1362751.190",
+      "430182.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4015",
+      "1362774.000",
+      "430392.190"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4016",
+      "1362761.250",
+      "430414.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4017",
+      "1362778.750",
+      "430579.000"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4018",
+      "1362796.000",
+      "430732.410"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO4019",
+      "1362704.750",
+      "430957.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "KRO2005",
+      "1363557.750",
+      "429129.590"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PSO",
+      "1362683.696",
+      "431125.967"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SU1",
+      "1362652.040",
+      "431078.910"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "VERTICES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Link          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    }
+   ]
+  },
+  {
+   "name": "LABELS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";X-Coord         \tY-Coord           \tLabel"
+    },
+    {
+     "values": [
+      "1362744.750",
+      "431134.090",
+      "Regulator Point",
+      "PSO",
+      "Arial",
+      "10",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  }
+ ],
+ "encoding": "utf-8"
+}

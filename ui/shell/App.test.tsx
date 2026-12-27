@@ -124,8 +124,8 @@ test("進階模式按鈕把專案轉成完整的 SWMM 模型，再按一次回�
     "value",
     expect.stringMatching(/（進階）$/),
   );
-  // 欄位名稱來自段落開頭的 ;;Name Elevation ... 註解
-  expect(screen.getByRole("columnheader", { name: "Elevation" })).toBeTruthy();
+  // 欄位名稱來自手冊附錄 D 的對照，中文附英文原名
+  expect(screen.getByRole("columnheader", { name: "底部高程 Elev" })).toBeTruthy();
   expect(screen.queryByRole("navigation", { name: "步驟" })).toBeNull();
   expect(screen.getByText(/流量單位 CMS/)).toBeTruthy();
 
@@ -145,4 +145,24 @@ test("直接開啟的 SWMM 檔沒有新手版本，並提示用到的外部檔�
   expect(await screen.findByText(/rain\.dat/)).toBeTruthy();
   expect(screen.getByRole("navigation", { name: "模型段落" })).toBeTruthy();
   expect(screen.getByRole<HTMLButtonElement>("button", { name: "新手模式" }).disabled).toBe(true);
+});
+
+test("進階模式可以改表格、復原，改名撞名時說明原因", async () => {
+  await openExample();
+  await click("進階模式");
+  const elev = await screen.findByRole<HTMLInputElement>("textbox", { name: "第 1 行的底部高程" });
+  expect(elev.value).toBe("10");
+  await userEvent.clear(elev);
+  await userEvent.type(elev, "12");
+  expect(elev.value).toBe("12");
+  await click("復原");
+  expect(screen.getByRole<HTMLInputElement>("textbox", { name: "第 1 行的底部高程" }).value).toBe("10");
+
+  const name = screen.getByRole<HTMLInputElement>("textbox", { name: "第 1 行的名稱" });
+  await userEvent.clear(name);
+  await userEvent.type(name, "J2{Enter}");
+  expect(screen.getByRole("alert").textContent).toBe("已經有叫「J2」的同類元件了。");
+
+  await click("新增一行");
+  expect(screen.getByRole<HTMLInputElement>("textbox", { name: "第 3 行的名稱" }).value).toBe("J3");
 });
