@@ -1,0 +1,3836 @@
+{
+ "type": "swmm",
+ "sections": [
+  {
+   "name": "TITLE",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Project Title/Notes"
+    },
+    {
+     "values": [
+      "A detention pond model."
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "See Detention_Pond_Model.txt for more details."
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "OPTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Option            \tValue"
+    },
+    {
+     "values": [
+      "FLOW_UNITS",
+      "CFS"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INFILTRATION",
+      "HORTON"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FLOW_ROUTING",
+      "KINWAVE"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINK_OFFSETS",
+      "DEPTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SLOPE",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ALLOW_PONDING",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SKIP_STEADY_STATE",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_DATE",
+      "01/01/2007"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_DATE",
+      "01/01/2007"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_DATE",
+      "01/01/2007"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_TIME",
+      "12:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_START",
+      "01/01"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_END",
+      "12/31"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_DAYS",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_STEP",
+      "00:05:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "WET_STEP",
+      "00:01:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_STEP",
+      "01:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ROUTING_STEP",
+      "0:00:15"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RULE_STEP",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INERTIAL_DAMPING",
+      "FULL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NORMAL_FLOW_LIMITED",
+      "BOTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FORCE_MAIN_EQUATION",
+      "H-W"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "VARIABLE_STEP",
+      "0.75"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LENGTHENING_STEP",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SURFAREA",
+      "12.557"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MAX_TRIALS",
+      "8"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "HEAD_TOLERANCE",
+      "0.005"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SYS_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LAT_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MINIMUM_STEP",
+      "0.5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "THREADS",
+      "1"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "EVAPORATION",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Data Source   \tParameters"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------"
+    },
+    {
+     "values": [
+      "CONSTANT",
+      "0.0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_ONLY",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "RAINGAGES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFormat   \tInterval\tSCF     \tSource"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t---------\t------\t------\t----------"
+    },
+    {
+     "values": [
+      "RainGage",
+      "INTENSITY",
+      "0:05",
+      "1.0",
+      "TIMESERIES",
+      "2-yr"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SUBCATCHMENTS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tRain Gage       \tOutlet          \tArea    \t%Imperv \tWidth   \t%Slope  \tCurbLen \tSnowPack"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t--------\t--------\t--------\t--------\t--------\t----------------"
+    },
+    {
+     "values": [
+      "S1",
+      "RainGage",
+      "J1",
+      "4.55",
+      "56.8",
+      "1587",
+      "2",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "RainGage",
+      "J2",
+      "4.74",
+      "63.0",
+      "1653",
+      "2",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "RainGage",
+      "J3",
+      "3.74",
+      "39.5",
+      "1456",
+      "3.1",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "RainGage",
+      "J7",
+      "6.79",
+      "49.9",
+      "2331",
+      "3.1",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "RainGage",
+      "J10",
+      "4.79",
+      "87.7",
+      "1670",
+      "2",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "RainGage",
+      "J11",
+      "1.98",
+      "95.0",
+      "690",
+      "2",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "RainGage",
+      "J10",
+      "2.33",
+      "0.0",
+      "907",
+      "3.1",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "RainGage",
+      "PreDevelop",
+      "28.94",
+      "5",
+      "2521",
+      "0.5",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SUBAREAS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tN-Imperv  \tN-Perv    \tS-Imperv  \tS-Perv    \tPctZero   \tRouteTo   \tPctRouted"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "S1",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "0.015",
+      "0.24",
+      "0.06",
+      "0.3",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "INFILTRATION",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tParam1    \tParam2    \tParam3    \tParam4    \tParam5"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "S1",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "4.5",
+      "0.2",
+      "6.5",
+      "7",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "JUNCTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElevation \tMaxDepth  \tInitDepth \tSurDepth  \tAponded"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "J1",
+      "4973",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J2",
+      "4969",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J3",
+      "4973",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J4",
+      "4971",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J5",
+      "4969.8",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J6",
+      "4969",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J7",
+      "4971.5",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J8",
+      "4966.5",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J9",
+      "4964.8",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J10",
+      "4963.8",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J11",
+      "4963",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J_out",
+      "4956",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "OUTFALLS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElevation \tType      \tStage Data      \tGated   \tRoute To"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------------\t--------\t----------------"
+    },
+    {
+     "values": [
+      "O2",
+      "4954",
+      "FREE",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElev.   \tMaxDepth  \tInitDepth \tShape     \tCurve Type/Params           \tSurDepth \tFevap   \tPsi     \tKsat    \tIMD"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t--------\t----------\t-----------\t----------\t----------------------------\t---------\t--------\t        \t--------\t--------"
+    },
+    {
+     "values": [
+      "SU1",
+      "4956",
+      "10",
+      "0",
+      "PYRAMIDAL",
+      "180",
+      "90",
+      "2",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "CONDUITS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFrom Node       \tTo Node         \tLength    \tRoughness \tInOffset  \tOutOffset \tInitFlow  \tMaxFlow"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t----------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "C1",
+      "J1",
+      "J5",
+      "185.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C2",
+      "J2",
+      "J11",
+      "526.00",
+      "0.016",
+      "0",
+      "4",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C3",
+      "J3",
+      "J4",
+      "109.00",
+      "0.016",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C4",
+      "J4",
+      "J5",
+      "133.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "J5",
+      "J6",
+      "207.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C6",
+      "J7",
+      "J6",
+      "140.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C7",
+      "J6",
+      "J8",
+      "95.00",
+      "0.016",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C8",
+      "J8",
+      "J9",
+      "166.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "J9",
+      "J10",
+      "320.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C10",
+      "J10",
+      "J11",
+      "145.00",
+      "0.05",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C11",
+      "J11",
+      "SU1",
+      "150",
+      "0.016",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C_out",
+      "J_out",
+      "O2",
+      "100",
+      "0.01",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "ORIFICES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFrom Node       \tTo Node         \tType        \tOffset    \tQcoeff    \tGated   \tCloseTime"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t------------\t----------\t----------\t--------\t----------"
+    },
+    {
+     "values": [
+      "O1",
+      "SU1",
+      "J_out",
+      "SIDE",
+      "0",
+      "0.65",
+      "NO",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "WEIRS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFrom Node       \tTo Node         \tType        \tCrestHt   \tQcoeff    \tGated   \tEndCon  \tEndCoeff  \tSurcharge \tRoadWidth \tRoadSurf  \tCoeff. Curve"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t------------\t----------\t----------\t--------\t--------\t----------\t----------\t----------\t----------\t----------------"
+    },
+    {
+     "values": [
+      "W1",
+      "SU1",
+      "J_out",
+      "TRANSVERSE",
+      "8",
+      "3.33",
+      "NO",
+      "0",
+      "0",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "XSECTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Link          \tShape       \tGeom1           \tGeom2     \tGeom3     \tGeom4     \tBarrels   \tCulvert"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------\t----------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "C1",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C2",
+      "TRAPEZOIDAL",
+      "1",
+      "0",
+      "0.0001",
+      "25",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C3",
+      "CIRCULAR",
+      "2.25",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C4",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C6",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C7",
+      "CIRCULAR",
+      "3.5",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C8",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C10",
+      "TRAPEZOIDAL",
+      "3",
+      "5",
+      "5",
+      "5",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C11",
+      "CIRCULAR",
+      "4.75",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C_out",
+      "CIRCULAR",
+      "4.75",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "O1",
+      "CIRCULAR",
+      "0.83",
+      "0",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "W1",
+      "RECT_OPEN",
+      "2",
+      "5",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "CURVES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tType      \tX-Value   \tY-Value"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------"
+    },
+    {
+     "values": [],
+     "comment": "WQCV"
+    },
+    {
+     "values": [
+      "SU1",
+      "Storage",
+      "0",
+      "21780"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SU1",
+      "4",
+      "21780"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TIMESERIES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tDate      \tTime      \tValue"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:00",
+      "0.29"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:05",
+      "0.33"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:10",
+      "0.38"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:15",
+      "0.64"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:20",
+      "0.81"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:25",
+      "1.57"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:30",
+      "2.85"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:35",
+      "1.18"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:40",
+      "0.71"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:45",
+      "0.42"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:50",
+      "0.35"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "0:55",
+      "0.3"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:00",
+      "0.2"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:05",
+      "0.19"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:10",
+      "0.18"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:15",
+      "0.17"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:20",
+      "0.17"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:25",
+      "0.16"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:30",
+      "0.15"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:35",
+      "0.15"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:40",
+      "0.14"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:45",
+      "0.14"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:50",
+      "0.13"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "2-yr",
+      "1:55",
+      "0.13"
+     ],
+     "comment": null
+    },
+    {
+     "values": [],
+     "comment": ""
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:00",
+      "0.49"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:05",
+      "0.56"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:10",
+      "0.65"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:15",
+      "1.09"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:20",
+      "1.39"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:25",
+      "2.69"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:30",
+      "4.87"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:35",
+      "2.02"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:40",
+      "1.21"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:45",
+      "0.71"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:50",
+      "0.6"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "0:55",
+      "0.52"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:00",
+      "0.39"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:05",
+      "0.37"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:10",
+      "0.35"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:15",
+      "0.34"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:20",
+      "0.32"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:25",
+      "0.31"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:30",
+      "0.3"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:35",
+      "0.29"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:40",
+      "0.28"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:45",
+      "0.27"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:50",
+      "0.26"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "10-yr",
+      "1:55",
+      "0.25"
+     ],
+     "comment": null
+    },
+    {
+     "values": [],
+     "comment": ""
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:00",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:05",
+      "1.14"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:10",
+      "1.33"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:15",
+      "2.23"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:20",
+      "2.84"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:25",
+      "5.49"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:30",
+      "9.95"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:35",
+      "4.12"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:40",
+      "2.48"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:45",
+      "1.46"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:50",
+      "1.22"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "0:55",
+      "1.06"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:00",
+      "1"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:05",
+      "0.95"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:10",
+      "0.91"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:15",
+      "0.87"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:20",
+      "0.84"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:25",
+      "0.81"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:30",
+      "0.78"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:35",
+      "0.75"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:40",
+      "0.73"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:45",
+      "0.71"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:50",
+      "0.69"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "100-yr",
+      "1:55",
+      "0.67"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "REPORT",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Reporting Options"
+    },
+    {
+     "values": [
+      "SUBCATCHMENTS",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NODES",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINKS",
+      "ALL"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TAGS",
+   "rows": [
+    {
+     "values": [
+      "Link",
+      "C1",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C2",
+      "Gutter"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C3",
+      "Culvert"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C4",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C5",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C6",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C7",
+      "Culvert"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C8",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C9",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C10",
+      "Swale"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Link",
+      "C11",
+      "Culvert"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "MAP",
+   "rows": [
+    {
+     "values": [
+      "DIMENSIONS",
+      "-483.280",
+      "-70.199",
+      "1654.873",
+      "1514.231"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Units",
+      "Feet"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "COORDINATES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Node          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "J1",
+      "648.532",
+      "1043.713"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J2",
+      "1221.281",
+      "1005.760"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J3",
+      "405.287",
+      "905.702"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J4",
+      "505.345",
+      "862.573"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J5",
+      "631.281",
+      "859.123"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J6",
+      "822.772",
+      "819.444"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J7",
+      "831.398",
+      "709.035"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J8",
+      "915.930",
+      "840.146"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J9",
+      "1072.918",
+      "867.749"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J10",
+      "1254.058",
+      "640.029"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J11",
+      "1333.415",
+      "519.269"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "J_out",
+      "1557.684",
+      "372.632"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "O2",
+      "1554.593",
+      "204.586"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SU1",
+      "1471.427",
+      "458.889"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "VERTICES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Link          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "C2",
+      "1321.339",
+      "774.591"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C2",
+      "1374.819",
+      "652.105"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C2",
+      "1366.193",
+      "588.275"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C4",
+      "541.573",
+      "841.871"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "672.684",
+      "850.497"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "712.363",
+      "829.795"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "743.415",
+      "805.643"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C5",
+      "805.520",
+      "812.544"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C6",
+      "791.719",
+      "734.912"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C6",
+      "798.620",
+      "784.942"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C8",
+      "965.959",
+      "838.421"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C8",
+      "995.287",
+      "831.520"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C8",
+      "1038.415",
+      "850.497"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1102.246",
+      "867.749"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1131.573",
+      "852.222"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1147.099",
+      "829.795"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1162.626",
+      "809.094"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1198.854",
+      "779.766"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1219.556",
+      "757.339"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1233.357",
+      "721.111"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1238.532",
+      "715.936"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1235.082",
+      "674.532"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "C9",
+      "1247.158",
+      "646.930"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "W1",
+      "1554.107",
+      "490.499"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "W1",
+      "1596.150",
+      "427.435"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "POLYGONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "S1",
+      "282.657",
+      "1334.810"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "111.700",
+      "1101.604"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "172.525",
+      "1062.743"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "231.660",
+      "1027.262"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "306.002",
+      "990.092"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "370.206",
+      "959.679"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "409.066",
+      "946.163"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "444.547",
+      "936.025"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "493.545",
+      "924.198"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "532.405",
+      "915.750"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "569.576",
+      "907.302"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "610.125",
+      "897.165"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "655.744",
+      "897.165"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "684.338",
+      "1318.700"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "651.043",
+      "1321.922"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "596.269",
+      "1332.662"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "551.160",
+      "1346.624"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "495.312",
+      "1367.030"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "455.573",
+      "1384.214"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "410.465",
+      "1409.991"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "386.836",
+      "1427.175"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S1",
+      "363.208",
+      "1442.211"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "678.967",
+      "1238.149"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "673.584",
+      "1152.903"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "655.744",
+      "897.165"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "758.808",
+      "893.786"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "817.943",
+      "895.475"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "880.458",
+      "898.855"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "921.007",
+      "905.613"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "978.453",
+      "920.819"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1042.657",
+      "937.715"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1103.482",
+      "959.679"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1159.238",
+      "985.023"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1225.131",
+      "1010.367"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1109.646",
+      "1274.665"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "1052.723",
+      "1400.325"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "985.061",
+      "1370.252"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "924.916",
+      "1348.772"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "861.549",
+      "1331.588"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "815.367",
+      "1325.144"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "762.740",
+      "1319.774"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "719.780",
+      "1316.552"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S2",
+      "684.338",
+      "1317.626"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "109.199",
+      "1103.258"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "141.754",
+      "1081.555"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "190.586",
+      "1051.713"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "247.557",
+      "1019.158"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "304.528",
+      "989.317"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "354.716",
+      "964.900"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "398.123",
+      "949.980"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "490.166",
+      "922.509"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "472.567",
+      "876.374"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "501.993",
+      "816.065"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "556.059",
+      "778.895"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "488.476",
+      "679.210"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "422.582",
+      "729.897"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "282.348",
+      "557.560"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "179.734",
+      "633.927"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "153.962",
+      "651.561"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "107.843",
+      "693.610"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "71.218",
+      "742.443"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "48.159",
+      "785.849"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "31.881",
+      "837.394"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "29.168",
+      "886.226"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "31.881",
+      "933.702"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "38.664",
+      "967.613"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "50.872",
+      "1001.525"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "65.793",
+      "1035.436"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "87.496",
+      "1070.704"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S3",
+      "109.199",
+      "1103.258"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "282.348",
+      "559.250"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "420.893",
+      "729.897"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "488.476",
+      "680.899"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "556.828",
+      "779.067"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "501.213",
+      "814.335"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "472.567",
+      "879.825"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "491.718",
+      "922.851"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "616.511",
+      "898.434"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "668.056",
+      "897.078"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "783.355",
+      "895.722"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "815.909",
+      "898.434"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "857.959",
+      "899.791"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "890.595",
+      "897.165"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "968.316",
+      "915.750"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "1042.657",
+      "937.715"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "1074.759",
+      "849.857"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "1054.484",
+      "773.826"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "1020.692",
+      "702.864"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "963.247",
+      "623.454"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S4",
+      "689.536",
+      "256.816"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1301.482",
+      "474.258"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1271.677",
+      "445.380"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1232.340",
+      "393.835"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1241.835",
+      "384.340"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1222.844",
+      "366.706"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1233.696",
+      "355.854"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1026.159",
+      "66.931"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1008.525",
+      "56.079"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "708.750",
+      "275.824"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1023.446",
+      "704.462"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1150.644",
+      "618.812"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1251.203",
+      "640.809"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S5",
+      "1328.193",
+      "519.824"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1334.478",
+      "519.824"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1306.266",
+      "488.956"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1293.380",
+      "474.205"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1232.340",
+      "393.835"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1241.835",
+      "381.627"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1222.844",
+      "365.350"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1232.340",
+      "353.142"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1027.516",
+      "65.574"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1012.595",
+      "56.079"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "707.393",
+      "273.111"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "688.403",
+      "254.121"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "739.948",
+      "218.853"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "788.780",
+      "159.169"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "806.414",
+      "106.268"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "813.197",
+      "1.821"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "994.961",
+      "12.673"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1228.270",
+      "27.594"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1222.844",
+      "115.763"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1228.270",
+      "167.308"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1241.835",
+      "229.705"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1255.399",
+      "254.121"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1279.815",
+      "302.953"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1309.657",
+      "354.498"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1335.430",
+      "401.974"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1359.846",
+      "448.093"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1370.616",
+      "475.830"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S6",
+      "1381.615",
+      "491.542"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1122.467",
+      "968.970"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1174.012",
+      "987.282"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1225.557",
+      "1005.594"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1377.480",
+      "675.977"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1391.044",
+      "642.065"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1396.470",
+      "598.659"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1381.615",
+      "491.542"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1331.336",
+      "519.824"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1249.632",
+      "640.809"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1150.644",
+      "617.241"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1020.733",
+      "704.462"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1054.645",
+      "772.285"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1076.796",
+      "848.212"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1056.370",
+      "900.062"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "S7",
+      "1040.658",
+      "937.772"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-122.020",
+      "556.971"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-147.955",
+      "510.994"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-155.029",
+      "469.733"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-228.120",
+      "467.375"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-272.918",
+      "502.742"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-300.622",
+      "518.068"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-386.091",
+      "587.622"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-369.587",
+      "665.429"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-308.285",
+      "736.163"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-246.982",
+      "710.227"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-178.606",
+      "712.585"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "PreDevelop",
+      "-129.093",
+      "597.054"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SYMBOLS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Gage          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "RainGage",
+      "-148.485",
+      "1207.602"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "LABELS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";X-Coord         \tY-Coord           \tLabel"
+    },
+    {
+     "values": [
+      "146.515",
+      "1129.971",
+      "S1",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "684.760",
+      "957.456",
+      "S2",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "243.123",
+      "624.503",
+      "S3",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "655.433",
+      "332.953",
+      "S4",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "986.661",
+      "125.936",
+      "S5",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "827.947",
+      "56.930",
+      "S6",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1050.491",
+      "733.187",
+      "S7",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "-383.734",
+      "441.440",
+      "Pre-Development Site",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1375.172",
+      "399.000",
+      "Orifice",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1601.519",
+      "521.604",
+      "Weir",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "-324.789",
+      "380.138",
+      "(not to scale)",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1436.475",
+      "547.540",
+      "Pond",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "439.409",
+      "1459.694",
+      "Post-Development Site",
+      "",
+      "Arial",
+      "14",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  }
+ ],
+ "encoding": "utf-8"
+}

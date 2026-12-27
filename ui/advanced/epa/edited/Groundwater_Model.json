@@ -1,0 +1,836 @@
+{
+ "type": "swmm",
+ "sections": [
+  {
+   "name": "TITLE",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Project Title/Notes"
+    },
+    {
+     "values": [
+      "A simple groundwater model."
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "See Groundwater_Model.txt for more details."
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "OPTIONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Option            \tValue"
+    },
+    {
+     "values": [
+      "FLOW_UNITS",
+      "CFS"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INFILTRATION",
+      "HORTON"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FLOW_ROUTING",
+      "KINWAVE"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINK_OFFSETS",
+      "DEPTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SLOPE",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ALLOW_PONDING",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SKIP_STEADY_STATE",
+      "NO"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_DATE",
+      "09/13/2014"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_DATE",
+      "09/13/2014"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_START_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_DATE",
+      "09/15/2014"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "END_TIME",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_START",
+      "01/01"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SWEEP_END",
+      "12/31"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_DAYS",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "REPORT_STEP",
+      "00:15:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "WET_STEP",
+      "00:05:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_STEP",
+      "00:05:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "ROUTING_STEP",
+      "0:00:30"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RULE_STEP",
+      "00:00:00"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "INERTIAL_DAMPING",
+      "PARTIAL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NORMAL_FLOW_LIMITED",
+      "BOTH"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "FORCE_MAIN_EQUATION",
+      "H-W"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "VARIABLE_STEP",
+      "0.75"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LENGTHENING_STEP",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MIN_SURFAREA",
+      "12.557"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MAX_TRIALS",
+      "8"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "HEAD_TOLERANCE",
+      "0.005"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "SYS_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LAT_FLOW_TOL",
+      "5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "MINIMUM_STEP",
+      "0.5"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "THREADS",
+      "1"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "EVAPORATION",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Data Source   \tParameters"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------"
+    },
+    {
+     "values": [
+      "CONSTANT",
+      "0.0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "DRY_ONLY",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "RAINGAGES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tFormat   \tInterval\tSCF     \tSource"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t---------\t------\t------\t----------"
+    },
+    {
+     "values": [
+      "1",
+      "INTENSITY",
+      "0:15",
+      "1.0",
+      "TIMESERIES",
+      "RainTS"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SUBCATCHMENTS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tRain Gage       \tOutlet          \tArea    \t%Imperv \tWidth   \t%Slope  \tCurbLen \tSnowPack"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t--------\t--------\t--------\t--------\t--------\t----------------"
+    },
+    {
+     "values": [
+      "1",
+      "1",
+      "2",
+      "5",
+      "50",
+      "140",
+      "0.5",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SUBAREAS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tN-Imperv  \tN-Perv    \tS-Imperv  \tS-Perv    \tPctZero   \tRouteTo   \tPctRouted"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "1",
+      "0.01",
+      "0.1",
+      "0.05",
+      "0.05",
+      "25",
+      "OUTLET"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "INFILTRATION",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tParam1    \tParam2    \tParam3    \tParam4    \tParam5"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "1",
+      "1.2",
+      "0.1",
+      "2",
+      "7",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "AQUIFERS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tPor   \tWP    \tFC    \tKsat  \tKslope\tTslope\tETu   \tETs   \tSeep  \tEbot  \tEgw   \tUmc   \tETupat"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------"
+    },
+    {
+     "values": [
+      "1",
+      "0.5",
+      "0.15",
+      "0.30",
+      "0.1",
+      "12",
+      "15.0",
+      "0.35",
+      "14.0",
+      "0.002",
+      "0.0",
+      "3.5",
+      "0.40"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "GROUNDWATER",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tAquifer         \tNode            \tEsurf \tA1    \tB1    \tA2    \tB2    \tA3    \tDsw   \tEgwt  \tEbot  \tWgr   \tUmc"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------------\t----------------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------\t------"
+    }
+   ]
+  },
+  {
+   "name": "OUTFALLS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tElevation \tType      \tStage Data      \tGated   \tRoute To"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------------\t--------\t----------------"
+    },
+    {
+     "values": [
+      "2",
+      "0",
+      "FREE",
+      "NO"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TIMESERIES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Name          \tDate      \tTime      \tValue"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t----------\t----------\t----------"
+    },
+    {
+     "values": [
+      "RainTS",
+      "0:00",
+      "0.037"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "0:15",
+      "0.111"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "0:30",
+      "0.185"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "0:45",
+      "0.259"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "1:00",
+      "0.333"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "1:15",
+      "0.407"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "1:30",
+      "0.481"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "1:45",
+      "0.556"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "2:00",
+      "0.630"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "2:15",
+      "0.644"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "2:30",
+      "0.600"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "2:45",
+      "0.556"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "3:00",
+      "0.511"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "3:15",
+      "0.467"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "3:30",
+      "0.422"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "3:45",
+      "0.378"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "4:00",
+      "0.333"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "4:15",
+      "0.289"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "4:30",
+      "0.244"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "4:45",
+      "0.200"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "5:00",
+      "0.156"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "5:15",
+      "0.111"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "5:30",
+      "0.067"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "5:45",
+      "0.022"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "RainTS",
+      "6:00",
+      "0"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NewSeries",
+      "0",
+      "0"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "REPORT",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Reporting Options"
+    },
+    {
+     "values": [
+      "SUBCATCHMENTS",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "NODES",
+      "ALL"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "LINKS",
+      "ALL"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "TAGS",
+   "rows": []
+  },
+  {
+   "name": "MAP",
+   "rows": [
+    {
+     "values": [
+      "DIMENSIONS",
+      "0.000",
+      "0.000",
+      "10000.000",
+      "10000.000"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "Units",
+      "None"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "COORDINATES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Node          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "2",
+      "4556.338",
+      "3352.113"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "VERTICES",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Link          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    }
+   ]
+  },
+  {
+   "name": "POLYGONS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Subcatchment  \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "1",
+      "2964.789",
+      "4971.831"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1",
+      "6134.511",
+      "4986.413"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1",
+      "6134.511",
+      "7445.652"
+     ],
+     "comment": null
+    },
+    {
+     "values": [
+      "1",
+      "2964.789",
+      "7450.704"
+     ],
+     "comment": null
+    }
+   ]
+  },
+  {
+   "name": "SYMBOLS",
+   "rows": [
+    {
+     "values": [],
+     "comment": ";Gage          \tX-Coord           \tY-Coord"
+    },
+    {
+     "values": [],
+     "comment": ";--------------\t------------------\t------------------"
+    },
+    {
+     "values": [
+      "1",
+      "4485.915",
+      "8197.183"
+     ],
+     "comment": null
+    }
+   ]
+  }
+ ],
+ "encoding": "utf-8"
+}
