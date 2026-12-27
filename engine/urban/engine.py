@@ -114,12 +114,16 @@ class SwmmEngine:
         # Windows 版 SWMM 打不開含中文的檔名
         if not name or not name.isascii():
             name = "model"
-        content = build_inp(project.model)
+        if isinstance(project.model, SwmmModel):
+            # 進階模型照原檔的編碼與換行寫回
+            content = write_inp(project.model)
+        else:
+            content = build_inp(project.model).replace("\n", "\r\n").encode("ascii")
         number = 1
         while True:
             path = destination / (f"{name}.inp" if number == 1 else f"{name} ({number}).inp")
             try:
-                with path.open("x", encoding="ascii", newline="\r\n") as file:
+                with path.open("xb") as file:
                     file.write(content)
                 return [path]
             except FileExistsError:

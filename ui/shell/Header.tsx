@@ -9,8 +9,15 @@ export interface HeaderProps {
   /** 還沒有專案時是 null。 */
   projectName: string | null;
   dirty: boolean;
+  /** 匯出成 SWMM 檔（都市排水和進階模式），否則匯出 HEC-RAS 專案。 */
   isUrban: boolean;
   canWizard: boolean;
+  advanced: boolean;
+  /** 不能切換模式的原因；可以切換時是 null。 */
+  modeBlocked: string | null;
+  animate: boolean;
+  onMode(button: HTMLElement): void;
+  onAnimate(on: boolean): void;
   onHome(): void;
   onBlank(): void;
   onView(view: "wizard" | "canvas" | "results"): void;
@@ -27,7 +34,7 @@ const STEPS: Array<{ view: "wizard" | "canvas" | "results"; label: string; icon:
 
 export function Header(props: HeaderProps) {
   const { appName, view, projectName, dirty } = props;
-  const working = projectName !== null || view === "wizard";
+  const working = (projectName !== null || view === "wizard") && !props.advanced;
   return (
     <header className={styles.header}>
       <div className={styles.project}>
@@ -66,6 +73,16 @@ export function Header(props: HeaderProps) {
         </nav>
       )}
       <div className={styles.files}>
+        <Button
+          size="small"
+          className={styles.mode}
+          aria-pressed={props.advanced}
+          disabled={props.modeBlocked !== null}
+          title={props.modeBlocked ?? (props.advanced ? "回到新手模式" : "用完整的 SWMM 模型檢視這個專案")}
+          onClick={(event) => props.onMode(event.currentTarget)}
+        >
+          {props.advanced ? "新手模式" : "進階模式"}
+        </Button>
         {projectName !== null ? (
           <>
             <Button size="small" icon="save" onClick={() => props.onSave()}>
@@ -81,7 +98,7 @@ export function Header(props: HeaderProps) {
   );
 }
 
-function FileMenu({ isUrban, onSave, onExport }: HeaderProps) {
+function FileMenu({ isUrban, animate, onSave, onExport, onAnimate }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -121,6 +138,9 @@ function FileMenu({ isUrban, onSave, onExport }: HeaderProps) {
           {isUrban
             ? item("匯出 SWMM 檔案（.inp）", "upload", () => onExport("swmm"))
             : item("匯出 HEC-RAS 專案", "upload", () => onExport("hec-ras"))}
+          {item(animate ? "關閉切換模式的動畫" : "開啟切換模式的動畫", animate ? "pause" : "play", () =>
+            onAnimate(!animate),
+          )}
         </div>
       )}
     </div>

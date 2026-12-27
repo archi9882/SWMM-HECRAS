@@ -91,7 +91,7 @@ def test_save_then_open(tmp_path):
     raw = raw_project()
     saved = api_with_dialog((str(tmp_path / "我的河"),)).save_project(raw)
     assert saved == str(tmp_path / "我的河.hydro")
-    assert Api().open_project(saved) == {"path": saved, "project": raw}
+    assert Api().open_project(saved) == {"path": saved, "project": raw, "notice": None}
 
 
 def test_recent_projects(tmp_path, data_dir):
@@ -331,3 +331,72 @@ def test_user_guide_uses_the_app_name():
 
     guide = Path(__file__).parents[1] / "docs" / "使用說明.md"
     assert guide.read_text(encoding="utf-8").startswith(f"# {APP_NAME} 使用說明\n")
+
+
+# ---- 進階模式 ----
+
+EPA_SAMPLE = Path(__file__).parents[1] / "engine" / "urban" / "tests" / "epa" / "LID_Model.inp"
+
+
+def test_open_inp_becomes_an_untitled_advanced_project(tmp_path):
+    inp = tmp_path / "LID_Model.inp"
+    inp.write_bytes(EPA_SAMPLE.read_bytes())
+    api = api_with_dialog(str(inp))
+    opened = api.open_project()
+    assert opened["path"] is None and opened["notice"] is None
+    project = contracts.decode_project(msgspec.json.encode(opened["project"]))
+    assert project.name == "LID_Model" and project.model.__struct_config__.tag == "swmm"
+    # 存檔時另存成專案檔，再開回來內容相同
+    saved = Api().save_project(opened["project"], str(tmp_path / "lid.hydro"))
+    assert Api().open_project(saved)["project"] == opened["project"]
+    assert [item["model_type"] for item in api.recent_projects()] == ["swmm", "swmm"]
+
+
+def test_open_inp_warns_about_external_files(tmp_path):
+    inp = tmp_path / "rain.inp"
+    inp.write_bytes(b"[RAINGAGES]\r\nG1 INTENSITY 0:05 1.0 FILE rain.dat STA1 IN\r\n")
+    assert "rain.dat" in Api().open_project(str(inp))["notice"]
+
+
+def test_open_broken_inp(tmp_path):
+    inp = tmp_path / "broken.inp"
+    inp.write_bytes(b"not a model\r\n")
+    with pytest.raises(UserError, match="SWMM"):
+        Api().open_project(str(inp))
+
+
+def test_to_advanced_uses_the_same_inp_as_the_calculation():
+    from engine.urban.inp import build_inp
+    from engine.urban.inpfile import read_inp
+
+    raw = raw_project("urban")
+    before = msgspec.json.encode(raw)
+    advanced = Api().to_advanced(raw)
+    assert msgspec.json.encode(raw) == before
+    project = contracts.decode_project(msgspec.json.encode(advanced))
+    original = contracts.parse_project(raw)
+    assert project.name == f"{original.name}（進階）"
+    assert project.model == read_inp(build_inp(original.model).encode("ascii"))
+
+
+def test_to_advanced_only_for_drainage_models_without_errors():
+    with pytest.raises(UserError, match="排水"):
+        Api().to_advanced(raw_project("river"))
+    broken = raw_project("urban")
+    broken["model"]["conduits"][0]["to_id"] = "nowhere"
+    with pytest.raises(UserError, match="問題"):
+        Api().to_advanced(broken)
+
+
+def test_export_advanced_project_writes_the_kept_inp(folders):
+    from engine.urban.inpfile import write_inp
+
+    english, _ = folders
+    inp = english / "source.inp"
+    inp.write_bytes(EPA_SAMPLE.read_bytes())
+    project = Api().open_project(str(inp))["project"]
+    api = Api()
+    api._window = ExportWindow([english], confirm=False)
+    [written] = api.export_project(project, "swmm")
+    model = contracts.decode_project(msgspec.json.encode(project)).model
+    assert Path(written).read_bytes() == write_inp(model)

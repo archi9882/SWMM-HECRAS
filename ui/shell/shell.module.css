@@ -117,6 +117,11 @@
   background: rgb(255 255 255 / 0.08);
 }
 
+/* 切換新手、進階模式：工具列上唯一用強調色框線的按鈕 */
+.files > .mode:not(:disabled) {
+  border-color: var(--header-active);
+}
+
 .menu {
   position: relative;
 }

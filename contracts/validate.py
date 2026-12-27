@@ -11,7 +11,7 @@ from typing import Any
 import msgspec
 
 from contracts.issues import Issue, Target
-from contracts.project import CrossSection, Project, RiverModel, UrbanModel
+from contracts.project import CrossSection, Project, RiverModel, SwmmModel, UrbanModel
 
 _KINDS = {
     "catchments": "catchment",
@@ -66,6 +66,9 @@ def check_project(project: Project) -> list[Issue]:
             return list(_check_urban(model))
         case RiverModel() as model:
             return list(_check_river(model))
+        case SwmmModel():
+            # 進階模式的檢查在 M4 做；目前交給 SWMM 自己報錯
+            return []
 
 
 def _error(code: str, message: str, fix: str, target: Target | None = None) -> Issue:

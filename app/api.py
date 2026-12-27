@@ -27,6 +27,7 @@ from contracts import (
     Issue,
     Project,
     RunResult,
+    UrbanModel,
     check_project,
     has_errors,
     load_project,
@@ -39,6 +40,11 @@ log = logging.getLogger(__name__)
 Compute = Callable[[Project, Engine], RunResult]
 
 FILE_TYPES = (f"專案檔 (*{FILE_EXTENSION})",)
+OPEN_TYPES = (
+    f"專案檔或 SWMM 檔 (*{FILE_EXTENSION};*.inp)",
+    f"專案檔 (*{FILE_EXTENSION})",
+    "SWMM 檔 (*.inp)",
+)
 EXPORT_TYPES = {".png": "PNG 圖片 (*.png)", ".csv": "CSV 表格 (*.csv)"}
 
 
@@ -64,16 +70,55 @@ class Api:
         }
 
     def open_project(self, path: str | None = None) -> dict[str, Any] | None:
-        """沒有給 path 就跳出選檔視窗。使用者取消時回傳 None。"""
-        path = path or self._ask(webview.FileDialog.OPEN, file_types=FILE_TYPES)
+        """沒有給 path 就跳出選檔視窗。使用者取消時回傳 None。
+
+        也可以開 SWMM 的 .inp，成為進階專案。這時回傳的 path 是 None，第一次存檔會另存成
+        專案檔，不會把專案檔的內容寫進原本的 .inp。notice 是要提醒使用者的話，沒有就是 None。
+        """
+        path = path or self._ask(webview.FileDialog.OPEN, file_types=OPEN_TYPES)
         if path is None:
             return None
+        if Path(path).suffix.lower() == ".inp":
+            return self._open_inp(path)
         try:
             project = load_project(path)
         except OSError as error:
             raise UserError("無法讀取這個檔案，它可能已被移動或刪除。") from error
         recent.remember(path, project)
-        return {"path": path, "project": msgspec.to_builtins(project)}
+        return {"path": path, "project": msgspec.to_builtins(project), "notice": None}
+
+    def _open_inp(self, path: str) -> dict[str, Any]:
+        from engine.urban.inpfile import InpFileError, external_files, read_inp
+
+        try:
+            model = read_inp(Path(path).read_bytes())
+        except OSError as error:
+            raise UserError("無法讀取這個檔案，它可能已被移動或刪除。") from error
+        except InpFileError as error:
+            raise UserError(str(error)) from error
+        project = Project(name=Path(path).stem, model=model)
+        recent.remember(path, project)
+        files = external_files(model)
+        notice = (
+            f"這個模型會讀取外部檔案：{'、'.join(files)}。目前還不支援，計算時可能找不到這些檔案。"
+            if files
+            else None
+        )
+        return {"path": None, "project": msgspec.to_builtins(project), "notice": notice}
+
+    def to_advanced(self, project: dict[str, Any]) -> dict[str, Any]:
+        """把新手的排水模型轉成進階專案，名稱加上「（進階）」。傳進來的專案不變。"""
+        from engine.urban.inp import build_inp
+        from engine.urban.inpfile import read_inp
+
+        parsed = _parse(project)
+        if not isinstance(parsed.model, UrbanModel):
+            raise UserError("目前只有排水模型可以轉成進階模式。")
+        if has_errors(check_project(parsed)):
+            raise UserError("模型還有問題，請先檢查並修正，再轉成進階模式。")
+        # 和計算、匯出用的是同一份 .inp，轉換前後算出來的結果相同
+        model = read_inp(build_inp(parsed.model).encode("ascii"))
+        return msgspec.to_builtins(Project(name=f"{parsed.name}（進階）", model=model))
 
     def save_project(self, project: dict[str, Any], path: str | None = None) -> str | None:
         """回傳存檔位置。沒有給 path 就跳出存檔視窗，使用者取消時回傳 None。"""
