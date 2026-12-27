@@ -25,15 +25,23 @@ export interface PondSize {
 export interface RecentProject {
   path: string;
   name: string;
-  model_type: "urban" | "river";
+  model_type: "urban" | "river" | "swmm";
   /** Unix 時間，秒。 */
   opened_at: number;
 }
 
 export interface AppApi {
   app_info(): Promise<AppInfo>;
-  /** 沒有給 path 就跳出選檔視窗。使用者取消時是 null。 */
-  open_project(path?: string): Promise<{ path: string; project: Project } | null>;
+  /**
+   * 沒有給 path 就跳出選檔視窗。使用者取消時是 null。
+   * 也可以開 SWMM 的 .inp：這時 path 是 null，第一次存檔會另存成專案檔。
+   * notice 是要提醒使用者的話。
+   */
+  open_project(
+    path?: string,
+  ): Promise<{ path: string | null; project: Project; notice: string | null } | null>;
+  /** 把新手的排水模型轉成進階專案，名稱加上「（進階）」。 */
+  to_advanced(project: Project): Promise<Project>;
   /** 回傳存檔位置。沒有給 path 就跳出存檔視窗，使用者取消時是 null。 */
   save_project(project: Project, path?: string): Promise<string | null>;
   /** 最近開過或存過的專案，新的在前。 */

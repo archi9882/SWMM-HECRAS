@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
-import type { Issue, Project, RunResult } from "../../contracts/generated/contracts";
+import type { Issue, Project, RunResult, SwmmModel } from "../../contracts/generated/contracts";
 import { type AppApi, setApi } from "../api";
 import { App } from "./App";
 
@@ -23,13 +23,47 @@ const api = {
   check: async () => issues,
   run: async (_: Project, engine: string) =>
     ({ engine, status: "failed", issues, elapsed_s: 0, data: null }) as unknown as RunResult,
+  to_advanced: vi.fn(async (project: Project) => advancedOf(project)),
+  open_project: async () => ({
+    path: null,
+    project: advancedOf({ name: "外面的檔案" } as Project),
+    notice: "這個檔案用到其他檔案：rain.dat。",
+  }),
   save_project: async (project: Project, path?: string) => {
     saved.push(project);
     return path ?? "/tmp/a.hydro";
   },
 };
 
+const swmm: SwmmModel = {
+  type: "swmm",
+  encoding: "utf-8",
+  sections: [
+    { name: "OPTIONS", rows: [{ values: ["FLOW_UNITS", "CMS"], comment: null }] },
+    {
+      name: "JUNCTIONS",
+      rows: [
+        { values: [], comment: ";Name Elevation MaxDepth" },
+        { values: ["J1", "10", "2"], comment: null },
+        { values: ["J2", "9", "2"], comment: null },
+      ],
+    },
+    { name: "CONDUITS", rows: [{ values: ["C1", "J1", "J2", "100"], comment: null }] },
+    {
+      name: "COORDINATES",
+      rows: [
+        { values: ["J1", "0", "0"], comment: null },
+        { values: ["J2", "100", "50"], comment: null },
+      ],
+    },
+  ],
+};
+
+const advancedOf = (project: Project): Project =>
+  ({ ...project, name: `${project.name}（進階）`, model: swmm }) as Project;
+
 beforeEach(() => {
+  api.to_advanced.mockClear();
   issues = [missing];
   saved = [];
   setApi(api as unknown as Partial<AppApi>);
@@ -79,4 +113,36 @@ test("有修改時回首頁會先問要不要存檔，存完才離開", async ()
   await userEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "存檔" }));
   expect(await screen.findByText("你想知道什麼？")).toBeTruthy();
   expect(saved.map((project) => project.name)).toEqual([expect.stringMatching(/二$/)]);
+});
+
+test("進階模式按鈕把專案轉成完整的 SWMM 模型，再按一次回到新手模式", async () => {
+  await openExample();
+  await click("進階模式");
+  expect(await screen.findByRole("navigation", { name: "模型段落" })).toBeTruthy();
+  expect(document.documentElement.dataset.mode).toBe("advanced");
+  expect(screen.getByRole("textbox", { name: "專案名稱" })).toHaveProperty(
+    "value",
+    expect.stringMatching(/（進階）$/),
+  );
+  // 欄位名稱來自段落開頭的 ;;Name Elevation ... 註解
+  expect(screen.getByRole("columnheader", { name: "Elevation" })).toBeTruthy();
+  expect(screen.queryByRole("navigation", { name: "步驟" })).toBeNull();
+  expect(screen.getByText(/流量單位 CMS/)).toBeTruthy();
+
+  await click("新手模式");
+  expect(screen.getByRole("button", { name: "人孔：3 號人孔" })).toBeTruthy();
+  expect(document.documentElement.dataset.mode).toBeUndefined();
+
+  // 新手專案沒改過，沿用剛才的進階副本
+  await click("進階模式");
+  expect(await screen.findByRole("navigation", { name: "模型段落" })).toBeTruthy();
+  expect(api.to_advanced).toHaveBeenCalledTimes(1);
+});
+
+test("直接開啟的 SWMM 檔沒有新手版本，並提示用到的外部檔案", async () => {
+  render(<App />);
+  await click("開啟檔案");
+  expect(await screen.findByText(/rain\.dat/)).toBeTruthy();
+  expect(screen.getByRole("navigation", { name: "模型段落" })).toBeTruthy();
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: "新手模式" }).disabled).toBe(true);
 });

@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { AdvancedView } from "../advanced/AdvancedView";
 import { getApi } from "../api";
 import { Canvas, emptyRiver, emptyUrban } from "../canvas";
 import { change } from "../canvas/project";
@@ -6,6 +7,7 @@ import { ActionCard, Button, CardWall, Dialog, HatchSheet, IconButton, Notice } 
 import { Header } from "./Header";
 import { Home } from "./Home";
 import { ResultsPage, Wizard, type WizardOutcome } from "./pages";
+import { animationOn, reveal, setAnimation } from "./reveal";
 import { RunDialog } from "./RunDialog";
 import { type Example, exampleFor, exampleProject, SCENARIOS } from "./scenarios";
 import { pondKey, useSession } from "./session";
@@ -14,8 +16,10 @@ import styles from "./shell.module.css";
 
 export function App() {
   const session = useSession();
-  const { state, dirty, running, message, setMessage, update } = session;
+  const { state, dirty, otherDirty, running, message, setMessage, update } = session;
   const { view, present } = state;
+  const advanced = present?.model.type === "swmm";
+  const [animate, setAnimate] = useState(animationOn);
   const [appName, setAppName] = useState("");
   const [hasHecRas, setHasHecRas] = useState(false);
   const [choosingBlank, setChoosingBlank] = useState(false);
@@ -39,13 +43,34 @@ export function App() {
     return () => clearTimeout(timer);
   }, [message, setMessage]);
 
+  // 進階模式換成 stitch 風格（theme/tokens.css）；要在換場動畫拍下新畫面前套上
+  useLayoutEffect(() => {
+    if (advanced) document.documentElement.dataset.mode = "advanced";
+    else delete document.documentElement.dataset.mode;
+  }, [advanced]);
+
   useEffect(() => {
     // 新版瀏覽器的 scrollTo 會回傳 Promise，不能直接當成清除函式
     window.scrollTo(0, 0);
   }, [view, state.serial]);
 
   /** 換專案前先確認有沒有要存檔。 */
-  const leave = (go: () => void) => (dirty ? setLeaving({ go }) : go());
+  const leave = (go: () => void) => (dirty || otherDirty ? setLeaving({ go }) : go());
+  const unsaved = [dirty && present?.name, otherDirty && state.other?.present?.name].filter(
+    (name): name is string => typeof name === "string",
+  );
+
+  const modeBlocked = !present
+    ? "先開啟或建立一個專案"
+    : running
+      ? "計算中，算完才能切換"
+      : view !== "canvas" && view !== "results"
+        ? "先完成問答"
+        : present.model.type === "river"
+          ? "河道的進階模式還沒做好"
+          : advanced && !state.other
+            ? "這個 SWMM 檔是直接開啟的，沒有新手版本"
+            : null;
 
   const scenario = SCENARIOS.find((item) => item.id === state.scenario) ?? null;
   const example = state.example;
@@ -131,8 +156,16 @@ export function App() {
         view={view}
         projectName={present?.name ?? null}
         dirty={dirty}
-        isUrban={present?.model.type === "urban"}
+        isUrban={present?.model.type === "urban" || advanced}
         canWizard={!example && scenario !== null}
+        advanced={advanced}
+        modeBlocked={modeBlocked}
+        animate={animate}
+        onMode={(button) => session.switchMode((commit) => reveal(button, commit))}
+        onAnimate={(on) => {
+          setAnimation(on);
+          setAnimate(on);
+        }}
         onHome={() => leave(() => session.start(null, {}))}
         onBlank={() => setChoosingBlank(true)}
         onView={show}
@@ -175,7 +208,13 @@ export function App() {
         </div>
       )}
 
-      {view === "canvas" && present && (
+      {view === "canvas" && present?.model.type === "swmm" && (
+        <main className={styles.main}>
+          <AdvancedView key={state.serial} model={present.model} />
+        </main>
+      )}
+
+      {view === "canvas" && present && present.model.type !== "swmm" && (
         <main className={styles.main}>
           <Canvas
             key={state.serial}
@@ -255,7 +294,7 @@ export function App() {
 
       {leaving && (
         <Dialog
-          title={`要先把「${present?.name}」存檔嗎？`}
+          title={`要先把「${unsaved.join("」和「")}」存檔嗎？`}
           onClose={() => setLeaving(null)}
           actions={
             <>
@@ -273,7 +312,8 @@ export function App() {
               <Button
                 variant="filled"
                 onClick={async () => {
-                  if (!(await session.save())) return;
+                  if (dirty && !(await session.save())) return;
+                  if (otherDirty && !(await session.saveOther())) return;
                   setLeaving(null);
                   leaving.go();
                 }}

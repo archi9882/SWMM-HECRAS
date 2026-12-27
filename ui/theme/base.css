@@ -63,3 +63,14 @@ a {
   outline: var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* 切換模式的圓形展開：新畫面先整個裁掉，動畫開始後才從按鈕的位置展開，才不會先閃一下 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0));
+}

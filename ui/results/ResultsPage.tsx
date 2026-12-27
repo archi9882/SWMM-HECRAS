@@ -206,7 +206,7 @@ interface ReportProps extends ResultsPageProps {
 function baselineOf(previous: PreviousRun, project: Project, baseline: Run | null): Run | null {
   if (previous.baseline !== undefined) return previous.baseline;
   const load = (p: Project) =>
-    JSON.stringify(p.model.type === "urban" ? p.model.rain : p.model.flow);
+    JSON.stringify(p.model.type === "river" ? p.model.flow : p.model.type === "urban" ? p.model.rain : null);
   return load(previous.project) === load(project) ? baseline : null;
 }
 
