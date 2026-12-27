@@ -20,14 +20,20 @@ const model: SwmmModel = {
   ],
 };
 
-test("段落依分組排列，不認得的放在「其他」，檔頭不算段落", () => {
-  expect(groupsOf(model).map((g) => [g.label, g.sections.map((s) => s.name)])).toEqual([
+test("列出全部段落，檔案裡有的帶內容，不認得的放在「其他」，檔頭不算段落", () => {
+  const groups = groupsOf(model);
+  const present = groups.map((g) => [g.label, g.sections.filter((s) => s.section).map((s) => s.name)]);
+  expect(present).toEqual([
+    ["水文", []],
     ["水理", ["JUNCTIONS", "CONDUITS"]],
+    ["入流", []],
+    ["水質", []],
     ["資料", ["TIMESERIES"]],
     ["設定", ["OPTIONS"]],
     ["地圖", ["COORDINATES", "VERTICES", "POLYGONS"]],
     ["其他", ["MYSTERY"]],
   ]);
+  expect(groups[0].sections.map((s) => s.name)).toContain("RAINGAGES");
 });
 
 test("同名的多行算一個；欄位名稱取自 ;;Name 註解；選項不分大小寫", () => {

@@ -114,15 +114,17 @@ const dataRows = (section: SwmmSection | undefined) =>
 export const countOf = (section: SwmmSection) =>
   new Set(dataRows(section).map((row) => row.values[0])).size;
 
-/** 依分組列出檔案裡有的段落；不認得的段落放在最後的「其他」。 */
-export function groupsOf(model: SwmmModel): Array<{ label: string; sections: SwmmSection[] }> {
+/** 依分組列出全部段落，檔案裡沒有的 section 是 undefined；不認得的段落放在最後的「其他」。 */
+export function groupsOf(
+  model: SwmmModel,
+): Array<{ label: string; sections: Array<{ name: string; section?: SwmmSection }> }> {
   const byName = new Map(model.sections.filter((s) => s.name).map((s) => [s.name, s]));
   const known = GROUPS.map((group) => ({
     label: group.label,
-    sections: group.sections.flatMap(([name]) => byName.get(name) ?? []),
+    sections: group.sections.map(([name]) => ({ name, section: byName.get(name) })),
   }));
-  const others = [...byName.values()].filter((s) => !LABELS.has(s.name));
-  return [...known, { label: "其他", sections: others }].filter((g) => g.sections.length);
+  const others = [...byName.values()].filter((s) => !LABELS.has(s.name)).map((s) => ({ name: s.name, section: s }));
+  return others.length ? [...known, { label: "其他", sections: others }] : known;
 }
 
 /** SWMM 圖形介面寫在段落開頭的欄位名稱（;;Name Elevation ...），沒有就是 null。 */

@@ -160,3 +160,74 @@
 .grow {
   flex: 1;
 }
+
+/* 檔案裡還沒有的段落 */
+.item.absent {
+  color: var(--color-text-muted);
+}
+
+.current {
+  background: var(--color-primary-soft);
+}
+
+.table td {
+  padding: 2px;
+}
+
+.cell {
+  width: 7.5em;
+  padding: 2px var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.cell:hover {
+  border-color: var(--color-outline-soft);
+}
+
+.cell:focus {
+  border-color: var(--color-primary);
+  background: var(--color-field);
+}
+
+.text {
+  min-height: 0;
+  flex: 1;
+  padding: var(--space-2);
+  border: var(--border-soft);
+  border-radius: var(--radius-s);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--text-s);
+  resize: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--text-s);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 深色狀態列上的按鈕，跟工具列一樣 */
+.status > button {
+  border-color: rgb(244 242 234 / 0.45);
+  color: var(--header-text);
+}

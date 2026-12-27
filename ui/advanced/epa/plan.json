@@ -1,0 +1,48 @@
+{
+  "Culvert_Model": {
+    "set": { "section": "CONDUITS", "name": "Culvert", "column": 4, "value": "0.02" },
+    "rename": { "kind": "node", "from": "TailWater", "to": "TW" },
+    "delete": { "section": "WEIRS", "name": "Roadway", "attached": ["XSECTIONS", "VERTICES"] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "Detention_Pond_Model": {
+    "set": { "section": "CONDUITS", "name": "C3", "column": 4, "value": "0.02" },
+    "rename": { "kind": "node", "from": "J_out", "to": "Jout" },
+    "delete": { "section": "SUBCATCHMENTS", "name": "PreDevelop", "attached": ["SUBAREAS", "INFILTRATION", "POLYGONS"] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "Groundwater_Model": {
+    "set": { "section": "SUBCATCHMENTS", "name": "1", "column": 4, "value": "50" },
+    "rename": { "kind": "series", "from": "Rainfall", "to": "RainTS" },
+    "delete": { "section": "GROUNDWATER", "name": "1", "attached": [] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "Inlet_Drains_Model": {
+    "set": { "section": "CONDUITS", "name": "P1", "column": 4, "value": "0.015" },
+    "rename": { "kind": "node", "from": "J2a", "to": "J2b" },
+    "delete": { "section": "SUBCATCHMENTS", "name": "S7", "attached": ["SUBAREAS", "INFILTRATION", "POLYGONS"] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "LID_Model": {
+    "set": { "section": "SUBCATCHMENTS", "name": "S2", "column": 4, "value": "60" },
+    "rename": { "kind": "lid", "from": "RainBarrels", "to": "Barrels" },
+    "delete": { "section": "SUBCATCHMENTS", "name": "S5", "attached": ["SUBAREAS", "INFILTRATION", "POLYGONS", "LID_USAGE"] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "Pump_Control_Model": {
+    "set": { "section": "CONDUITS", "name": "KRO1002-KRO1003", "column": 4, "value": "0.02" },
+    "rename": { "kind": "curve", "from": "PUMP_CURVE1", "to": "PC1" },
+    "delete": { "section": "DWF", "name": "KRO3001", "attached": [] },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  },
+  "Site_Drainage_Model": {
+    "set": { "section": "CONDUITS", "name": "C1", "column": 4, "value": "0.02" },
+    "rename": { "kind": "subcatch", "from": "S1", "to": "Lot1" },
+    "delete": {
+      "section": "SUBCATCHMENTS",
+      "name": "S7",
+      "attached": ["SUBAREAS", "INFILTRATION", "POLYGONS", "COVERAGES", "LOADINGS"]
+    },
+    "add": { "section": "TIMESERIES", "values": ["NewSeries", "0", "0"] }
+  }
+}
