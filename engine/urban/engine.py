@@ -28,12 +28,14 @@ from contracts import (
     Project,
     Rectangle,
     RunResult,
+    SwmmModel,
     UrbanModel,
     UrbanResult,
 )
 from engine.urban import output
 from engine.urban.checks import check_urban, shape_height
 from engine.urban.inp import START, build_inp, links_in_order, nodes_in_order, timing
+from engine.urban.inpfile import write_inp
 from engine.urban.output import OutputFile
 
 log = logging.getLogger(__name__)
@@ -122,6 +124,22 @@ class SwmmEngine:
                 return [path]
             except FileExistsError:
                 number += 1
+
+
+def run_inp(model: SwmmModel) -> str:
+    """用內建的 SWMM 計算完整的 .inp，回傳報表（.rpt）的文字。"""
+    with _lock, _work_folder() as folder:
+        inp, report, results = (
+            Path(folder) / f"model.{suffix}" for suffix in ("inp", "rpt", "out")
+        )
+        inp.write_bytes(write_inp(model))
+        try:
+            solver.swmm_run(str(inp), str(report), str(results))
+        except Exception as error:
+            if type(error) is not Exception:
+                raise
+            raise _Failed(f"{error}\n{_report_errors(report)}") from error
+        return report.read_text(encoding=model.encoding, errors="replace")
 
 
 def _accuracy_issues(model: UrbanModel, data: UrbanResult) -> list[Issue]:
