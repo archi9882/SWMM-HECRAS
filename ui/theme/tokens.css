@@ -137,6 +137,29 @@
   --motion-fast: 120ms ease-out;
 }
 
+/* 進階模式（SWMM 完整模型）：stitch 風格（awesome-design-skills/styles/stitch）。
+   深綠工具列、米色底、橘色只標示「現在選到的」。字型沿用 Noto Sans TC，Oswald/Ubuntu 沒有打包。 */
+:root[data-mode="advanced"] {
+  --color-bg: #edeade;
+  --color-surface: #ffffff;
+  --color-surface-dim: #f6f4ec;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-outline: #8a8a7e;
+  --color-outline-soft: #d4d0c1;
+  --color-primary: #072c2c;
+  --color-primary-strong: #041c1c;
+  --color-primary-soft: #fff0e6;
+  --color-on-primary-soft: #111827;
+  --header-bg: #072c2c;
+  --header-text: #f4f2ea;
+  --header-text-muted: #b9c6c3;
+  --header-active: #ff5f03;
+  --draw-selected: #ff5f03;
+  --draw-land-selected: #ffe3d1;
+  --focus-ring: 3px solid #ff5f03;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;

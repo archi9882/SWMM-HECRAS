@@ -315,7 +315,7 @@ class Assumption(Base, kw_only=True):
 class Project(Base, kw_only=True):
     schema_version: int = SCHEMA_VERSION
     name: str
-    model: UrbanModel | RiverModel
+    model: UrbanModel | RiverModel | SwmmModel
     assumptions: list[Assumption] = []
 
 

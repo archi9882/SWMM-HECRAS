@@ -78,6 +78,7 @@ export function riverRun(run: Run | null | undefined): RiverRun | null {
 export function scenarioOf(project: Project, chosen: ScenarioId | null | undefined): ScenarioId {
   const model = project.model;
   if (model.type === "river") return chosen === "channel" ? "channel" : "river-level";
+  if (model.type === "swmm") return "drainage";
   if (chosen === "pond" || chosen === "drainage") {
     return chosen === "pond" && model.ponds.length === 0 ? "drainage" : chosen;
   }

@@ -232,7 +232,7 @@ export interface ProfileResult {
 export interface Project {
   schema_version: number;
   name: string;
-  model: UrbanModel | RiverModel;
+  model: UrbanModel | RiverModel | SwmmModel;
   assumptions: Array<Assumption>;
 }
 
@@ -331,6 +331,32 @@ export interface SoilPreset {
 export interface SteadyFlow {
   type: "steady";
   profiles: Array<FlowProfile>;
+}
+
+/**
+ * 進階模式：完整保存的 SWMM .inp，所有段落照原樣保留。
+ *
+ * 數值照原檔的單位，不換算。
+ */
+export interface SwmmModel {
+  type: "swmm";
+  sections: Array<SwmmSection>;
+  /** 原檔的文字編碼，寫回時沿用。 */
+  encoding: string;
+}
+
+/** .inp 的一行。只有註解的行 values 是空的。 */
+export interface SwmmRow {
+  /** SWMM 讀到的欄位，引號已拿掉。[TITLE] 每行只有一個值，就是整行文字。 */
+  values: Array<string>;
+  /** 分號後面的文字，不含分號本身。 */
+  comment: string | null;
+}
+
+export interface SwmmSection {
+  /** 段落名稱，不含方括號，例如 JUNCTIONS。 */
+  name: string;
+  rows: Array<SwmmRow>;
 }
 
 /** 問題所在的物件。 */

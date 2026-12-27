@@ -39,6 +39,10 @@ export interface Session {
   runs: Runs | null;
   /** 用 HEC-RAS 算 of 那一次結果的模型。of 不是目前的結果就作廢。 */
   hecRas: { of: RunResult; run: Run } | null;
+  /** 另一個模式的專案：新手模式時是進階副本，進階模式時是原本的新手專案。 */
+  other: Session | null;
+  /** 進階副本是從哪一版新手專案轉來的。新手專案之後改過，就要重新轉。 */
+  from: Project | null;
 }
 
 export interface Message {
@@ -62,6 +66,8 @@ const EMPTY: Session = {
   autoPond: null,
   runs: null,
   hecRas: null,
+  other: null,
+  from: null,
 };
 
 const HISTORY_LIMIT = 200;
@@ -69,7 +75,9 @@ const HISTORY_LIMIT = 200;
 const TYPING_MS = 1000;
 
 export const engineFor = (project: Project): EngineId =>
-  project.model.type === "urban" ? "swmm" : "river-steady";
+  project.model.type === "river" ? "river-steady" : "swmm";
+
+const isDirty = (s: Session) => s.present !== null && s.present !== s.saved;
 
 export function pondKey(project: Project): string | null {
   if (!isUrban(project)) return null;
@@ -123,12 +131,14 @@ export function useSession() {
     [],
   );
 
-  const dirty = state.present !== null && state.present !== state.saved;
+  const dirty = isDirty(state);
+  /** 另一個模式的專案也還沒存檔。 */
+  const otherDirty = state.other !== null && isDirty(state.other);
   useEffect(() => {
     getApi()
-      .then((api) => api.set_unsaved(dirty))
+      .then((api) => api.set_unsaved(dirty || otherDirty))
       .catch(() => {});
-  }, [dirty]);
+  }, [dirty, otherDirty]);
 
   // 有問題時，使用者每改一處就重新檢查，改好的項目會自己消失
   const { present, issues } = state;
@@ -306,6 +316,52 @@ export function useSession() {
       update({ runs: { current: previous, previous: null } });
     };
 
+    /** 切換新手和進階模式。commit 要同步套用畫面，讓呼叫的地方可以包進換場動畫。 */
+    const switchMode = async (animate: (commit: () => void) => void): Promise<void> => {
+      const s = latest.current;
+      if (!s.present || busy.current) return;
+      const swap = (next: Session) =>
+        animate(() =>
+          update((now) => ({ ...next, serial: now.serial + 1, other: { ...now, other: null } })),
+        );
+      if (s.present.model.type === "swmm") {
+        if (s.other) swap(s.other);
+        return;
+      }
+      const copy = s.other;
+      // 進階副本還沒動過，新手專案又改了，就重新轉一份
+      if (copy && (copy.from === s.present || copy.present !== copy.saved || copy.path)) {
+        if (copy.from !== s.present)
+          setMessage({ tone: "info", text: "新手模式的修改不會帶到已經改過的進階副本。" });
+        swap(copy);
+        return;
+      }
+      try {
+        const advanced = await (await getApi()).to_advanced(s.present);
+        if (latest.current.serial !== s.serial) return;
+        // 轉出來還沒改過的副本隨時可以重轉，不算沒存檔
+        swap({ ...EMPTY, view: "canvas", present: advanced, saved: advanced, from: s.present });
+      } catch (error) {
+        fail(error);
+      }
+    };
+
+    /** 另一個模式的專案存檔。 */
+    const saveOther = async (): Promise<boolean> => {
+      const other = latest.current.other;
+      if (!other?.present) return true;
+      try {
+        const saved = await (await getApi()).save_project(other.present, other.path ?? undefined);
+        if (!saved) return false;
+        if (latest.current.other === other)
+          update({ other: { ...other, path: saved, saved: other.present } });
+        return true;
+      } catch (error) {
+        fail(error);
+        return false;
+      }
+    };
+
     const save = async (as = false): Promise<boolean> => {
       const { present, path, serial } = latest.current;
       if (!present) return true;
@@ -326,6 +382,7 @@ export function useSession() {
         const opened = await (await getApi()).open_project(path);
         if (!opened) return false;
         start(opened.project, { path: opened.path, saved: opened.project, view: "canvas" });
+        if (opened.notice) setMessage({ tone: "info", text: opened.notice });
         return true;
       } catch (error) {
         fail(error);
@@ -355,12 +412,14 @@ export function useSession() {
       runHecRas,
       restore,
       save,
+      saveOther,
+      switchMode,
       open,
       exportFiles,
     };
   }, [update, fail]);
 
-  return { state, dirty, running, message, setMessage, update, ...actions };
+  return { state, dirty, otherDirty, running, message, setMessage, update, ...actions };
 }
 
 export const baseName = (path: string) => path.split(/[\\/]/).pop()!;

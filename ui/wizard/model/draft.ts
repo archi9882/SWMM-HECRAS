@@ -102,6 +102,7 @@ function pathOf(project: Project, kind: string, id: string | null): string | nul
     }
     return null;
   }
+  if (model.type === "swmm") return null;
   if (kind === "rain" || kind === "simulation") return `/model/${kind}`;
   const key = COLLECTIONS[kind];
   if (!key) return null;
