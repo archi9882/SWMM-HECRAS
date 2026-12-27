@@ -170,6 +170,32 @@ class UrbanSimulation(Base, kw_only=True):
     report_step_s: Annotated[int, Meta(ge=1)] = 60
 
 
+class SwmmRow(Base, kw_only=True):
+    """.inp 的一行。只有註解的行 values 是空的。"""
+
+    values: list[str]
+    """SWMM 讀到的欄位，引號已拿掉。[TITLE] 每行只有一個值，就是整行文字。"""
+    comment: str | None = None
+    """分號後面的文字，不含分號本身。"""
+
+
+class SwmmSection(Base, kw_only=True):
+    name: str
+    """段落名稱，不含方括號，例如 JUNCTIONS。"""
+    rows: list[SwmmRow]
+
+
+class SwmmModel(Base, tag="swmm", kw_only=True):
+    """進階模式：完整保存的 SWMM .inp，所有段落照原樣保留。
+
+    數值照原檔的單位，不換算。
+    """
+
+    sections: list[SwmmSection]
+    encoding: str = "utf-8"
+    """原檔的文字編碼，寫回時沿用。"""
+
+
 class UrbanModel(Base, tag="urban", kw_only=True):
     catchments: list[Catchment]
     junctions: list[Junction]
